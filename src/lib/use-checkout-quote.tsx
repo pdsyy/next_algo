@@ -12,16 +12,19 @@ export function useCheckoutQuote(items: Item[], referralCode: string, deliveryLa
     const key = JSON.stringify({ items: items.map(item => ({ productCode: item.id, quantity: item.quantity ?? 1 })), referralCode: referralCode.trim(), deliveryLanguage });
     const [state, setState] = useState<{ key: string; quote?: CheckoutQuote; error?: boolean }>({ key: "" });
     const [attempt, setAttempt] = useState(0);
+
     useEffect(() => {
         if (!JSON.parse(key).items.length) return;
         const controller = new AbortController();
         setState({ key });
+
         const timer = setTimeout(async () => {
             try {
                 const response = await fetch("/api/checkout/preview", {
                     method: "POST", headers: { "Content-Type": "application/json" },
                     body: key, signal: controller.signal, cache: "no-store",
                 });
+
                 const data = await response.json();
                 if (!response.ok || data.success !== true || !data.quote ||
                     ![data.quote.subtotal, data.quote.discount, data.quote.total].every(Number.isFinite)) throw new Error();

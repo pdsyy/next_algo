@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { TERRA_PRICE_USD } from "@/lib/tribute-products";
 import { NextRequest, NextResponse } from "next/server";
 
 type CreateOrderBody = {
@@ -17,7 +18,7 @@ type CreateOrderBody = {
 const TERRA_PRODUCT = {
     id: "terra-ea",
     name: "TERRA EA",
-    unitPrice: 1000,
+    unitPrice: TERRA_PRICE_USD,
     currency: "USD",
 } as const;
 
@@ -43,6 +44,8 @@ function signPayload(payload: string, secret: string) {
 export async function POST(request: NextRequest) {
     try {
         const secret = process.env.ORDER_SIGNING_SECRET;
+        // Optional MQL5 flow: set the real Terra listing URL in MQL5_TERRA_URL.
+        // Its marketplace price must also be set to USD 999 separately.
         const paymentUrl = process.env.MQL5_TERRA_URL;
 
         if (!secret || secret.length < 32) {
@@ -57,11 +60,7 @@ export async function POST(request: NextRequest) {
         const customer = body.customer;
         const items = Array.isArray(body.items) ? body.items : [];
 
-        if (
-            !customer?.firstName?.trim() ||
-            !customer.lastName?.trim() ||
-            !customer.email?.trim()
-        ) {
+        if (!customer?.firstName?.trim() || !customer.lastName?.trim() || !customer.email?.trim()) {
             return NextResponse.json(
                 { success: false, error: "Customer details are required" },
                 { status: 400 },

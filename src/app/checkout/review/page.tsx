@@ -272,19 +272,19 @@ export default function ReviewPage() {
         EN: {
             busy: "Preparing payment…",
             error: "Unable to prepare payment. Please try again.",
-            unsupported: "Tribute currently supports a single Aero license. Use crypto for other products or a mixed cart.",
+            unsupported: "Tribute supports one Aero or Terra license per order. Use crypto for other products or a mixed cart.",
             restoreError: "Unable to check the existing order. Please try again or contact support.",
         },
         RU: {
             busy: "Подготавливаем оплату…",
             error: "Не удалось подготовить оплату. Попробуйте ещё раз.",
-            unsupported: "Через Tribute пока доступна одна лицензия Aero. Для других товаров и смешанной корзины используйте криптооплату.",
+            unsupported: "Через Tribute можно оплатить одну лицензию Aero или Terra за заказ. Для других товаров и смешанной корзины используйте криптооплату.",
             restoreError: "Не удалось проверить существующий заказ. Повторите попытку или обратитесь в поддержку.",
         },
         UA: {
             busy: "Готуємо оплату…",
             error: "Не вдалося підготувати оплату. Спробуйте ще раз.",
-            unsupported: "Через Tribute поки доступна одна ліцензія Aero. Для інших товарів і змішаного кошика використовуйте криптооплату.",
+            unsupported: "Через Tribute можна оплатити одну ліцензію Aero або Terra за замовлення. Для інших товарів і змішаного кошика використовуйте криптооплату.",
             restoreError: "Не вдалося перевірити наявне замовлення. Спробуйте ще раз або зверніться до підтримки.",
         },
     }[language];

@@ -42,79 +42,40 @@ export async function sendPurchaseEmailNotification({
                                                         customerName,
                                                         email,
                                                     }: PurchaseEmailNotification) {
-    const smtpHost =
-        requireEnvironmentVariable("SMTP_HOST");
+    const smtpHost = requireEnvironmentVariable("SMTP_HOST");
+    const smtpUser = requireEnvironmentVariable("SMTP_USER");
+    const smtpPassword = requireEnvironmentVariable("SMTP_PASSWORD");
+    const recipient = requireEnvironmentVariable("PURCHASE_NOTIFICATION_EMAIL",);
+    const smtpPort = Number(process.env.SMTP_PORT ?? 465);
 
-    const smtpUser =
-        requireEnvironmentVariable("SMTP_USER");
-
-    const smtpPassword =
-        requireEnvironmentVariable("SMTP_PASSWORD");
-
-    const recipient =
-        requireEnvironmentVariable(
-            "PURCHASE_NOTIFICATION_EMAIL",
-        );
-
-    const smtpPort =
-        Number(process.env.SMTP_PORT ?? 465);
-
-    if (
-        !Number.isInteger(smtpPort) ||
-        smtpPort <= 0
-    ) {
-        throw new Error(
-            "SMTP_PORT must be a valid number",
-        );
+    if (!Number.isInteger(smtpPort) || smtpPort <= 0) {
+        throw new Error("SMTP_PORT must be a valid number");
     }
 
-    const smtpSecure =
-        process.env.SMTP_SECURE
-            ? process.env.SMTP_SECURE === "true"
-            : smtpPort === 465;
+    const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : smtpPort === 465;
+    const sender = process.env.EMAIL_FROM?.trim() || `Algo World <${smtpUser}>`;
+    const productText = products.length > 0 ? products.join(", ") : "Algo World Bot";
+    const subjectProduct = productText.replace(/[\r\n]+/g, " ").slice(0, 100);
+    const formattedAmount = `${amount.toFixed(2)} ${currency.toUpperCase()}`;
 
-    const sender =
-        process.env.EMAIL_FROM?.trim() ||
-        `Algo World <${smtpUser}>`;
+    const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpSecure,
 
-    const productText =
-        products.length > 0
-            ? products.join(", ")
-            : "Algo World Bot";
+        auth: {
+            user: smtpUser,
+            pass: smtpPassword,
+        },
+    });
 
-    const subjectProduct =
-        productText
-            .replace(/[\r\n]+/g, " ")
-            .slice(0, 100);
-
-    const formattedAmount =
-        `${amount.toFixed(2)} ${currency.toUpperCase()}`;
-
-    const transporter =
-        nodemailer.createTransport({
-            host: smtpHost,
-            port: smtpPort,
-            secure: smtpSecure,
-
-            auth: {
-                user: smtpUser,
-                pass: smtpPassword,
-            },
-        });
-
-    const result =
-        await transporter.sendMail({
+    const result = await transporter.sendMail({
             from: sender,
             to: recipient,
 
-            ...(email
-                ? {
-                    replyTo: email,
-                }
-                : {}),
+            ...(email ? {replyTo: email} : {}),
 
-            subject:
-                `Новая покупка: ${subjectProduct} — ${orderCode}`,
+            subject: `Новая покупка: ${subjectProduct} — ${orderCode}`,
 
             text: [
                 "Новая покупка на сайте Algo World",
@@ -187,7 +148,6 @@ export async function sendPurchaseEmailNotification({
                             <strong>Номер заказа:</strong>
                             <code>${escapeHtml(orderCode)}</code>
                         </p>
-
                         <p>
                             <strong>Payment ID:</strong>
                             <code>${escapeHtml(paymentId)}</code>
@@ -198,9 +158,7 @@ export async function sendPurchaseEmailNotification({
         });
 
     if (!result.messageId) {
-        throw new Error(
-            "Zoho SMTP did not return a message ID",
-        );
+        throw new Error("Zoho SMTP did not return a message ID",);
     }
 
     return {

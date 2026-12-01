@@ -1,10 +1,13 @@
 import crypto from 'crypto';
+import { isTributeProduct, TRIBUTE_PRODUCTS } from './tribute-products';
 import { db, required, tokenFor } from './tribute';
 import { cents, extractOrder } from './tribute-core';
 import { getCmlOrder, recordCmlPayment } from './cml';
 import { sendPurchaseEmailNotification } from './order-email';
 import { paymentUrl, shopUuid, verifyPaidPayload } from './tribute-shop-core';
 
+// Terra uses the SAME existing TRIBUTE_SHOP_ID and API key as Aero.
+// No TRIBUTE_TERRA_URL/product ID is required: Shop API generates each order URL.
 export function shopId() {
   const value = required('TRIBUTE_SHOP_ID');
   if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) throw new Error('Invalid TRIBUTE_SHOP_ID');
@@ -56,11 +59,16 @@ export async function shopSessionByToken(token: string) {
   return (await sql`SELECT * FROM aw_tribute_shop_sessions WHERE id=${id} AND shop_id=${shopId()}`)[0] ?? null;
 }
 export function publicShopSession(s: any) {
+  const productCode: unknown = s.product_code;
+  if (!isTributeProduct(productCode)) throw new Error('Unknown Tribute order product');
   return { token: tokenFor(s.id), orderCode: s.order_code, testMode: false,
     paymentUrl: s.state === 'pending' && s.payment_url ? paymentUrl(s.payment_url) : null,
-    state: s.state };
+    state: s.state, productCode,
+    products: [{ id: productCode, name: TRIBUTE_PRODUCTS[productCode].name }] };
 }
-export async function createShopSession(order: {code: string; amount: number; currency: string}, reference: string, email: string) {
+export async function createShopSession(order: {code: string; amount: number; currency: string}, reference: string, email: string, productCode: string) {
+  if (!isTributeProduct(productCode)) throw new Error('Unsupported Tribute product');
+  const product = TRIBUTE_PRODUCTS[productCode];
   liveMode();
   const id = shopId();
   const amount = cents(order.amount);
@@ -71,11 +79,11 @@ export async function createShopSession(order: {code: string; amount: number; cu
     WHERE order_code=${order.code} OR checkout_reference=${reference} LIMIT 1`;
   if (legacy.length) throw new Error('This checkout belongs to the previous payment flow. Contact support before paying.');
   let s = (await sql`INSERT INTO aw_tribute_shop_sessions
-    (shop_id,checkout_reference,order_code,email,amount_cents,currency)
-    VALUES (${id},${reference},${order.code},${email},${amount},'USD')
+    (shop_id,checkout_reference,order_code,email,amount_cents,currency,product_code)
+    VALUES (${id},${reference},${order.code},${email},${amount},'USD',${productCode})
     ON CONFLICT (shop_id,checkout_reference) DO UPDATE SET checkout_reference=EXCLUDED.checkout_reference
     RETURNING *`)[0];
-  if (s.order_code !== order.code || s.email !== email || Number(s.amount_cents) !== amount || s.currency !== 'USD') {
+  if (s.product_code !== productCode || s.order_code !== order.code || s.email !== email || Number(s.amount_cents) !== amount || s.currency !== 'USD') {
     throw new Error('Checkout reference belongs to a different order');
   }
   if (['pending','paid'].includes(s.state)) return publicShopSession(s);
@@ -85,8 +93,8 @@ export async function createShopSession(order: {code: string; amount: number; cu
   if (!claimed.length) throw new Error('Payment preparation is already in progress');
   try {
     const result = await request('/shop/orders', {
-      shopId: id, amount, currency: 'usd', title: 'Aero',
-      description: `Aero lifetime license. Order ${order.code}`,
+      shopId: id, amount, currency: 'usd', title: product.title,
+      description: `${product.description}. Order ${order.code}`,
       period: 'onetime', email, customerId: s.id,
       successUrl: shopReturnUrl(s.id), failUrl: shopReturnUrl(s.id),
     });
@@ -140,7 +148,11 @@ export async function handleShopEvent(body: any, raw: string) {
   const s = (await sql`SELECT * FROM aw_tribute_shop_sessions WHERE shop_id=${p.shopId} AND tribute_uuid=${uuid}`)[0];
   // A webhook may arrive before the create-order response was saved; ask Tribute to retry.
   if (!s) throw new Error('Order mapping not available');
-  try { verifyPaidPayload(p, s); } catch {
+  const productCode: unknown = s.product_code;
+  try {
+    if (!isTributeProduct(productCode)) throw new Error('Unknown order product');
+    verifyPaidPayload(p, s);
+  } catch {
     await block(p.shopId, uuid, 'Signed payment does not match saved order');
     return { state: 'manual_review' };
   }
@@ -178,7 +190,7 @@ export async function handleShopEvent(body: any, raw: string) {
       await sendPurchaseEmailNotification({orderCode:s.order_code,paymentId:uuid,amount:Number(s.amount_cents)/100,
         currency:'USD',payCurrency:'tribute',email:s.email,
         customerName:[customer.first_name ?? customer.firstName,customer.last_name ?? customer.lastName].filter(Boolean).join(' '),
-        products:lines.map((line:any)=>line.product?.title ?? line.product?.name ?? line.title ?? line.name ?? 'Aero')});
+        products:lines.map((line:any)=>line.product?.title ?? line.product?.name ?? line.title ?? line.name ?? (isTributeProduct(productCode) ? TRIBUTE_PRODUCTS[productCode].name : 'Algo World'))});
     } catch { console.error('TRIBUTE SHOP EMAIL NOT SENT',{orderCode:s.order_code}); }
     return {state:'paid'};
   } catch {

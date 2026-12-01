@@ -3,9 +3,7 @@ import { getCmlProducts } from "@/lib/cml";
 
 export async function GET() {
     try {
-        const products = await getCmlProducts(
-            "algo-bots"
-        );
+        const products = await getCmlProducts("algo-bots");
 
         return NextResponse.json({
             success: true,
@@ -13,10 +11,7 @@ export async function GET() {
         });
 
     } catch (error) {
-        console.error(
-            "CML PRODUCTS ROUTE:",
-            error
-        );
+        console.error("CML PRODUCTS ROUTE:", error);
 
         return NextResponse.json(
             {

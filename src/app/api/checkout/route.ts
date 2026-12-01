@@ -1,3 +1,5 @@
+import { isTributeProduct } from "@/lib/tribute-products";
+import { assertTerraBasePrice } from "@/lib/terra-pricing";
 import { extractPricing, moneyCents } from "@/lib/checkout-pricing";
 import { createShopSession, checkTributeShop } from "@/lib/tribute-shop";
 import crypto from "crypto";
@@ -42,8 +44,7 @@ const CML_PRODUCT_CODES = {
 
 type DeliveryLanguage = "en" | "ru";
 
-type BaseProductCode =
-    keyof typeof CML_PRODUCT_CODES;
+type BaseProductCode = keyof typeof CML_PRODUCT_CODES;
 
 type RequestedItem = {
     productCode?: unknown;
@@ -51,10 +52,7 @@ type RequestedItem = {
 };
 
 
-const ALLOWED_PRODUCT_CODES =
-    new Set<string>(
-        Object.keys(CML_PRODUCT_CODES)
-    );
+const ALLOWED_PRODUCT_CODES = new Set<string>(Object.keys(CML_PRODUCT_CODES));
 
 
 /* =========================
@@ -86,27 +84,16 @@ function getErrorMessage(
 }
 
 
-function extractResponsePayload(
-    response: any
-) {
-    if (
-        response?.success?.data &&
-        typeof response.success.data === "object"
-    ) {
+function extractResponsePayload(response: any) {
+    if (response?.success?.data && typeof response.success.data === "object") {
         return response.success.data;
     }
 
-    if (
-        response?.success &&
-        typeof response.success === "object"
-    ) {
+    if (response?.success && typeof response.success === "object") {
         return response.success;
     }
 
-    if (
-        response?.data &&
-        typeof response.data === "object"
-    ) {
+    if (response?.data && typeof response.data === "object") {
         return response.data;
     }
 
@@ -114,11 +101,8 @@ function extractResponsePayload(
 }
 
 
-function extractVerificationRef(
-    response: any
-): string {
-    const payload =
-        extractResponsePayload(response);
+function extractVerificationRef(response: any): string {
+    const payload = extractResponsePayload(response);
 
     const value =
         payload?.verification_ref ??
@@ -126,33 +110,20 @@ function extractVerificationRef(
         payload?.verification?.ref ??
         "";
 
-    return typeof value === "string"
-        ? value.trim()
-        : "";
+    return typeof value === "string" ? value.trim() : "";
 }
 
 
-function extractVerificationRequired(
-    response: any
-): boolean {
-    const payload =
-        extractResponsePayload(response);
+function extractVerificationRequired(response: any): boolean {
+    const payload = extractResponsePayload(response);
 
-    const value =
-        payload?.verification_required ??
-        payload?.verificationRequired;
+    const value = payload?.verification_required ?? payload?.verificationRequired;
 
-    return (
-        value === true ||
-        value === 1 ||
-        value === "true"
-    );
+    return (value === true || value === 1 || value === "true");
 }
 
 
-const extractCustomerId = (
-    response: any
-) =>
+const extractCustomerId = (response: any) =>
     response?.success?.data?.customer?.id ??
     response?.success?.customer?.id ??
     response?.data?.customer?.id ??
@@ -168,9 +139,7 @@ const extractOrder = (
     response?.order;
 
 
-const amountOf = (
-    value: unknown
-) =>
+const amountOf = (value: unknown) =>
     Number.parseFloat(
         String(value ?? "")
             .replace(/[^\d.-]/g, "")
@@ -347,42 +316,23 @@ async function handleResolveCustomer(
    VERIFY CUSTOMER OTP
 ========================= */
 
-async function handleVerifyCustomer(
-    body: any
-) {
-    const verificationRef =
-        typeof body.verificationRef === "string"
-            ? body.verificationRef.trim()
-            : "";
+async function handleVerifyCustomer(body: any) {
+    const verificationRef = typeof body.verificationRef === "string" ? body.verificationRef.trim() : "";
 
-    const otp =
-        typeof body.otp === "string"
-            ? body.otp.trim()
-            : "";
+    const otp = typeof body.otp === "string" ? body.otp.trim() : "";
 
     if (!verificationRef) {
-        return jsonError(
-            "Verification reference is required"
-        );
+        return jsonError("Verification reference is required");
     }
 
     if (!otp) {
-        return jsonError(
-            "Verification code is required"
-        );
+        return jsonError("Verification code is required");
     }
 
     try {
-        const cmlResponse =
-            await verifyCmlCustomer({
-                verificationRef,
-                otp,
-            });
+        const cmlResponse = await verifyCmlCustomer({verificationRef, otp,});
 
-        const verifiedReference =
-            extractVerificationRef(
-                cmlResponse
-            ) || verificationRef;
+        const verifiedReference = extractVerificationRef(cmlResponse) || verificationRef;
 
         return NextResponse.json({
             success: true,
@@ -409,46 +359,28 @@ async function handleVerifyCustomer(
    CREATE ORDER
 ========================= */
 
-async function handleCreateOrder(
-    body: any
-) {
-    const requestedDeliveryLanguage =
-        typeof body.deliveryLanguage === "string"
-            ? body.deliveryLanguage
+async function handleCreateOrder(body: any) {
+    const requestedDeliveryLanguage = typeof body.deliveryLanguage === "string"
+        ? body.deliveryLanguage
                 .trim()
                 .toLowerCase()
             : "en";
 
-    if (
-        requestedDeliveryLanguage !== "en" &&
-        requestedDeliveryLanguage !== "ru"
-    ) {
+    if (requestedDeliveryLanguage !== "en" && requestedDeliveryLanguage !== "ru") {
         return jsonError(
             "deliveryLanguage must be en or ru"
         );
     }
 
-    const deliveryLanguage:
-        DeliveryLanguage =
-        requestedDeliveryLanguage;
+    const deliveryLanguage: DeliveryLanguage = requestedDeliveryLanguage;
 
-    const referralCode =
-        typeof body.referralCode === "string"
+    const referralCode = typeof body.referralCode === "string"
             ? body.referralCode.trim()
             : "";
 
-    const email =
-        normalizeEmail(body.email);
-
-    const firstName =
-        typeof body.firstName === "string"
-            ? body.firstName.trim()
-            : "";
-
-    const lastName =
-        typeof body.lastName === "string"
-            ? body.lastName.trim()
-            : "";
+    const email = normalizeEmail(body.email);
+    const firstName = typeof body.firstName === "string" ? body.firstName.trim() : "";
+    const lastName = typeof body.lastName === "string" ? body.lastName.trim() : "";
 
     const countryCode =
         typeof body.countryCode === "string"
@@ -466,7 +398,7 @@ async function handleCreateOrder(
         body.existingCustomer === true ||
         Boolean(verificationRef);
 
-    const checkoutReference =
+    const baseCheckoutReference =
         createCheckoutReference(
             body.checkoutReference
         );
@@ -486,18 +418,17 @@ async function handleCreateOrder(
                 ]
                 : [];
 
-    const productCodes =
-        normalizeItems(requestedItems);
+    const productCodes = normalizeItems(requestedItems);
+    // Terra must not reuse an Aero order when the buyer changes the cart.
+    // Preserve existing references for all pre-existing Aero checkouts.
+    const checkoutReference = productCodes.includes("terra-ea")
+        ? `terra_${crypto.createHash("sha256").update(JSON.stringify([
+            baseCheckoutReference, deliveryLanguage, [...productCodes].sort(),
+        ])).digest("hex")}`
+        : baseCheckoutReference;
 
-    if (
-        !email ||
-        !firstName ||
-        !lastName ||
-        productCodes.length === 0
-    ) {
-        return jsonError(
-            "email, firstName, lastName and at least one item are required"
-        );
+    if (!email || !firstName || !lastName || productCodes.length === 0) {
+        return jsonError("email, firstName, lastName and at least one item are required");
     }
 
     if (!isValidEmail(email)) {
@@ -506,13 +437,8 @@ async function handleCreateOrder(
         );
     }
 
-    if (
-        countryCode &&
-        !/^[A-Z]{2}$/.test(countryCode)
-    ) {
-        return jsonError(
-            "countryCode must contain two letters"
-        );
+    if (countryCode && !/^[A-Z]{2}$/.test(countryCode)) {
+        return jsonError("countryCode must contain two letters");
     }
 
     if (
@@ -528,20 +454,16 @@ async function handleCreateOrder(
 
     const isTribute = body.paymentProvider === "tribute";
     if (isTribute) {
-        if (productCodes.length !== 1 || productCodes[0] !== "aero-ea") {
-            return jsonError("Tribute currently supports one Aero license only");
+        if (productCodes.length !== 1 || !isTributeProduct(productCodes[0])) {
+            return jsonError("Tribute supports one Aero or Terra license per order");
         }
         await checkTributeShop();
     }
 
-    const products =
-        await Promise.all(
+    const products = await Promise.all(
             productCodes.map(
                 async productCode => {
-                    const cmlProductCode =
-                        CML_PRODUCT_CODES[
-                            productCode
-                            ][deliveryLanguage];
+                    const cmlProductCode = CML_PRODUCT_CODES[productCode][deliveryLanguage];
 
                     try {
                         const product =
@@ -632,6 +554,9 @@ async function handleCreateOrder(
         );
     }
 
+
+    const terra = products.find(product => product.productCode === "terra-ea");
+    if (terra) await assertTerraBasePrice(terra.productId, customerId);
 
     const expectedTotal = body.expectedTotal;
     // Client amount is only a consent check, never the source of the payable amount.
@@ -752,7 +677,7 @@ async function handleCreateOrder(
     }
 
     const tribute = isTribute
-        ? await createShopSession({ code: orderCode, amount, currency }, checkoutReference, email)
+        ? await createShopSession({ code: orderCode, amount, currency }, checkoutReference, email, productCodes[0])
         : undefined;
 
     return NextResponse.json({
@@ -801,62 +726,35 @@ async function handleCreateOrder(
    POST
 ========================= */
 
-export async function POST(
-    request: NextRequest
-) {
+export async function POST(request: NextRequest) {
     try {
-        const body =
-            await request.json();
+        const body = await request.json();
 
-        const action =
-            typeof body.action === "string"
-                ? body.action
-                    .trim()
-                    .toLowerCase()
+        const action = typeof body.action === "string"
+                ? body.action.trim().toLowerCase()
                 : "create-order";
 
-        if (
-            action === "resolve-customer"
-        ) {
-            return handleResolveCustomer(
-                body
-            );
+        if (action === "resolve-customer") {
+            return handleResolveCustomer(body);
         }
 
-        if (
-            action === "verify-customer"
-        ) {
-            return handleVerifyCustomer(
-                body
-            );
+        if (action === "verify-customer") {
+            return handleVerifyCustomer(body);
         }
 
-        if (
-            action !== "create-order"
-        ) {
-            return jsonError(
-                `Unsupported checkout action: ${action}`
-            );
+        if (action !== "create-order") {
+            return jsonError(`Unsupported checkout action: ${action}`);
         }
 
-        return await handleCreateOrder(
-            body
-        );
+        return await handleCreateOrder(body);
     } catch (error) {
-        console.error(
-            "CHECKOUT ERROR:",
+        console.error("CHECKOUT ERROR:",
             error
         );
 
         return NextResponse.json(
-            {
-                success: false,
-                error:
-                    getErrorMessage(error),
-            },
-            {
-                status: 500,
-            }
+            {success: false, error: getErrorMessage(error)},
+            {status: 500}
         );
     }
 }

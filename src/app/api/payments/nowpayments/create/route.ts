@@ -1,16 +1,9 @@
 import { moneyCents } from "@/lib/checkout-pricing";
-import {
-    NextRequest,
-    NextResponse,
-} from "next/server";
+import {NextRequest, NextResponse} from "next/server";
 
-import {
-    createNowPayment,
-} from "@/lib/nowpayments";
+import {createNowPayment} from "@/lib/nowpayments";
 
-import {
-    getCmlOrder,
-} from "@/lib/cml";
+import {getCmlOrder} from "@/lib/cml";
 
 
 /* =========================
@@ -19,13 +12,8 @@ import {
 
 // Same tolerant parsing as in /api/checkout (create-order):
 // strips everything except digits, dot and minus ("765.00 USD" -> 765).
-const amountOf = (
-    value: unknown
-) =>
-    Number.parseFloat(
-        String(value ?? "")
-            .replace(/[^\d.-]/g, "")
-    );
+const amountOf = (value: unknown) =>
+    Number.parseFloat(String(value ?? "").replace(/[^\d.-]/g, ""));
 
 
 export async function POST(
@@ -33,25 +21,16 @@ export async function POST(
 ) {
 
     try {
+        const body = await req.json();
 
-        const body =
-            await req.json();
-
-
-        const {
-            orderCode,
-            payCurrency,
-        } = body;
+        const {orderCode, payCurrency,} = body;
 
 
         /* =========================
            VALIDATION
         ========================= */
 
-        if (
-            !orderCode ||
-            !payCurrency
-        ) {
+        if (!orderCode || !payCurrency) {
 
             return NextResponse.json(
                 {
@@ -70,26 +49,14 @@ export async function POST(
            1. GET CML ORDER
         ========================= */
 
-        const orderResponse =
-            await getCmlOrder(
-                orderCode
-            );
+        const orderResponse = await getCmlOrder(orderCode);
 
 
-        const order =
-            orderResponse
-                ?.success?.order ??
-            orderResponse
-                ?.success?.data?.order ??
-            orderResponse
-                ?.data?.order ??
-            orderResponse?.order;
+        const order = orderResponse?.success?.order ?? orderResponse?.success?.data?.order ?? orderResponse?.data?.order ?? orderResponse?.order;
 
 
         if (!order) {
-            throw new Error(
-                "CML order not found"
-            );
+            throw new Error("CML order not found");
         }
 
 
@@ -97,13 +64,8 @@ export async function POST(
            2. CHECK STATUS
         ========================= */
 
-        if (
-            Number(order.status) !== 1
-        ) {
-
-            throw new Error(
-                `CML order is not awaiting payment. Status: ${order.status}`
-            );
+        if (Number(order.status) !== 1) {
+            throw new Error(`CML order is not awaiting payment. Status: ${order.status}`);
         }
 
 
@@ -111,13 +73,9 @@ export async function POST(
            3. GET AUTHORITATIVE PRICE
         ========================= */
 
-        const rawAmount =
-            order.final_amount ??
-            order.total ??
-            order.amount;
+        const rawAmount = order.final_amount ?? order.total ?? order.amount;
 
-        const parsedAmount =
-            amountOf(rawAmount);
+        const parsedAmount = amountOf(rawAmount);
 
         if (
             !Number.isFinite(parsedAmount) ||

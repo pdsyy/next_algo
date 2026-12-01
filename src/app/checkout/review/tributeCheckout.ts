@@ -1,3 +1,5 @@
+import { isTributeProduct, supportsTributeCart, tributeSessionKey, sessionMatchesProduct } from "@/lib/tribute-products";
+
 export type TributeCustomer = {
     expectedTotal?: number;
     firstName: string;
@@ -18,6 +20,7 @@ export type TributeSession = {
     testMode: boolean;
     state: string;
     products?: Product[];
+    productCode?: string;
 };
 
 export function validTributeUrl(value: unknown): value is string {
@@ -35,6 +38,7 @@ function isSession(value: unknown): value is TributeSession {
     return typeof s.token === "string" && s.token.length > 0 &&
         typeof s.orderCode === "string" && s.orderCode.length > 0 &&
         typeof s.testMode === "boolean" && typeof s.state === "string" &&
+        (s.productCode === undefined || isTributeProduct(s.productCode)) &&
         (s.paymentUrl === null || validTributeUrl(s.paymentUrl));
 }
 
@@ -45,10 +49,11 @@ export async function prepareTributeCheckout(
     messages: { error: string; unsupported: string; restoreError: string },
     previousSession?: TributeSession | null,
 ): Promise<TributeSession> {
-    if (products.length !== 1 || products[0].id !== "aero-ea" || products[0].quantity !== 1) {
+    if (!supportsTributeCart(products)) {
         throw new Error(messages.unsupported);
     }
-    const key = `aw_tribute_shop_session_v1:${customer.checkoutReference}:${customer.deliveryLanguage}`;
+    const productCode = products[0].id;
+    const key = tributeSessionKey(customer.checkoutReference, customer.deliveryLanguage, productCode);
     let cached: unknown = previousSession;
     if (!cached) {
         try { cached = JSON.parse(sessionStorage.getItem(key) ?? "null"); }
@@ -59,14 +64,15 @@ export async function prepareTributeCheckout(
     if (cached) {
         // An existing order must be checked on the server before reusing its link.
         // In particular, never redirect a paid/manual-review order to checkout.
-        if (!isSession(cached)) throw new Error(messages.restoreError);
+        if (!isSession(cached) || !sessionMatchesProduct(cached, productCode)) throw new Error(messages.restoreError);
         const response = await fetch("/api/payments/tribute-shop/restore", {
             headers: { Authorization: `Bearer ${cached.token}` }, cache: "no-store",
         });
         const result = await response.json();
         if (!response.ok || result.success !== true || !isSession(result.session) ||
             result.session.token !== cached.token || result.session.orderCode !== cached.orderCode ||
-            result.session.testMode !== cached.testMode || result.state !== result.session.state) {
+            result.session.testMode !== cached.testMode || result.state !== result.session.state ||
+            !sessionMatchesProduct(result.session, productCode)) {
             throw new Error(messages.restoreError);
         }
         prepared = result.session;
@@ -75,11 +81,11 @@ export async function prepareTributeCheckout(
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 action: "create-order", paymentProvider: "tribute", ...customer,
-                items: [{ productCode: "aero-ea", quantity: 1 }],
+                items: [{ productCode, quantity: 1 }],
             }),
         });
         const result = await response.json();
-        if (!response.ok || result.success !== true || !isSession(result.tribute)) {
+        if (!response.ok || result.success !== true || !isSession(result.tribute) || !sessionMatchesProduct(result.tribute, productCode)) {
             const detail = result.error ?? result.message;
             throw new Error(typeof detail === "string" ? detail : messages.error);
         }
@@ -90,11 +96,11 @@ export async function prepareTributeCheckout(
         // Restore alone does not tell us the old amount. Verify it server-side before redirect.
         const response = await fetch("/api/checkout/payment-amount", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token: prepared.token, expectedTotal: customer.expectedTotal }),
+            body: JSON.stringify({ token: prepared.token, expectedTotal: customer.expectedTotal, productCode }),
         });
         if (!response.ok) throw new Error(messages.restoreError);
     }
-    prepared = { ...prepared, products: products.map(({ id, name, imageSrc }) => ({ id, name, imageSrc })) };
+    prepared = { ...prepared, productCode, products: products.map(({ id, name, imageSrc }) => ({ id, name, imageSrc })) };
     try { sessionStorage.setItem(key, JSON.stringify(prepared)); }
     catch { /* Same-tab return also carries the server-issued recovery token. */ }
     return prepared;

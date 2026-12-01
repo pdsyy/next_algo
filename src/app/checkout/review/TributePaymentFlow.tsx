@@ -5,6 +5,7 @@ import {clearReferralCode} from "@/lib/referral";
 import {useCart} from "@/components/cartPopup/CartProvider";
 import {useLanguage} from "@/context/LanguageProvider";
 import "./paymentFlow.css"
+import { isTributeProduct, TRIBUTE_PRODUCTS, supportsTributeCart, tributeSessionKey, sessionMatchesProduct } from "@/lib/tribute-products";
 
 type Customer = {
     firstName: string; lastName: string; email: string; referralCode: string;
@@ -12,7 +13,7 @@ type Customer = {
     verificationRef?: string; checkoutReference: string;
 };
 type SuccessProduct = { id: string; name: string; imageSrc?: string };
-type Session = { products?: SuccessProduct[]; token: string; paymentUrl: string | null; state?: string; orderCode: string; testMode: boolean };
+type Session = { productCode?: string; products?: SuccessProduct[]; token: string; paymentUrl: string | null; state?: string; orderCode: string; testMode: boolean };
 function validPaymentUrl(value: unknown): value is string {
     if (typeof value !== "string") return false;
     try {
@@ -38,7 +39,7 @@ const copy = {
         test_paid: "Test event processed. No payment was recorded in CML and no license was activated.",
         manual_review: "This payment needs support review. Do not pay again.",
         test: "Checkout is disabled in test mode. No payment will be created.",
-        unsupported: "Tribute currently supports a single Aero license. Use crypto for other products or a mixed cart.",
+        unsupported: "Tribute supports one Aero or Terra license per order. Use crypto for other products or a mixed cart.",
         error: "Unable to prepare the payment. Please try again.",
         statusError: "Unable to check status. Retrying…",
         restoreError: "Unable to restore this order. Contact support with your order number.",
@@ -60,7 +61,7 @@ const copy = {
         test_paid: "Тестовое событие обработано. Оплата в CML не записана, лицензия не активирована.",
         manual_review: "Нужна проверка платежа поддержкой. Не оплачивайте повторно.",
         test: "В тестовом режиме создание оплаты отключено.",
-        unsupported: "Через Tribute пока доступна одна лицензия Aero. Для других товаров и смешанной корзины используйте криптооплату.",
+        unsupported: "Через Tribute можно оплатить одну лицензию Aero или Terra за заказ. Для других товаров и смешанной корзины используйте криптооплату.",
         error: "Не удалось подготовить оплату. Попробуйте ещё раз.",
         statusError: "Не удалось проверить статус. Повторяем…",
         restoreError: "Не удалось восстановить заказ. Обратитесь в поддержку с номером заказа.",
@@ -82,7 +83,7 @@ const copy = {
         test_paid: "Тестову подію оброблено. Оплату в CML не записано, ліцензію не активовано.",
         manual_review: "Платіж потребує перевірки підтримкою. Не оплачуйте повторно.",
         test: "У тестовому режимі створення оплати вимкнено.",
-        unsupported: "Через Tribute поки доступна одна ліцензія Aero. Для інших товарів і змішаного кошика використовуйте криптооплату.",
+        unsupported: "Через Tribute можна оплатити одну ліцензію Aero або Terra за замовлення. Для інших товарів і змішаного кошика використовуйте криптооплату.",
         error: "Не вдалося підготувати оплату. Спробуйте ще раз.",
         statusError: "Не вдалося перевірити статус. Повторюємо…",
         restoreError: "Не вдалося відновити замовлення. Зверніться до підтримки з номером замовлення.",
@@ -104,9 +105,9 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const inFlight = useRef(false);
-    const supported = items.length === 1 && items[0].id === "aero-ea" && items[0].quantity === 1;
+    const supported = supportsTributeCart(items);
     const key = recoveryToken ? `aw_tribute_shop_recovery_v1:${recoveryToken.slice(0, 32)}` :
-        `aw_tribute_shop_session_v1:${customer.checkoutReference}:${customer.deliveryLanguage}`;
+        tributeSessionKey(customer.checkoutReference, customer.deliveryLanguage, items[0]?.id ?? "");
     useEffect(() => {
         setSession(null);
         setState("created");
@@ -121,13 +122,13 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
         }
         successProducts.current = items.map(item => {
             const details = savedItems.find(p => p.id === item.id) ?? cartItems.find(p => p.id === item.id);
-            return {id: item.id, name: details?.name ?? "Aero", imageSrc: details?.imageSrc};
+            return {id: item.id, name: details?.name ?? (isTributeProduct(item.id) ? TRIBUTE_PRODUCTS[item.id].name : item.id), imageSrc: details?.imageSrc};
         });
         if (recoveryToken) return;
         try {
             const value = JSON.parse(sessionStorage.getItem(key) ?? "null");
             if (value && typeof value.token === "string" && (value.paymentUrl === null || validPaymentUrl(value.paymentUrl)) && typeof value.orderCode === "string" &&
-                value.testMode === false) {
+                value.testMode === false && sessionMatchesProduct(value, items[0]?.id ?? "")) {
                 setSession(value);
                 setState(value.state ?? "pending");
                 if (Array.isArray(value.products) && value.products.length === items.length &&
@@ -159,8 +160,13 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
                     typeof result.session.orderCode !== "string" || (result.session.paymentUrl !== null && !validPaymentUrl(result.session.paymentUrl)) ||
                     typeof result.session.testMode !== "boolean") throw new Error("Restore failed");
                 if (cancelled) return;
-                setSession({ ...result.session, products: [{ id: "aero-ea", name: "Aero", imageSrc: cartItems.find(p => p.id === "aero-ea")?.imageSrc }] });
-                successProducts.current = [{ id: "aero-ea", name: "Aero", imageSrc: cartItems.find(p => p.id === "aero-ea")?.imageSrc }];
+                // Recover product identity from the server even in a fresh browser tab.
+                const productCode = result.session.productCode;
+                if (!isTributeProduct(productCode)) throw new Error("Unknown order product");
+                const restoredProducts = [{ id: productCode, name: TRIBUTE_PRODUCTS[productCode].name,
+                    imageSrc: cartItems.find(p => p.id === productCode)?.imageSrc }];
+                setSession({ ...result.session, products: restoredProducts });
+                successProducts.current = restoredProducts;
                 setState(result.state);
             } catch {
                 if (!cancelled) {
@@ -251,11 +257,11 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
                 method: "POST", headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
                     action: "create-order", paymentProvider: "tribute", ...customer,
-                    items: [{productCode: "aero-ea", quantity: 1}]
+                    items: [{productCode: items[0].id, quantity: 1}]
                 }),
             });
             const result = await response.json();
-            if (!response.ok || !result.success || !result.tribute?.token || (result.tribute.paymentUrl !== null && !validPaymentUrl(result.tribute.paymentUrl))) throw new Error(result.error || t.error);
+            if (!response.ok || !result.success || !result.tribute?.token || !sessionMatchesProduct(result.tribute, items[0].id) || (result.tribute.paymentUrl !== null && !validPaymentUrl(result.tribute.paymentUrl))) throw new Error(result.error || t.error);
             const prepared: Session = {...result.tribute, products: successProducts.current};
             setSession(prepared);
             setState(prepared.state ?? "pending");

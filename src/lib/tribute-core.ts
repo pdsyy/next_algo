@@ -35,6 +35,7 @@ export function subscriptionKey(p: any) {
 }
 export function parsePurchase(body: any) {
     const p = body?.payload;
+
     if (body?.name !== "new_subscription" || !p) throw new Error("Unsupported event");
     if (p.period !== "onetime" || p.type !== "regular") throw new Error("Only regular onetime subscriptions are supported");
     if (!Number.isSafeInteger(p.price) || p.price <= 0) throw new Error("Invalid gross price");

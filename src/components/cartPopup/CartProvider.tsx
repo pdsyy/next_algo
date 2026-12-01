@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import type { CartItem } from "./CartPopup";
+import { TERRA_PRICE_USD } from "@/lib/tribute-products";
 import {usePathname} from "next/navigation";
 
 const CART_STORAGE_KEY = "algo_world_cart_v1";
@@ -59,10 +60,10 @@ function normalizeItems(value: unknown): CartItem[] {
 
         uniqueItems.set(item.id, {
             id: item.id,
-            name: item.name,
+            name: item.id === "terra-ea" ? "TERRA EA" : item.name,
             subtitle: typeof item.subtitle === "string" ? item.subtitle : undefined,
             imageSrc: typeof item.imageSrc === "string" ? item.imageSrc : undefined,
-            unitPrice: item.unitPrice,
+            unitPrice: item.id === "terra-ea" ? TERRA_PRICE_USD : item.unitPrice,
             quantity: 1,
         });
     }

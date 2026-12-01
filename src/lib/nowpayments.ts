@@ -68,14 +68,11 @@ export async function createNowPayment({
     console.log(
         "NOWPAYMENTS CREATE CONFIG:",
         {
-            mode:
-                IS_SANDBOX
+            mode: IS_SANDBOX
                     ? "sandbox"
                     : "production",
 
-            apiUrl:
-            NOWPAYMENTS_API_URL,
-
+            apiUrl: NOWPAYMENTS_API_URL,
             orderId,
 
             priceAmount,
@@ -90,24 +87,12 @@ export async function createNowPayment({
 
 
     const requestBody = {
-        price_amount:
-        priceAmount,
-
-        price_currency:
-            priceCurrency.toLowerCase(),
-
-        pay_currency:
-            payCurrency.toLowerCase(),
-
-        order_id:
-        orderId,
-
-        order_description:
-            description ??
-            `Algo Bots order ${orderId}`,
-
-        ipn_callback_url:
-        ipnCallbackUrl,
+        price_amount: priceAmount,
+        price_currency: priceCurrency.toLowerCase(),
+        pay_currency: payCurrency.toLowerCase(),
+        order_id: orderId,
+        order_description: description ?? `Algo Bots order ${orderId}`,
+        ipn_callback_url: ipnCallbackUrl,
     };
 
 
@@ -118,35 +103,25 @@ export async function createNowPayment({
                 method: "POST",
 
                 headers: {
-                    "Content-Type":
-                        "application/json",
-
-                    "x-api-key":
-                        getNowPaymentsApiKey(),
+                    "Content-Type": "application/json",
+                    "x-api-key": getNowPaymentsApiKey(),
                 },
 
-                body:
-                    JSON.stringify(
-                        requestBody
-                    ),
-
+                body: JSON.stringify(requestBody),
                 cache: "no-store",
             }
         );
 
 
-    const text =
-        await response.text();
+    const text = await response.text();
 
 
     let data: any;
 
     try {
-        data =
-            JSON.parse(text);
+        data = JSON.parse(text);
     } catch {
-        data =
-            text;
+        data = text;
     }
 
 
@@ -155,30 +130,17 @@ export async function createNowPayment({
         console.error(
             "NOWPAYMENTS CREATE ERROR:",
             {
-                status:
-                response.status,
-
+                status: response.status,
                 data,
             }
         );
 
 
-        throw new Error(
-            data?.message ??
-            data?.error ??
-            `NOWPayments payment creation failed: ${response.status}`
-        );
+        throw new Error(data?.message ?? data?.error ?? `NOWPayments payment creation failed: ${response.status}`);
     }
 
 
-    console.log(
-        `NOWPayments ${
-            IS_SANDBOX
-                ? "SANDBOX"
-                : "PRODUCTION"
-        } payment created:`,
-        data
-    );
+    console.log(`NOWPayments ${IS_SANDBOX ? "SANDBOX" : "PRODUCTION"} payment created:`, data);
 
 
     return data;
@@ -189,14 +151,10 @@ export async function createNowPayment({
    GET PAYMENT STATUS
 ========================= */
 
-export async function getNowPaymentStatus(
-    paymentId: string
-) {
+export async function getNowPaymentStatus(paymentId: string) {
 
     if (!paymentId) {
-        throw new Error(
-            "paymentId is required"
-        );
+        throw new Error("paymentId is required");
     }
 
 
@@ -223,24 +181,18 @@ export async function getNowPaymentStatus(
     let data: any;
 
     try {
-        data =
-            JSON.parse(text);
+        data = JSON.parse(text);
     } catch {
-        data =
-            text;
+        data = text;
     }
 
 
     if (!response.ok) {
 
-        console.error(
-            "NOWPAYMENTS STATUS ERROR:",
+        console.error("NOWPAYMENTS STATUS ERROR:",
             {
-                status:
-                response.status,
-
+                status: response.status,
                 paymentId,
-
                 data,
             }
         );
@@ -259,13 +211,8 @@ export async function getNowPaymentStatus(
         {
             paymentId,
 
-            mode:
-                IS_SANDBOX
-                    ? "sandbox"
-                    : "production",
-
-            status:
-            data?.payment_status,
+            mode: IS_SANDBOX ? "sandbox" : "production",
+            status: data?.payment_status,
         }
     );
 

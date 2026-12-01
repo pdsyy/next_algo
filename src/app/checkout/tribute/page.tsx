@@ -32,6 +32,6 @@ export default function TributeOrderReturnPage() {
         onClose={() => window.location.assign("/")}
         recoveryToken={token}
         customer={{ firstName: "", lastName: "", email: "", referralCode: "", deliveryLanguage: "en", existingCustomer: false, checkoutReference: "recovery" }}
-        items={[{ id: "aero-ea", quantity: 1 }]}
+        items={[]} // Restored product identity comes from the authenticated server session.
     />;
 }

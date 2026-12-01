@@ -32,8 +32,6 @@ const CalculatorSection = ({startPercentage}:any) => {
     const [rate, setRate] = useState(startPercentage);
     const [refillSum, setRefillSum] = useState(0);
 
-    // В состоянии храним стабильные значения, а не переведённый текст.
-    // Благодаря этому расчёт одинаково работает на UA / RU / EN.
     const [periodUnit, setPeriodUnit] = useState<PeriodUnit>("year");
     const [rateFrequency, setRateFrequency] = useState<Frequency>("yearly");
     const [refillFrequency, setRefillFrequency] = useState<Frequency>("yearly");
@@ -47,12 +45,9 @@ const CalculatorSection = ({startPercentage}:any) => {
         let elapsedMonths = 0;
         const results: CalculationResult[] = [];
 
-        // Один ряд таблицы — один выбранный пользователем период.
         const iterations = years;
         const monthsInPeriod = periodUnit === "year" ? 12 : 1;
 
-        // Если ставка годовая, переводим её в эквивалентную месячную.
-        // За 12 месяцев итоговая доходность будет равна указанной годовой ставке.
         const monthlyRate =
             rateFrequency === "monthly"
                 ? rate / 100
@@ -69,8 +64,7 @@ const CalculatorSection = ({startPercentage}:any) => {
                 periodIncome += monthlyProfit;
                 elapsedMonths += 1;
 
-                const shouldRefill =
-                    refillFrequency === "monthly" || elapsedMonths % 12 === 0;
+                const shouldRefill = refillFrequency === "monthly" || elapsedMonths % 12 === 0;
 
                 if (shouldRefill) {
                     currentBalance += refillSum;

@@ -1615,8 +1615,7 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
                     },
 
                     uTexelSize: {
-                        value:
-                        simTexelSize
+                        value: simTexelSize
                     },
                 }
             );
@@ -1661,8 +1660,7 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
                     },
 
                     uTexelSize: {
-                        value:
-                        simTexelSize
+                        value: simTexelSize
                     },
                 }
             );
@@ -1677,34 +1675,19 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
 
             new THREE.ShaderMaterial({
 
-                vertexShader:
-                PASS_VERTEX,
-
-                fragmentShader:
-                DISPLAY_FRAGMENT,
-
-                transparent:
-                    true,
-
-                depthTest:
-                    false,
-
-                depthWrite:
-                    false,
-
-                blending:
-                THREE.NormalBlending,
-
+                vertexShader: PASS_VERTEX,
+                fragmentShader: DISPLAY_FRAGMENT,
+                transparent: true,
+                depthTest: false,
+                depthWrite: false,
+                blending: THREE.NormalBlending,
                 uniforms: {
-
                     uBaseTexture: {
-                        value:
-                        baseTexture
+                        value: baseTexture
                     },
 
                     uRevealTexture: {
-                        value:
-                        videoTexture
+                        value: videoTexture
                     },
 
                     uDye: {
@@ -1713,28 +1696,23 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
                     },
 
                     uRevealSize: {
-                        value:
-                        SETTINGS.revealSize
+                        value: SETTINGS.revealSize
                     },
 
                     uEdgeSoftness: {
-                        value:
-                        SETTINGS.edgeSoftness
+                        value: SETTINGS.edgeSoftness
                     },
 
                     uEdgeWidth: {
-                        value:
-                        SETTINGS.edgeWidth
+                        value: SETTINGS.edgeWidth
                     },
 
                     uBaseImageAspect: {
-                        value:
-                        baseAspect
+                        value: baseAspect
                     },
 
                     uRevealImageAspect: {
-                        value:
-                        revealAspect
+                        value: revealAspect
                     },
 
                     uRevealScale: {
@@ -1771,39 +1749,23 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
                     },
 
                     uBoxMax: {
-                        value:
-                            new THREE.Vector2(
-                                1,
-                                1
-                            )
+                        value: new THREE.Vector2(1, 1)
                     },
 
                     uVideoBoxMin: {
-                        value:
-                            new THREE.Vector2(
-                                0,
-                                0
-                            )
+                        value: new THREE.Vector2(0, 0)
                     },
 
                     uVideoBoxMax: {
-                        value:
-                            new THREE.Vector2(
-                                1,
-                                1
-                            )
+                        value: new THREE.Vector2(1, 1)
                     },
 
                     uBoxAspect: {
-                        value:
-                            1057 / 273
+                        value: 1057 / 273
                     },
 
                     uInkColor: {
-                        value:
-                            new THREE.Color(
-                                SETTINGS.inkColor
-                            )
+                        value: new THREE.Color(SETTINGS.inkColor)
                     },
                 },
             });
@@ -1813,18 +1775,13 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
         const displayMesh =
 
             new THREE.Mesh(
-                new THREE.PlaneGeometry(
-                    2,
-                    2
-                ),
+                new THREE.PlaneGeometry(2, 2),
 
                 displayMaterial
             );
 
 
-        displayScene.add(
-            displayMesh
-        );
+        displayScene.add(displayMesh);
 
 
 
@@ -1832,27 +1789,11 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
            PASS
         ===================================================== */
 
-        const renderPass = (
-            material:
-                THREE.ShaderMaterial,
+        const renderPass = (material: THREE.ShaderMaterial, target: THREE.WebGLRenderTarget) => {
 
-            target:
-                THREE.WebGLRenderTarget
-        ) => {
-
-            passMesh.material =
-                material;
-
-
-            renderer.setRenderTarget(
-                target
-            );
-
-
-            renderer.render(
-                passScene,
-                passCamera
-            );
+            passMesh.material = material;
+            renderer.setRenderTarget(target);
+            renderer.render(passScene, passCamera);
         };
 
 
@@ -1861,15 +1802,11 @@ const AlgoReveal = ({onStage, onReady}: { onStage?: (s: "chunk" | "image" | "vid
            CLEAR
         ===================================================== */
 
-        renderer.setClearColor(
-            0x000000,
-            0
-        );
+        renderer.setClearColor(0x000000, 0);
 
 
         const clearTarget = (
-            target:
-                THREE.WebGLRenderTarget
+            target: THREE.WebGLRenderTarget
         ) => {
 
             renderer.setRenderTarget(

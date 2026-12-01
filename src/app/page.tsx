@@ -912,7 +912,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                     <span>USD</span>
                                                 </div>
                                             </div>
-                                            {el.name === "Aero EA" ?
+                                            {el.name !== "Aero EA" ?
                                                 <div className="bot_marquee">
                                                     <div className="bot_marquee_group">
                                                         <span className="marquee_text" key={el.name+idx}>One-time payment · Lifetime access · All updates included · One-time payment · Lifetime access · </span>
@@ -920,9 +920,9 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
 
                                                 </div> : ""}
 
-                                            <a href={el.name === "Aero EA" ? el.href : ""}>
+                                            <a href={el.name !== "Hydro EA" ? el.href : ""}>
                                                 <div className="bot_more_details">
-                                                    {el.name === "Aero EA" ? t.home.catalog.moreDetails : t.home.catalog.comingSoon}
+                                                    {el.name !== "Hydro EA" ? t.home.catalog.moreDetails : t.home.catalog.comingSoon}
                                                 </div>
                                             </a>
                                             {el.name !== "Aero EA" ?
@@ -1015,7 +1015,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                 </div>
                                             </div>
 
-                                            {el.name === "Aero EA" ?
+                                            {el.name !== "Hydro EA" ?
                                                 <div className="bot_marquee">
                                                     <div className="bot_marquee_group">
                                                         <span className="marquee_text" key={el.name+idx}>{el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded} · {el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded}</span>
@@ -1024,12 +1024,12 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                 </div> : ""}
 
 
-                                            <a href={el.name === "Aero EA" ? el.href : ""}>
+                                            <a href={el.name !== "Hydro EA" ? el.href : ""}>
                                                 <div className="bot_more_details">
-                                                    {el.name === "Aero EA" ? t.home.catalog.moreDetails : t.home.catalog.comingSoon}
+                                                    {el.name !== "Hydro EA" ? t.home.catalog.moreDetails : t.home.catalog.comingSoon}
                                                 </div>
                                             </a>
-                                            {el.name !== "Aero EA" ?
+                                            {el.name == "Hydro EA" ?
                                                 <div className="coming_soon_label liquidGlass-wrapper">
                                                     <div className="liquidGlass-effect"></div>
                                                     <div className="liquidGlass-tint"></div>

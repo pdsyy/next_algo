@@ -47,16 +47,10 @@ const CalculatorSection = ({startPercentage}:any) => {
         let elapsedMonths = 0;
         const results: CalculationResult[] = [];
 
-        // Один ряд таблицы — один выбранный пользователем период.
         const iterations = years;
         const monthsInPeriod = periodUnit === "year" ? 12 : 1;
 
-        // Если ставка годовая, переводим её в эквивалентную месячную.
-        // За 12 месяцев итоговая доходность будет равна указанной годовой ставке.
-        const monthlyRate =
-            rateFrequency === "monthly"
-                ? rate / 100
-                : Math.pow(1 + rate / 100, 1 / 12) - 1;
+        const monthlyRate = rateFrequency === "monthly" ? rate / 100 : Math.pow(1 + rate / 100, 1 / 12) - 1;
 
         for (let i = 1; i <= iterations; i++) {
             let periodIncome = 0;

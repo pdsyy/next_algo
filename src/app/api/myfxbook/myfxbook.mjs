@@ -1,4 +1,3 @@
-// Server-side only. Never import this module into a client component.
 export const ACCOUNTS = Object.freeze({ current: 12205723, darwinex: 12209314, legacy: 12232265 });
 export class MyfxbookError extends Error {
   constructor(code, stage = null, upstreamMessage = null, httpStatus = null) {
@@ -49,7 +48,9 @@ export function normalizeGain(input) {
   // The endpoint provides growth-chart values. Do not sum dailyGain.value.
   return [...dates.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
-export function createMyfxbookService({ fetcher = fetch, env = process.env, now = Date.now } = {}) {
+// Each factory instance has its own account mapping, result cache and in-flight requests.
+// The default remains Aero for the existing /api/myfxbook route.
+export function createMyfxbookService({ fetcher = fetch, env = process.env, now = Date.now, accounts = ACCOUNTS } = {}) {
   const cache = new Map(), pending = new Map();
   async function call(method, params) {
     const url = new URL(`https://www.myfxbook.com/api/${method}.json`);
@@ -70,7 +71,7 @@ export function createMyfxbookService({ fetcher = fetch, env = process.env, now 
     }
     return result;
   }
-  async function download(key) {
+  async function download(key, accountId) {
     const email = env.MYFXBOOK_EMAIL, password = env.MYFXBOOK_PASSWORD;
     if (!email || !password) throw new MyfxbookError('NOT_CONFIGURED');
     // A fresh session for each refresh avoids reusing an IP-bound session across serverless instances.
@@ -80,32 +81,36 @@ export function createMyfxbookService({ fetcher = fetch, env = process.env, now 
     const session = login.session;
     try {
       const data = await call('get-daily-gain', {
-        session, id: String(ACCOUNTS[key]), start: '2000-01-01',
-        // Include the current broker day even when it is ahead of UTC.
+        session, id: String(accountId), start: '2000-01-01',
         end: new Date(now() + 86400000).toISOString().slice(0, 10),
       });
-      return { account: key, accountId: ACCOUNTS[key], metric: 'gain', unit: '%', points: normalizeGain(data.dailyGain), fetchedAt: new Date(now()).toISOString() };
+      return { account: key, accountId, metric: 'gain', unit: '%', points: normalizeGain(data.dailyGain), fetchedAt: new Date(now()).toISOString() };
     } finally {
-      // No raw URLs, credentials, sessions or response bodies are logged/returned.
       await call('logout', { session }).catch(() => {});
     }
   }
   return async function getAccount(key) {
-    if (!Object.hasOwn(ACCOUNTS, key)) throw new MyfxbookError('INVALID_ACCOUNT');
-    const previous = cache.get(key);
+    if (!Object.hasOwn(accounts, key)) throw new MyfxbookError('INVALID_ACCOUNT');
+    const configuredId = String(accounts[key] ?? '').trim();
+    const accountId = Number(configuredId);
+    if (!/^[1-9]\d*$/.test(configuredId) || !Number.isSafeInteger(accountId)) {
+      throw new MyfxbookError('NOT_CONFIGURED');
+    }
+    const cacheKey = `${key}:${accountId}`;
+    const previous = cache.get(cacheKey);
     if (previous && previous.until > now()) {
       if (previous.error) throw previous.error;
       return previous.value;
     }
-    if (pending.has(key)) return pending.get(key);
-    const task = download(key).then(value => {
-      cache.set(key, { value, until: now() + 15 * 60 * 1000 });
+    if (pending.has(cacheKey)) return pending.get(cacheKey);
+    const task = download(key, accountId).then(value => {
+      cache.set(cacheKey, { value, until: now() + 15 * 60 * 1000 });
       return value;
     }).catch(error => {
-      cache.set(key, { error, until: now() + 30000 });
+      cache.set(cacheKey, { error, until: now() + 30000 });
       throw error;
-    }).finally(() => pending.delete(key));
-    pending.set(key, task);
+    }).finally(() => pending.delete(cacheKey));
+    pending.set(cacheKey, task);
     return task;
   };
 }

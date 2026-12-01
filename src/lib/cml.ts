@@ -23,10 +23,7 @@ function createCmlHeaders(rawBody: string) {
     const canonicalString =
         `${apiKey}.${timestamp}.${bodyHash}`;
 
-    const signature = crypto
-        .createHmac("sha256", apiSecret)
-        .update(canonicalString)
-        .digest("base64");
+    const signature = crypto.createHmac("sha256", apiSecret).update(canonicalString).digest("base64");
 
     return {
         "Content-Type": "application/json",
@@ -88,22 +85,15 @@ async function cmlRequest<T = any>(
 }
 
 
-/* =========================
-   CATALOG
-========================= */
 
-export async function getCmlProducts(
-    countryCode?: string
-) {
+export async function getCmlProducts(countryCode?: string) {
     return cmlRequest(
         "/sales-channel/catalog",
-        {
-            channel: CML_CHANNEL,
+        {channel: CML_CHANNEL,
 
             ...(countryCode
                 ? {
-                    country_code:
-                        countryCode.toUpperCase(),
+                    country_code: countryCode.toUpperCase(),
                 }
                 : {}),
         }
@@ -118,11 +108,9 @@ export async function getCmlProducts(
 export async function getCmlProductByCode(
     productCode: string
 ) {
-    const catalog =
-        await getCmlProducts();
+    const catalog = await getCmlProducts();
 
-    const data =
-        catalog?.success;
+    const data = catalog?.success;
 
     if (!data?.available) {
         throw new Error(
@@ -130,9 +118,7 @@ export async function getCmlProductByCode(
         );
     }
 
-    const product =
-        data.products?.find(
-            (item: any) =>
+    const product = data.products?.find((item: any) =>
                 item.code === productCode ||
                 item.product?.code === productCode
         );
@@ -300,25 +286,13 @@ export async function createCmlOrder({
         );
     }
 
-    const normalizedReferralCode =
-        referralCode?.trim();
+    const normalizedReferralCode = referralCode?.trim();
+    const normalizedVerificationRef = verificationRef?.trim();
+    const normalizedCheckoutReference = checkoutReference?.trim();
 
-    const normalizedVerificationRef =
-        verificationRef?.trim();
+    const isExistingCustomer = Boolean(existingCustomer || normalizedVerificationRef);
 
-    const normalizedCheckoutReference =
-        checkoutReference?.trim();
-
-    const isExistingCustomer =
-        Boolean(
-            existingCustomer ||
-            normalizedVerificationRef
-        );
-
-    if (
-        isExistingCustomer &&
-        !normalizedVerificationRef
-    ) {
+    if (isExistingCustomer && !normalizedVerificationRef) {
         throw new Error(
             "Existing CML customer requires email verification"
         );
@@ -372,9 +346,7 @@ export async function createCmlOrder({
    CONFIRM ORDER
 ========================= */
 
-export async function confirmCmlOrder(
-    orderId: number
-) {
+export async function confirmCmlOrder(orderId: number) {
     return cmlRequest(
         "/order/confirm",
         {
@@ -426,12 +398,8 @@ export async function recordCmlPayment({
         {
             payment: {
                 order_code: orderCode,
-
                 provider,
-
-                provider_txn_id:
-                providerTransactionId,
-
+                provider_txn_id: providerTransactionId,
                 amount,
 
                 // CML:

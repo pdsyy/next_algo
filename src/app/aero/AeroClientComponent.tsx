@@ -2,7 +2,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 
 import TradeWorkflowVisual from "./components/Tradeworkflowvisual/TradeWorkflowVisual"
-import info_icon_mt4 from "./images/info-icon-mt4.svg"
 import test_results_aero from "./images/aero_test_results.png"
 import feature_shield_mobile from "./images/feature_shield_mobile.webp"
 import refresh_feature_mobile1 from "./images/refresh_feature_mobile.webp"
@@ -23,32 +22,21 @@ import line_chart from "./images/line-chart-line (1).svg"
 import filter_line from "./images/filter_line.svg"
 import prev_arrow from "../images/prev-arrow.svg";
 import next_arrow from "../images/next-arrow.svg";
-import mql5_button from "../images/mql_button.svg";
 import {Swiper, SwiperSlide} from "swiper/react";
 import review_image1 from "./images/review_image1.png";
 import review_image2 from "./images/review_image2.png";
 import review_image3 from "./images/review_image3.png";
 import review_image4 from "./images/review_image4.png";
 import review_image5 from "./images/review_image5.png";
-import test_image from "./images/test_image.png";
 import bottom_product_image from "./images/bottom_product_image.webp";
-import logo from "../images/logo.svg";
 import PopupBot from "@/components/PopupBot";
 import {Pagination} from "swiper/modules";
 import AeroTrackRecord from "./components/AeroTrackRecord/AeroTrackRecord"
 import {AnimatePresence, HTMLMotionProps, motion} from "framer-motion";
-import aeroPreview from "./images/aero_preview_t.png";
-//import aeroVideo from "./images/aeroMainVideo.mp4";
-import preview from "../images/logo192.png"
 import {useLanguage} from "@/context/LanguageProvider";
 import CalculatorSectionAero from "@/components/CalculatorSectionAero";
-import tg_icon from "../images/tg_icon.svg";
-import youtube_icon from "../images/youtube_icon.svg";
 import {useThxContext} from "@/context/ThxContext";
-import lines from "@/app/images/bottom_lines.svg";
-import Footer from "@/components/Footer";
 import AddToCartButton from "@/components/cartPopup/AddToCartButton";
-import TripleHandler from "@/app/aero/components/TripleHandler";
 import EarthFooter from "@/app/aero/components/EarthFooter";
 import {useScroll} from "@/context/ScrollContext";
 import PageLoader, {LoaderStage} from "@/app/Pageloader";

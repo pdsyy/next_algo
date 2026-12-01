@@ -1,10 +1,5 @@
-import {
-    NextRequest,
-    NextResponse,
-} from "next/server";
-
+import {NextRequest, NextResponse} from "next/server";
 import crypto from "crypto";
-
 import {getCmlOrder, recordCmlPayment,} from "@/lib/cml";
 
 import {sendTelegramPurchaseNotification,} from "@/lib/telegram";
@@ -18,9 +13,7 @@ export const dynamic = "force-dynamic";
    SORT OBJECT
 ========================= */
 
-function sortObject(
-    value: any
-): any {
+function sortObject(value: any): any {
 
     if (Array.isArray(value)) {
         return value.map(
@@ -29,24 +22,12 @@ function sortObject(
     }
 
 
-    if (
-        value !== null &&
-        typeof value === "object"
-    ) {
+    if (value !== null && typeof value === "object") {
 
-        return Object.keys(value)
-            .sort()
-            .reduce(
-                (
-                    result:
-                        Record<string, any>,
-                    key
-                ) => {
-
+        return Object.keys(value).sort().reduce(
+                (result: Record<string, any>, key) => {
                     result[key] =
-                        sortObject(
-                            value[key]
-                        );
+                        sortObject(value[key]);
 
                     return result;
 
@@ -66,27 +47,11 @@ function sortObject(
 
 function getNowPaymentsIpnSecret() {
 
-    const isSandbox =
-        process.env
-            .NOWPAYMENTS_MODE ===
-        "sandbox";
-
-
-    const secret =
-        isSandbox
-            ? process.env
-                .NOWPAYMENTS_SANDBOX_IPN_SECRET
-            : process.env
-                .NOWPAYMENTS_IPN_SECRET;
-
+    const isSandbox = process.env.NOWPAYMENTS_MODE === "sandbox";
+    const secret = isSandbox ? process.env.NOWPAYMENTS_SANDBOX_IPN_SECRET : process.env.NOWPAYMENTS_IPN_SECRET;
 
     if (!secret) {
-
-        throw new Error(
-            isSandbox
-                ? "NOWPAYMENTS_SANDBOX_IPN_SECRET is missing"
-                : "NOWPAYMENTS_IPN_SECRET is missing"
-        );
+        throw new Error(isSandbox ? "NOWPAYMENTS_SANDBOX_IPN_SECRET is missing" : "NOWPAYMENTS_IPN_SECRET is missing");
     }
 
 
@@ -98,35 +63,14 @@ function getNowPaymentsIpnSecret() {
    VERIFY SIGNATURE
 ========================= */
 
-function verifyNowPaymentsSignature(
-    body: any,
-    receivedSignature: string
-) {
+function verifyNowPaymentsSignature(body: any, receivedSignature: string) {
 
-    const secret =
-        getNowPaymentsIpnSecret();
+    const secret = getNowPaymentsIpnSecret();
+    const sortedBody = sortObject(body);
+    const stringifiedBody = JSON.stringify(sortedBody);
 
 
-    const sortedBody =
-        sortObject(body);
-
-
-    const stringifiedBody =
-        JSON.stringify(
-            sortedBody
-        );
-
-
-    const calculatedSignature =
-        crypto
-            .createHmac(
-                "sha512",
-                secret
-            )
-            .update(
-                stringifiedBody
-            )
-            .digest("hex");
+    const calculatedSignature = crypto.createHmac("sha512", secret).update(stringifiedBody).digest("hex");
 
 
     console.log(
@@ -144,33 +88,16 @@ function verifyNowPaymentsSignature(
     );
 
 
-    const receivedBuffer =
-        Buffer.from(
-            receivedSignature,
-            "hex"
-        );
+    const receivedBuffer = Buffer.from(receivedSignature, "hex");
+    const calculatedBuffer = Buffer.from(calculatedSignature, "hex");
 
 
-    const calculatedBuffer =
-        Buffer.from(
-            calculatedSignature,
-            "hex"
-        );
-
-
-    if (
-        receivedBuffer.length !==
-        calculatedBuffer.length
-    ) {
-
+    if (receivedBuffer.length !== calculatedBuffer.length) {
         return false;
     }
 
 
-    return crypto.timingSafeEqual(
-        receivedBuffer,
-        calculatedBuffer
-    );
+    return crypto.timingSafeEqual(receivedBuffer, calculatedBuffer);
 }
 
 
@@ -178,21 +105,11 @@ function verifyNowPaymentsSignature(
    NORMALIZE AMOUNT
 ========================= */
 
-function normalizeAmount(
-    value: unknown
-) {
+function normalizeAmount(value: unknown) {
 
-    const normalized =
-        String(value)
-            .replace(
-                /[^\d.-]/g,
-                ""
-            );
+    const normalized = String(value).replace(/[^\d.-]/g, "");
 
-
-    return parseFloat(
-        normalized
-    );
+    return parseFloat(normalized);
 }
 
 
@@ -275,13 +192,9 @@ function extractCustomer(order: any) {
 
 
 
-export async function POST(
-    req: NextRequest
-) {
+export async function POST(req: NextRequest) {
 
-    console.log(
-        "=================================="
-    );
+    console.log("==================================");
 
     console.log(
         "NOWPAYMENTS WEBHOOK POST RECEIVED"
@@ -306,14 +219,10 @@ export async function POST(
            1. HEADERS
         ========================= */
 
-        const signature =
-            req.headers.get(
-                "x-nowpayments-sig"
-            );
+        const signature = req.headers.get("x-nowpayments-sig");
 
 
-        console.log(
-            "NOWPAYMENTS WEBHOOK HEADERS:",
+        console.log("NOWPAYMENTS WEBHOOK HEADERS:",
             {
                 signaturePresent:
                     Boolean(
@@ -337,8 +246,7 @@ export async function POST(
            2. BODY
         ========================= */
 
-        const body =
-            await req.json();
+        const body = await req.json();
 
 
         console.log(
@@ -417,25 +325,11 @@ export async function POST(
            5. VALUES
         ========================= */
 
-        const paymentId =
-            String(
-                body.payment_id ??
-                ""
-            );
+        const paymentId = String(body.payment_id ?? "");
+        const orderCode = String(body.order_id ?? "");
 
 
-        const orderCode =
-            String(
-                body.order_id ??
-                ""
-            );
-
-
-        const paymentStatus =
-            String(
-                body.payment_status ??
-                ""
-            );
+        const paymentStatus = String(body.payment_status ?? "");
 
 
         console.log(
@@ -445,38 +339,22 @@ export async function POST(
                 orderCode,
                 paymentStatus,
 
-                priceAmount:
-                body.price_amount,
-
-                priceCurrency:
-                body.price_currency,
-
-                payAmount:
-                body.pay_amount,
-
-                payCurrency:
-                body.pay_currency,
+                priceAmount: body.price_amount,
+                priceCurrency: body.price_currency,
+                payAmount: body.pay_amount,
+                payCurrency: body.pay_currency,
             }
         );
 
 
-        if (
-            !paymentId ||
-            !orderCode ||
-            !paymentStatus
-        ) {
+        if (!paymentId || !orderCode || !paymentStatus) {
 
-            console.error(
-                "NOWPAYMENTS IPN: INVALID PAYLOAD"
-            );
-
+            console.error("NOWPAYMENTS IPN: INVALID PAYLOAD");
 
             return NextResponse.json(
                 {
                     success: false,
-
-                    error:
-                        "Invalid IPN payload",
+                    error: "Invalid IPN payload",
                 },
                 {
                     status: 400,
@@ -489,10 +367,7 @@ export async function POST(
            6. IGNORE NON FINAL
         ========================= */
 
-        if (
-            paymentStatus !==
-            "finished"
-        ) {
+        if (paymentStatus !== "finished") {
 
             console.log(
                 "NOWPAYMENTS IPN IGNORED:",
@@ -502,11 +377,8 @@ export async function POST(
 
             return NextResponse.json({
                 success: true,
-
                 ignored: true,
-
-                status:
-                paymentStatus,
+                status: paymentStatus,
             });
         }
 
@@ -520,10 +392,7 @@ export async function POST(
            7. GET CML ORDER
         ========================= */
 
-        const cmlResponse =
-            await getCmlOrder(
-                orderCode
-            );
+        const cmlResponse = await getCmlOrder(orderCode);
 
 
         console.log(
@@ -536,14 +405,7 @@ export async function POST(
         );
 
 
-        const order =
-            cmlResponse
-                ?.success?.order ??
-            cmlResponse
-                ?.success?.data?.order ??
-            cmlResponse
-                ?.data?.order ??
-            cmlResponse?.order;
+        const order = cmlResponse?.success?.order ?? cmlResponse?.success?.data?.order ?? cmlResponse?.data?.order ?? cmlResponse?.order;
 
 
         if (!order) {
@@ -557,20 +419,11 @@ export async function POST(
         console.log(
             "CML ORDER FOUND:",
             {
-                id:
-                order.id,
-
-                code:
-                order.code,
-
-                status:
-                order.status,
-
-                amount:
-                order.final_amount,
-
-                currency:
-                order.currency,
+                id: order.id,
+                code: order.code,
+                status: order.status,
+                amount: order.final_amount,
+                currency: order.currency,
             }
         );
 
@@ -579,17 +432,9 @@ export async function POST(
            8. ALREADY PAID
         ========================= */
 
-        if (
-            Number(
-                order.status
-            ) === 3
-        ) {
+        if (Number(order.status) === 3) {
 
-            console.log(
-                "CML ORDER ALREADY PAID:",
-                orderCode
-            );
-
+            console.log("CML ORDER ALREADY PAID:", orderCode);
 
             return NextResponse.json({
                 success: true,
@@ -603,15 +448,7 @@ export async function POST(
            9. ORDER STATUS CHECK
         ========================= */
 
-        if (
-            Number(
-                order.status
-            ) !== 1 &&
-            Number(
-                order.status
-            ) !== 2
-        ) {
-
+        if (Number(order.status) !== 1 && Number(order.status) !== 2) {
             throw new Error(
                 `CML order cannot receive payment. Status: ${order.status}`
             );
@@ -622,66 +459,29 @@ export async function POST(
            10. VERIFY AMOUNT
         ========================= */
 
-        const orderAmount =
-            normalizeAmount(
-                order.final_amount
-            );
-
-
-        const nowPaymentsAmount =
-            Number(
-                body.price_amount
-            );
-
-
-        const nowPaymentsCurrency =
-            String(
-                body.price_currency ??
-                ""
-            ).toUpperCase();
-
-
-        const cmlCurrency =
-            String(
-                order.currency ??
-                ""
-            ).toUpperCase();
+        const orderAmount = normalizeAmount(order.final_amount);
+        const nowPaymentsAmount = Number(body.price_amount);
+        const nowPaymentsCurrency = String(body.price_currency ?? "").toUpperCase();
+        const cmlCurrency = String(order.currency ?? "").toUpperCase();
 
 
         console.log(
             "PAYMENT VALIDATION:",
             {
                 orderAmount,
-
                 nowPaymentsAmount,
-
                 nowPaymentsCurrency,
-
                 cmlCurrency,
             }
         );
 
 
-        if (
-            !Number.isFinite(
-                orderAmount
-            ) ||
-            !Number.isFinite(
-                nowPaymentsAmount
-            )
-        ) {
-
-            throw new Error(
-                "Invalid payment amount"
-            );
+        if (!Number.isFinite(orderAmount) || !Number.isFinite(nowPaymentsAmount)) {
+            throw new Error("Invalid payment amount");
         }
 
 
-        const difference =
-            Math.abs(
-                orderAmount -
-                nowPaymentsAmount
-            );
+        const difference = Math.abs(orderAmount - nowPaymentsAmount);
 
 
         if (
@@ -739,19 +539,11 @@ export async function POST(
 
         const recordResponse =
             await recordCmlPayment({
-
                 orderCode,
-
-                providerTransactionId:
-                paymentId,
-
-                amount:
-                orderAmount,
-
+                providerTransactionId: paymentId,
+                amount: orderAmount,
                 paymentMethod,
-
-                externalReference:
-                    `nowpayments:${paymentId}`,
+                externalReference: `nowpayments:${paymentId}`,
             });
 
 
@@ -764,13 +556,9 @@ export async function POST(
             )
         );
 
-        const {
-            customerName,
-            email,
-        } = extractCustomer(order);
+        const {customerName, email} = extractCustomer(order);
 
-        const products =
-            extractProductNames(order);
+        const products = extractProductNames(order);
 
         /* try {
              await sendTelegramPurchaseNotification({
@@ -810,16 +598,12 @@ export async function POST(
                 email,
             });
 
-            console.log(
-                "PURCHASE EMAIL NOTIFICATION SENT",
-            );
+            console.log("PURCHASE EMAIL NOTIFICATION SENT",);
         } catch (emailError) {
             // Ошибка отправки письма не должна
             // отменять успешно проведённую покупку.
             console.error(
-                "PURCHASE EMAIL NOTIFICATION ERROR:",
-                emailError,
-            );
+                "PURCHASE EMAIL NOTIFICATION ERROR:", emailError);
         }
 
 
@@ -827,8 +611,7 @@ export async function POST(
            SUCCESS
         ========================= */
 
-        console.log(
-            "NOWPAYMENTS WEBHOOK COMPLETED SUCCESSFULLY"
+        console.log("NOWPAYMENTS WEBHOOK COMPLETED SUCCESSFULLY"
         );
 
 

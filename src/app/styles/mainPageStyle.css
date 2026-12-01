@@ -731,9 +731,7 @@
 }
 
 .image_magnifier:not(:hover) .image_magnifier_lens {
-    transition: left 0.45s ease,
-    top 0.45s ease,
-    background-position 0.45s ease;
+    transition: left 0.45s ease, top 0.45s ease, background-position 0.45s ease;
 }
 
 

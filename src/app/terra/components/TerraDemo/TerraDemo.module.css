@@ -1,0 +1,180 @@
+.root {
+  --ink: #17372a;
+  --muted: #4d6055;
+  --pine: #27513d;
+  --card-line: #e1e6e2;
+  --card-shadow: 0 6px 22px #263b2d0a;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --stop-color: #842c3a;
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+  font-family: var(--terra-font, Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  color: var(--ink);
+}
+.root,
+.root *,
+.root *::before,
+.root *::after { box-sizing: border-box; }
+
+/* ---------- Заголовок ---------- */
+.hero { text-align: center; margin: 0 0 36px; }
+.eyebrow { margin: 80px 0 24px 0; display: inline-flex; gap: 8px; align-items: center; color: var(--pine); font-size: .81rem; letter-spacing: .19em; font-weight: 750; }
+.title { margin: 0; font-size: clamp(2.15rem, 5vw, 4.05rem); font-weight: 680; line-height: 1; letter-spacing: -.059em; }
+.intro { margin: 24px 0 0; color: var(--muted); font-size: 1.06rem; }
+
+/* ---------- Сетка ---------- */
+.scene,
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.demo { margin: 0; }
+.demoScale { margin-top: 22px; }
+
+.terminal,
+.explanation { border: 1px solid var(--card-line); border-radius: 23px; background: #fff; box-shadow: var(--card-shadow); }
+.terminal { grid-column: span 2; min-width: 0; padding: 17px; }
+.terminalHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 1px 11px; }
+.chartTitle { font-weight: 670; letter-spacing: -.015em; display: inline-flex; align-items: center; gap: 9px; }
+.chartIcon,
+.stageGlyph { color: var(--pine); background: #edf3ed; display: inline-grid; place-items: center; }
+.chartIcon { border-radius: 9px; width: 33px; height: 31px; }
+.badge { font-size: .8rem; border: 1px solid #dce5d6; border-radius: 100px; padding: 5px 10px; color: #3a5646; background: #edf2e7; }
+
+/* ---------- Область графика ---------- */
+.plotArea { isolation: isolate; position: relative; height: clamp(250px, 29vw, 345px); overflow: hidden; border-radius: 13px; border: 1px solid #dae3d4; background: #fff; }
+.demoScale .plotArea { height: clamp(238px, 26vw, 305px); }
+.marketPlot { background: radial-gradient(ellipse at 58% 0%, #e7f2e9, #fbfdfb 80%); }
+.chartView { position: absolute; inset: 6px 10px; opacity: 1; }
+.chartSvg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+.chartBand { position: absolute; inset-inline: .65% 0; height: 10.2%; border-radius: 4px; font-size: .74rem; font-weight: 670; display: flex; align-items: center; padding-left: 8px; }
+.upper { top: 7.55%; background: #e8d6b95e; border-bottom: 1.5px dashed #9c815e; color: #70583b; }
+.lower { top: 78.5%; background: #d4e6d78c; border-top: 1.5px dashed #8a9f79; color: #315941; }
+
+/* ---------- Свечи и разметка ---------- */
+.candle { opacity: 0; transition: opacity 140ms ease-out; }
+.candle.visible { opacity: 1; }
+.candle path:first-child { stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.candle path:last-child { stroke: none; }
+
+.mark { opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease); pointer-events: none; }
+.mark.visible { opacity: 1; visibility: visible; }
+.demoScale .mark { transition-property: opacity, visibility; }
+
+.levelLine,
+.entryLine,
+.exitLine { fill: none; vector-effect: non-scaling-stroke; stroke-width: 1.25; }
+.levelLine { stroke: #4e7c60; stroke-dasharray: 4 4; }
+.entryLine { stroke: #52645a; }
+.exitLine { stroke: #307c68; stroke-width: 2; }
+.point { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: #367553; transform: translate(-50%, -50%); }
+.chartChip { position: absolute; inset-inline-end: 2.1%; padding: 3px 7px; border-radius: 5px; background: #315d46; color: #fff; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+
+/* ---------- График 1: диапазон ---------- */
+.rangeView { inset-inline-end: 100px; }
+.rangeEntryPoint { left: var(--entry-x); top: var(--entry-y); }
+.rangeExitPoint { left: var(--exit-x); top: var(--exit-y); }
+.rangeView .point { width: 10px; height: 10px; border: 1px solid #fff; box-shadow: 0 0 0 3px #307c6833; background: #307c68; }
+.rangeEntryLabel,
+.rangeExitLabel { left: calc(100% + 11px); right: auto; transform: translateY(-50%); }
+.rangeEntryLabel { top: var(--entry-y); background: #52645a; }
+.rangeExitLabel { top: var(--exit-y); background: #307c68; }
+
+/* ---------- График 2: доборы ---------- */
+.scaleView { inset-inline-end: 136px; }
+.scaleConnector { position: absolute; left: 2.95%; transform: translateX(-50%); border-left: 1.5px dashed #90a17e99; }
+.scaleLevel,
+.scaleTarget { position: absolute; inset-inline: 0; top: var(--level-y); }
+.scaleLevel::before,
+.scaleTarget::before { content: ""; position: absolute; inset-inline: .65% 1.56%; transform: scaleX(var(--draw, 0)); transform-origin: left; }
+.scaleLevel::before { border-top: 1.6px dashed #8a9f79; }
+.scaleLevel[data-entry]::before { border-top: 1.6px solid #52645a; }
+.scaleLevel .point { left: 2.95%; top: 0; width: 10px; height: 10px; border: 0; background: #a6b698; box-shadow: 0 0 0 4px #9eb18d33; }
+.scaleLevel[data-entry] .point { background: #52645a; box-shadow: 0 0 0 4px #52645a21; }
+.scaleLevelNumber { position: absolute; left: calc(100% + 2px); top: 0; transform: translateY(-50%); font-size: .7rem; font-weight: 700; color: #586d50; }
+.scaleTarget::before { border-top: 2.5px solid #307c68; }
+.scaleStop { position: absolute; inset-inline: .65% 1.56%; top: 96.5%; border-top: 1.5px dashed var(--stop-color); }
+.scaleExitLabel,
+.scaleStopLabel { left: calc(100% + 25px); right: auto; }
+.scaleExitLabel { top: 0; transform: translateY(-50%); background: #307c68; }
+.scaleStopLabel { bottom: 6px; background: var(--stop-color); }
+.scaleLevelNumber,
+.scaleExitLabel { opacity: 0; transition: opacity 160ms ease-out; }
+.scaleLevel.isDrawn .scaleLevelNumber,
+.scaleTarget.isDrawn .scaleExitLabel { opacity: 1; }
+.scaleProjection { stroke: #729571; }
+.scaleRebound { fill: none; stroke: #3a7453; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.scaleReboundLabel { position: absolute; left: 84.5%; top: var(--rebound-y); transform: translateY(-50%); padding: 2px 5px; border-radius: 4px; background: #edf3ed; color: var(--pine); font-size: .65rem; font-weight: 650; white-space: nowrap; }
+
+/* ---------- Подвал графика ---------- */
+.terminalFoot { padding-top: 12px; }
+.scaleFoot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.scaleNote { font-size: .82rem; font-weight: 650; color: var(--pine); }
+.scaleNote strong { color: #397555; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .77rem; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 9px; height: 9px; border-radius: 2px; background: #a0be9a; }
+.legend i.sand { background: #d6b993; }
+.legend i.stopSwatch { background: var(--stop-color); }
+
+/* ---------- Карточка пояснения ---------- */
+.explanation { align-self: stretch; padding: 22px; }
+.stepCount { font-size: .86rem; font-weight: 640; color: #43634e; }
+.stageGlyph { margin: 29px 0 19px; width: 59px; height: 57px; border-radius: 15px; }
+.stageTitle { margin: 0 0 10px; font-size: clamp(1.38rem, 2.55vw, 2.02rem); line-height: 1.09; letter-spacing: -.045em; font-weight: 700; }
+.explanation p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.51; }
+
+/* ---------- Переключатель этапов ---------- */
+.steps { margin-bottom: 14px; }
+.step { font: inherit; cursor: pointer; overflow: hidden; position: relative; display: flex; gap: 9px; align-items: center; min-width: 0; min-height: 59px; border: 1px solid var(--card-line); padding: 9px 12px; border-radius: 13px; background: #fff; color: #385244; font-size: .91rem; font-weight: 670; text-align: start; }
+.step:hover { filter: brightness(1.04); }
+.step:active { transform: translateY(1px); }
+.step:focus-visible { outline: 2px solid #2d744e; outline-offset: 4px; }
+.step[aria-current="step"] { border-color: #91b49e; color: #204b36; }
+.stepN { display: grid; place-items: center; min-width: 29px; height: 28px; border-radius: 7px; color: #3e5d4a; background: #e9eee3; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.step[aria-current="step"] .stepN { color: #eff6eb; background: #3f6b51; }
+.rail { position: absolute; bottom: 0; inset-inline: 0; height: 2px; transform-origin: left; transform: scaleX(var(--progress, 0)); background: #65936d; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 840px) {
+
+  .root{
+    padding: 0 20px;
+  }
+  .scene { grid-template-columns: 1fr; gap: 12px; }
+  .terminal { grid-column: auto; }
+  .steps { gap: 9px; }
+  .explanation { padding: 15px 17px; min-height: 156px; display: grid; align-items: center; grid-template-columns: 42px 1fr; column-gap: 12px; }
+  .stepCount { grid-column: 2; align-self: end; }
+  .stageGlyph { grid-row: 1 / 3; grid-column: 1; margin: 0; width: 40px; height: 40px; border-radius: 10px; }
+  .stageGlyph svg { width: 22px; height: 22px; }
+  .stageTitle { grid-column: 2; margin: 3px 0 5px; }
+  .explanation p { grid-column: 1 / -1; }
+}
+
+@media (max-width: 500px) {
+  .hero { margin-bottom: 25px; }
+  .intro { font-size: 1rem; }
+  .terminal { padding: 10px; border-radius: 16px; }
+  .plotArea,
+  .demoScale .plotArea { height: 223px; }
+  .chartView { inset-inline: 4px; }
+  .chartBand span { display: none; }
+  .chartChip { font-size: .68rem; }
+  .point { width: 11px; height: 11px; }
+  .rangeView { inset-inline-end: 81px; }
+  .rangeEntryLabel,
+  .rangeExitLabel { left: calc(100% + 8px); font-size: .64rem; padding-inline: 5px; }
+  .scaleView { inset-inline-end: 116px; }
+  .scaleExitLabel,
+  .scaleStopLabel { left: calc(100% + 21px); font-size: .64rem; padding-inline: 5px; }
+  .scaleReboundLabel { left: calc(100% + 21px); font-size: .58rem; }
+  .demoScale { margin-top: 14px; }
+  .steps { gap: 4px; }
+  .step { min-height: 48px; gap: 5px; padding-inline: 5px; font-size: clamp(.69rem, 3.35vw, .83rem); }
+  .stepN { min-width: 22px; height: 23px; font-size: .69rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after { animation: none !important; transition: none !important; }
+}

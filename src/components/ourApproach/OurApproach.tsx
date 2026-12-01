@@ -11,7 +11,7 @@ interface Gain { a: number; b: number; base: number; peak: number }
 
 const MONO = '600 12px "Inter","Helvetica Neue",Arial,sans-serif';
 const STEPS = 3;
-const FILL_END = .82; // доля шага, к которой текст заполняется полностью; остаток — короткая пауза
+const FILL_END = .82;
 const COLORS = { bull: '#1d1e21', bear: '#c6c8cd', bearEdge: '#9a9ca2', wick: '#55575d', grid: '#dcdde0' };
 
 const LEGS: ReadonlyArray<readonly [number, number, number]> = [[0, .12, .09], [.2, .56, .15], [.64, 1, .21]];
@@ -46,7 +46,6 @@ function makeData(n: number, seed: number): Candle[] {
     });
 }
 
-/* ────────────────────────────── canvas helpers ────────────────────────────── */
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
     ctx.beginPath();
@@ -58,7 +57,6 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
     ctx.closePath();
 }
 
-/* ────────────────────────────── component ────────────────────────────── */
 
 export default function OurApproach() {
 
@@ -67,8 +65,7 @@ export default function OurApproach() {
     const [step, setStep] = useState(0);
     const rootRef = useRef<HTMLElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    // состояние пословного проявления; сбрасывается при каждом рендере (смена языка/шага),
-    // чтобы новые span-ы сразу получили правильную прозрачность
+
     const fillState = useRef({ u: -1, s: -1 });
     fillState.current = { u: -1, s: -1 };
 
@@ -113,7 +110,6 @@ export default function OurApproach() {
             st.pad = { l: small ? 2 : 16, r: small ? 74 : 88, t: small ? 34 : 40, b: small ? 6 : 12 };
             st.cw = (st.W - st.pad.l - st.pad.r) / st.N;
 
-            // производные данные: зоны прибыли, точки входа/выхода, тренд
             const d = st.data;
             const legs = legBounds(d.length);
             gains = legs.map((L, k) => {
@@ -135,7 +131,6 @@ export default function OurApproach() {
             });
         }
 
-        // scroll → число свечей: шаг 01 растит первую волну, шаги 02 и 03 начинаются с пробоя
         function candlesAt(p: number) {
             const N = st.N || 1;
             const g1 = gains[1], g2 = gains[2];
@@ -151,7 +146,6 @@ export default function OurApproach() {
             return N;
         }
 
-        // каждое утверждение проявляется слово за словом по мере прокрутки своего шага
         const fill = (k: number, u: number) => {
             const ws = scroller.querySelectorAll<HTMLElement>(`.it:nth-child(${k + 1}) p .w`);
             const n = ws.length;
@@ -210,7 +204,6 @@ export default function OurApproach() {
             st.shown += (target - st.shown) * (reduce ? 1 : .09);
             ctx.clearRect(0, 0, st.W, st.H);
 
-            // сетка
             ctx.strokeStyle = COLORS.grid; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
             for (let k = 0; k <= 4; k++) {
                 const y = Math.round(st.pad.t + (st.H - st.pad.t - st.pad.b) * k / 4) + .5;
@@ -222,7 +215,7 @@ export default function OurApproach() {
             st.full = full;
             drawUnder(ctx);
 
-            // свечи
+
             const bw = Math.max(2, st.cw * .62);
             let last: number | null = null, lastX = 0;
             for (let i = 0; i < Math.min(st.N, full + 1); i++) {
@@ -245,7 +238,6 @@ export default function OurApproach() {
             }
             ctx.globalAlpha = 1;
 
-            // ценник последней свечи
             if (last !== null) {
                 const y = Y(last);
                 ctx.font = MONO; ctx.textBaseline = 'middle';
@@ -261,7 +253,6 @@ export default function OurApproach() {
             drawOver(ctx);
         }
 
-        // рисуем только когда блок рядом с экраном
         let visible = true;
         const io = typeof IntersectionObserver === 'undefined' ? null
             : new IntersectionObserver(entries => { visible = entries.some(e => e.isIntersecting); }, { rootMargin: '200px 0px' });

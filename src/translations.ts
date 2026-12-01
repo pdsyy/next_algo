@@ -1030,6 +1030,47 @@ export const translations = {
             openMql: "Відкрити в MQL5",
         },
         terra: {
+            trade: {
+                eyebrow: "ПРОЦЕС ТОРГІВЛІ",
+                title: 'Як проходить угода',
+                intro: 'Від пошуку зони входу до фіксації прибутку.',
+                rangeAria: 'Угода всередині діапазону',
+                stepsAria: 'Етапи угоди',
+                chartTitle: 'Графік угоди',
+                badge: 'Схема',
+                resistance: 'Опір',
+                support: 'Підтримка',
+                entry: 'Вхід',
+                exit: 'Фіксація',
+                stepCount: 'Етап {current} з {total}',
+                stages: {
+                    zones: {
+                        title: 'Зони',
+                        copy: 'Terra шукає рівні, від яких ціна вже розверталася. Знизу розташована підтримка, зверху — опір.',
+                    },
+                    entry: {
+                        title: 'Вхід',
+                        copy: 'Коли ціна торкається зони, Terra перевіряє спред. На підтримці відкриває купівлю, на опорі — продаж. На схемі показано купівлю.',
+                    },
+                    exit: {
+                        title: 'Фіксація',
+                        copy: 'Ціна повертається всередину діапазону. Terra закриває угоду, коли ціна досягає рівня фіксації прибутку.',
+                    },
+                },
+                scale: {
+                    step: 'Етап 04',
+                    title: 'Добори',
+                    copy: 'Якщо ціна йде проти входу, Terra добирає позицію на розрахункових рівнях. Це наближає загальний вихід: за невеликого відкату позиції можуть закритися разом.',
+                    chartTitle: 'Графік доборів',
+                    levels: 'Розрахункові рівні',
+                    stopLoss: 'Стоп-лосс',
+                    totalTp: 'ЗАГАЛЬНИЙ TP',
+                    rebound: 'Потрібний відкат',
+                    noteBefore: 'Далі ціна — ',
+                    noteStrong: 'менший відкат',
+                },
+            },
+
             seo: {
                 title: "Terra EA — Торговий бот з найдовшою статистикою в Україні",
                 description: "Terra EA: понад 2 роки підтвердженої статистики, 23 з 24 місяців у плюс. Надійний алгоритм для MT4/MT5 з річним прибутком +25% та контролем ризику.",
@@ -1159,7 +1200,7 @@ export const translations = {
                     "Гарантія 100% ідентичності ваших результатів з нашими"
                 ],
                 botName: "TERRA EA",
-                botPrice: 1000
+                botPrice: 500
             }, calculator: {
                 titleAccent: "Розрахуйте свою",
                 title: "довгострокову дохідність",
@@ -1199,7 +1240,7 @@ export const translations = {
                     incomeMonth: "Місячний дохід",
                     totalIncome: "Загальний дохід",
                     finalBalance: "Підсумковий баланс",
-                    description: "Terra EA в середньому робить стабільні +25% на рік/1.6% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
+                    description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA в середньому робить <span>+20-25%</span> на рік. <br/>Що довший строк інвестицій, то сильніша магія складного відсотка!",
                     descriptionAero: "Aero EA в середньому робить стабільні +35% на рік/2.9% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
                     descriptionHydro: "Hydro EA в середньому робить стабільні +50% на рік/4.2% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!"
                 }
@@ -1280,6 +1321,7 @@ export const translations = {
                 },
                 archivedTitle: "Чому MT4 в архіві",
                 archivedDescription: "Після зміни брокера ми перевели Aero на MT5. Результати MT4 залишаються доступними як історичні дані.",
+                archivedDescriptionTerra: "Після зміни брокера ми перевели Terra на MT5. Результати MT4 залишаються доступними як історичні дані.",
                 openMyfxbook: "Відкрити на Myfxbook",
             },
             portfolio: {
@@ -1329,6 +1371,7 @@ export const translations = {
                 viewPerformance: "Переглянути результати торгівлі",
                 exploreStrategy: "Дослідити стратегію",
                 getAero: "<span class = 'ready_to_start_aero'>Готові почати?</span> <span class = 'get_aero_span'>Отримати Aero</span> <span>→</span>",
+                getTerra: "<span class = 'ready_to_start_aero'>Готові почати?</span> <span class = 'get_aero_span'>Отримати Terra</span> <span>→</span>",
                 botName: "Aero EA",
                 theme: "Торговий бот з найнижчими просадками",
                 desc: "Має понад 11 місяців підтвердженої статистики і 10 років тестів зі стабільними результатами.",
@@ -1495,7 +1538,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "Бот з найдовшою публічною статистикою в Україні.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 1000,
+                    price: 500,
                     href: "/terra",
                     prop: false,
                     paying: true,
@@ -3004,6 +3047,47 @@ export const translations = {
         },
 
         terra: {
+            trade: {
+                eyebrow: 'ПРОЦЕСС ТОРГОВЛИ',
+                title: 'Как проходит сделка',
+                intro: 'От поиска зоны входа до фиксации прибыли.',
+                rangeAria: 'Сделка внутри диапазона',
+                stepsAria: 'Этапы сделки',
+                chartTitle: 'График сделки',
+                badge: 'Схема',
+                resistance: 'Сопротивление',
+                support: 'Поддержка',
+                entry: 'Вход',
+                exit: 'Фиксация',
+                stepCount: 'Этап {current} из {total}',
+                stages: {
+                    zones: {
+                        title: 'Зоны',
+                        copy: 'Terra ищет уровни, от которых цена уже разворачивалась. Снизу находится поддержка, сверху — сопротивление.',
+                    },
+                    entry: {
+                        title: 'Вход',
+                        copy: 'Когда цена касается зоны, Terra проверяет спред. У поддержки открывает покупку, у сопротивления — продажу. На схеме показана покупка.',
+                    },
+                    exit: {
+                        title: 'Фиксация',
+                        copy: 'Цена возвращается внутрь диапазона. Terra закрывает сделку, когда цена достигает уровня фиксации прибыли.',
+                    },
+                },
+                scale: {
+                    step: 'Этап 04',
+                    title: 'Доборы',
+                    copy: 'Если цена идёт против входа, Terra добирает позицию на расчётных уровнях. Это приближает общий выход: при небольшом откате позиции могут закрыться вместе.',
+                    chartTitle: 'График доборов',
+                    levels: 'Расчётные уровни',
+                    stopLoss: 'Стоп-лосс',
+                    totalTp: 'ОБЩИЙ TP',
+                    rebound: 'Нужный откат',
+                    noteBefore: 'Дальше цена — ',
+                    noteStrong: 'меньше откат',
+                },
+            },
+
             seo: {
                 title: "Terra EA — Торговый бот с самой длинной статистикой в Украине",
                 description: "Terra EA: более 2 лет подтверждённой статистики, 23 из 24 месяцев в плюс. Надёжный алгоритм для MT4/MT5 с годовой доходностью +25% и контролем риска.",
@@ -3131,7 +3215,7 @@ export const translations = {
                     "Гарантия 100% идентичности ваших результатов с нашими"
                 ],
                 botName: "TERRA EA",
-                botPrice: 1000
+                botPrice: 500
             }, calculator: {
                 titleAccent: "Рассчитайте свою",
                 title: "долгосрочную доходность",
@@ -3171,7 +3255,7 @@ export const translations = {
                     incomeMonth: "Месячный доход",
                     totalIncome: "Общий доход",
                     finalBalance: "Итоговый баланс",
-                    description: "Terra EA в среднем делает стабильные +25% в год/1.6% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
+                    description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA в среднем делает <span>+20-25%</span> в год. <br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
                     descriptionAero: "Aero EA в среднем делает стабильные +35% в год/2.9% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
                     descriptionHydro: "Hydro EA в среднем делает стабильные +50% в год/4.2% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!"
                 }
@@ -3249,6 +3333,7 @@ export const translations = {
                 },
                 archivedTitle: "Почему MT4 в архиве",
                 archivedDescription: "После смены брокера мы перевели Aero на MT5. Результаты MT4 остаются доступны как исторические данные.",
+                archivedDescriptionTerra: "После смены брокера мы перевели Terra на MT5. Результаты MT4 остаются доступны как исторические данные.",
                 openMyfxbook: "Открыть на Myfxbook",
             },
             portfolio: {
@@ -3298,6 +3383,7 @@ export const translations = {
                 viewPerformance: "Смотреть результаты торговли",
                 exploreStrategy: "Изучить стратегию",
                 getAero: "<span class = 'ready_to_start_aero'>Готовы начать?</span> <span class = 'get_aero_span'>Получить Aero</span> <span>→</span>",
+                getTerra: "<span class = 'ready_to_start_aero'>Готовы начать?</span> <span class = 'get_aero_span'>Получить Terra</span> <span>→</span>",
                 botName: "Aero EA",
                 theme: "Торговый бот с самыми низкими просадками",
                 desc: "Более 11 месяцев подтвержденной статистики и 10 лет тестов со стабильными результатами.",
@@ -3464,7 +3550,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "Бот с самой долгой публичной статистикой в Украине.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 1000,
+                    price: 500,
                     href: "/terra",
                     prop: false,
                     paying: true,
@@ -4831,6 +4917,47 @@ export const translations = {
         },
 
         terra: {
+            trade: {
+                eyebrow: 'TRADING PROCESS',
+                title: 'How a trade works',
+                intro: 'From finding the entry zone to taking profit.',
+                rangeAria: 'A trade inside a range',
+                stepsAria: 'Trade stages',
+                chartTitle: 'Trade chart',
+                badge: 'Diagram',
+                resistance: 'Resistance',
+                support: 'Support',
+                entry: 'Entry',
+                exit: 'Take profit',
+                stepCount: 'Stage {current} of {total}',
+                stages: {
+                    zones: {
+                        title: 'Zones',
+                        copy: 'Terra looks for levels where price has already reversed. Support sits below, resistance above.',
+                    },
+                    entry: {
+                        title: 'Entry',
+                        copy: 'When price touches a zone, Terra checks the spread. At support it opens a buy, at resistance a sell. The diagram shows a buy.',
+                    },
+                    exit: {
+                        title: 'Take profit',
+                        copy: 'Price returns inside the range. Terra closes the trade when price reaches the take-profit level.',
+                    },
+                },
+                scale: {
+                    step: 'Stage 04',
+                    title: 'Scale-ins',
+                    copy: 'If price moves against the entry, Terra adds to the position at calculated levels. This brings the overall exit closer: on a small pullback, the positions can close together.',
+                    chartTitle: 'Scale-in chart',
+                    levels: 'Calculated levels',
+                    stopLoss: 'Stop loss',
+                    totalTp: 'TOTAL TP',
+                    rebound: 'Required pullback',
+                    noteBefore: 'The further price goes, ',
+                    noteStrong: 'the smaller the pullback',
+                },
+            },
+
             seo: {
                 title: "Terra EA — Trading bot with the longest track record in Ukraine",
                 description: "Terra EA: over 2 years of verified statistics, 23 out of 24 months in profit. A reliable algorithm for MT4/MT5 with +25% annual return and risk control.",
@@ -4960,7 +5087,7 @@ export const translations = {
                     "100% guarantee that your results will match ours"
                 ],
                 botName: "TERRA EA",
-                botPrice: 1000
+                botPrice: 500
             },
             calculator: {
                 titleAccent: "Calculate your",
@@ -5001,7 +5128,7 @@ export const translations = {
                     incomeMonth: "Monthly Income",
                     totalIncome: "Total Income",
                     finalBalance: "Final Balance",
-                    description: "Terra EA averages a stable +25% per year / 1.6% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
+                    description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA averages <span>+20-25%</span> per year. <br/>The longer the investment horizon, the stronger the magic of compound interest!",
                     descriptionAero: "Aero EA averages a stable +35% per year / 2.9% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
                     descriptionHydro: "Hydro EA averages a stable +50% per year / 4.2% per month.<br/>The longer the investment period, the greater the magic of compound interest!"
                 }
@@ -5079,6 +5206,7 @@ export const translations = {
                 },
                 archivedTitle: "Why MT4 is archived",
                 archivedDescription: "After changing brokers, we moved Aero to MT5. MT4 results remain available as historical data.",
+                archivedDescriptionTerra: "After changing brokers, we moved Terra to MT5. MT4 results remain available as historical data.",
                 openMyfxbook: "Open on Myfxbook",
             },
             portfolio: {
@@ -5129,6 +5257,7 @@ export const translations = {
                 viewPerformance: "View live performance",
                 exploreStrategy: "Explore the strategy",
                 getAero: "<span class = 'ready_to_start_aero'>Ready to start? </span> <span class = 'get_aero_span'>Get Aero</span> <span>→</span>",
+                getTerra: "<span class = 'ready_to_start_aero'>Ready to start? </span> <span class = 'get_aero_span'>Get Terra</span> <span>→</span>",
                 botName: "Aero EA",
                 theme: "Trading bot with the lowest drawdowns",
                 desc: "Over 11 months of verified statistics and 10 years of tests with stable results.",
@@ -5305,7 +5434,7 @@ export const translations = {
                     name: "Terra EA",
                     description: "The bot with the longest public statistics in the lineup.",
                     advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
-                    price: 1000,
+                    price: 500,
                     href: "/terra",
                     prop: false,
                     paying: true,

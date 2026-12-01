@@ -64,10 +64,7 @@ export function captureReferralFromUrl(): string {
         expiresAt: now + REFERRAL_LIFETIME,
     };
 
-    localStorage.setItem(
-        REFERRAL_STORAGE_KEY,
-        JSON.stringify(referral),
-    );
+    localStorage.setItem(REFERRAL_STORAGE_KEY, JSON.stringify(referral),);
 
     return code;
 }

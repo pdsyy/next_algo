@@ -34,7 +34,7 @@ import effectiveImage2 from "./images/effectiveImage2.png"
 import effectiveImage3 from "./images/effectiveImage3.png"
 import effectiveImage4 from "./images/effectiveImage4.png"
 
-import bot_item2 from "./images/bot_item1_1.png"
+import bot_item2 from "@/app/terra/images/productImage.png";
 import bot_item1 from "./images/bot_item2_1.png"
 import bot_item3 from "./images/bot_item3_1.png"
 import prev_arrow from "./images/prev-arrow.svg"
@@ -79,9 +79,11 @@ import PageLoader, {LoaderStage} from "./Pageloader";
 import EarthFooter from "@/app/aero/components/EarthFooter";
 import OurApproach from "@/components/ourApproach/OurApproach";
 
+
 const MotionImage = motion.create(Image);
 
 const FIRST_DEAL_STEP_TIMES = [0.55, 1.83, 3.54, 4.96] as const;
+
 
 const MainPage = ({activePopup, setActivePopup}: any) => {
 
@@ -208,6 +210,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
             ...bot,
             image: bot_images[index]
         }));
+
 
     const reviews_images = [review_image1, review_image2, review_image3, review_image4, review_image5, review_image6];
 
@@ -875,9 +878,10 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
 
                     <div className="bots_list">
                         {botsList.map((el: any, idx: number) => {
+                            const aeroEa = botsList?.find((elem) => elem.name === 'Aero EA')
                                 return !isMobile ?
                                     <motion.div
-                                        className={`bot_gradient_border ${el.name !== "Aero EA" ? "coming_soon" : ""}`}
+                                        className={`bot_gradient_border ${el.name == "Hydro EA" ? "coming_soon" : ""}`}
                                         key={idx} {...fadeNumeric} custom={idx}>
                                         <div className="bot_item">
                                             {/*el.name === "Aero EA" ? <img src={mql_pl.src} alt="" className="mql_pl"/> : ""*/}
@@ -907,12 +911,12 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                 <div className="bot_price_text">{t.terra.buy.price}</div>
                                                 <div className="bot_price">
 
-                                                    {el.name !== "Aero EA" ?
+                                                    {el.name == "Hydro EA" ?
                                                         <a className="blur_price">{el.price}</a> : el.price}
                                                     <span>USD</span>
                                                 </div>
                                             </div>
-                                            {el.name !== "Aero EA" ?
+                                            {el.name !== "Hydro EA" ?
                                                 <div className="bot_marquee">
                                                     <div className="bot_marquee_group">
                                                         <span className="marquee_text" key={el.name+idx}>One-time payment · Lifetime access · All updates included · One-time payment · Lifetime access · </span>
@@ -925,7 +929,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                     {el.name !== "Hydro EA" ? t.home.catalog.moreDetails : t.home.catalog.comingSoon}
                                                 </div>
                                             </a>
-                                            {el.name !== "Aero EA" ?
+                                            {el.name == "Hydro EA" ?
                                                 <div className="coming_soon_label liquidGlass-wrapper">
                                                     <div className="liquidGlass-effect"></div>
                                                     <div className="liquidGlass-tint"></div>
@@ -979,7 +983,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                     </motion.div>
                                     :
 
-                                    <div className={`bot_gradient_border ${el.name !== "Aero EA" ? "coming_soon" : ""}`}
+                                    <div className={`bot_gradient_border ${el.name == "Hydro EA" ? "coming_soon" : ""}`}
                                          key={idx}>
                                         <div className="bot_item">
                                             {/*el.name === "Aero EA" ? <img src={mql_pl.src} alt="" className="mql_pl"/> : ""*/}
@@ -1009,7 +1013,7 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                                 <div className="bot_price_text">{t.terra.buy.price}</div>
                                                 <div className="bot_price">
 
-                                                    {el.name !== "Aero EA" ?
+                                                    {el.name == "Hydro EA" ?
                                                         <a className="blur_price">{el.price}</a> : el.price}
                                                     <span>USD</span>
                                                 </div>
@@ -1018,7 +1022,9 @@ const MainPage = ({activePopup, setActivePopup}: any) => {
                                             {el.name !== "Hydro EA" ?
                                                 <div className="bot_marquee">
                                                     <div className="bot_marquee_group">
-                                                        <span className="marquee_text" key={el.name+idx}>{el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded} · {el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded}</span>
+                                                        <span className="marquee_text" key={el.name+idx}>
+
+                                                            {aeroEa.oneTimePayment} · {aeroEa.lifetimeAccess} · {aeroEa.allUpdatesIncluded} · {aeroEa.oneTimePayment} · {aeroEa.lifetimeAccess} · {aeroEa.allUpdatesIncluded}</span>
                                                     </div>
 
                                                 </div> : ""}

@@ -1,0 +1,7 @@
+.header_container .select_bot_button{
+    color: #fff !important;
+    -webkit-tap-highlight-color: transparent !important;
+    background: linear-gradient(#41785d, #245640) !important;
+    border: 1px solid #37634e !important;
+    box-shadow: inset 0 1px #ffffff25, 0 2px #173e2d !important;
+}

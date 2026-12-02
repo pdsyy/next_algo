@@ -4,12 +4,12 @@ import React, {useCallback, useEffect, useRef, useState} from "react";
 import {HTMLMotionProps, motion} from "framer-motion";
 import {useLanguage} from "@/context/LanguageProvider";
 
-const VIDEO_POSTER = "/aero_poster.jpg";
+const VIDEO_POSTER = "/terra_poster.jpg";
 
 const VIDEOS: Record<string, string> = {
-    EN: "/videos/aero_ea_v4_2160p2_opt.mp4",
-    RU: "/videos/aero_ea_ru_v2_2160p_opt.mp4",
-    UA: "/videos/aero_ea_ru_v2_2160p_opt.mp4",
+    EN: "/videos/terra_en_film_2160p_opt.mp4",
+    RU: "/videos/terra_ru_film_2160p_fast.mp4",
+    UA: "/videos/terra_ru_film_2160p_fast.mp4",
 };
 
 const DEFAULT_LANGUAGE = "EN";
@@ -18,6 +18,7 @@ const KEYBOARD_SEEK_STEP = 5;
 
 const MainVideoComponent = () => {
     const {t, language} = useLanguage();
+    const tr = t.terra.videoContent;
 
     const videoSrc = VIDEOS[language] ?? VIDEOS[DEFAULT_LANGUAGE];
 
@@ -345,15 +346,15 @@ const MainVideoComponent = () => {
         <div className="main_video_container aero_video" ref={containerRef}>
 
             <motion.div className="positive_features" {...fadeUp}>
-                ПРО TERRA
+                {tr.label}
             </motion.div>
 
             <motion.h2 {...fadeUp}>
-                Знакомство с Terra за три минуты
+                {tr.title}
             </motion.h2>
 
             <div className="container_main_description">
-                Стратегия, защиты и правила управления капиталом, стоящие за каждой сделкой
+                {tr.description}
             </div>
 
             <motion.div className="main_container_video_block" ref={blockRef} {...fadeUp}>
@@ -382,7 +383,7 @@ const MainVideoComponent = () => {
                     type="button"
                     className="video_button video_play_button"
                     onClick={togglePlay}
-                    aria-label={isPlaying ? "Pause video" : "Play video"}
+                    aria-label={isPlaying ? tr.pause : tr.play}
                 >
                     {isPlaying ? (
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -401,7 +402,7 @@ const MainVideoComponent = () => {
                     type="button"
                     className="video_button video_sound_button"
                     onClick={toggleMute}
-                    aria-label={isMuted ? "Unmute video" : "Mute video"}
+                    aria-label={isMuted ? tr.unmute : tr.mute}
                 >
                     {isMuted ? (
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -437,7 +438,7 @@ const MainVideoComponent = () => {
                     type="button"
                     className="video_button video_fullscreen_button"
                     onClick={toggleFullscreen}
-                    aria-label={isFullscreen ? "Exit full screen" : "Enter full screen"}
+                    aria-label={isFullscreen ? tr.exitFullscreen : tr.enterFullscreen}
                 >
                     {isFullscreen ? (
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -468,7 +469,7 @@ const MainVideoComponent = () => {
                     className={`video_progress${isScrubbing ? " is_scrubbing" : ""}`}
                     role="slider"
                     tabIndex={0}
-                    aria-label="Video progress"
+                    aria-label={tr.progress}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={0}

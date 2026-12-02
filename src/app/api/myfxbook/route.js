@@ -17,7 +17,7 @@ export async function GET(request) {
     const status = code === 'INVALID_ACCOUNT' ? 400 : code === 'NOT_CONFIGURED' ? 503 : code === 'INTERNAL_ERROR' ? 500 : 502;
     const body = { error: code, stage: known ? error.stage : null };
     if (known && error.httpStatus !== null) body.upstreamStatus = error.httpStatus;
-    // Redacted upstream text is only returned by local development (npm run dev).
+
     if (known && process.env.NODE_ENV === 'development' && error.upstreamMessage) {
       body.message = error.upstreamMessage;
     }

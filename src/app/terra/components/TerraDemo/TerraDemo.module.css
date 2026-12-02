@@ -7,10 +7,40 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --stop-color: #842c3a;
   width: 100%;
-  max-width: 1216px;
+  padding: 0 112px;
   margin: 0 auto;
   font-family: var(--terra-font, Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
   color: var(--ink);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.root::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -193px;
+  width: 100%;
+  aspect-ratio: 1536 / 1191;
+  background: linear-gradient(180deg, rgba(247, 248, 242, 0) 67.2%, #F7F8F2 96.51%),
+  linear-gradient(0deg, rgba(247, 248, 242, 0) 3.49%, #F7F8F2 100%), url("../../images/deal_going.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% calc(100% - 193px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+.root > *{
+  position: relative;
+  z-index: 1;
 }
 .root,
 .root *,
@@ -133,8 +163,16 @@
 .step[aria-current="step"] .stepN { color: #eff6eb; background: #3f6b51; }
 .rail { position: absolute; bottom: 0; inset-inline: 0; height: 2px; transform-origin: left; transform: scaleX(var(--progress, 0)); background: #65936d; }
 
+
+@media screen and (max-width: 768px) {
+  .root::before{
+    display: none;
+  }
+}
 /* ---------- Адаптив ---------- */
 @media (max-width: 840px) {
+
+
 
   .root{
     padding: 0 20px;

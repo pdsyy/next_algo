@@ -882,6 +882,12 @@
 
 .additional_security_parameters_container{
     margin-top: 80px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
 }
 
 .security_parameters_fs{
@@ -1003,11 +1009,12 @@
     margin-top: 0;
 }
 
-.product_page.terra .more_reviews_button{
-    background: linear-gradient(0deg, #045445, #045445),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
-    box-shadow: 0px 0px 0px 1px #EBEBEB,
-    0px 1px 3px 0px #0E121B1F;
+.product_page.terra .more_reviews_button, .product_page.terra .bottom_buttons_block button, .product_page.terra .calculate_button, .product_page.terra .view_live_performance{
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    background: linear-gradient(#41785d, #245640);
+    border: 1px solid #37634e;
+    box-shadow: inset 0 1px #ffffff25, 0 2px #173e2d;
 
 }
 
@@ -1153,4 +1160,8 @@
 
 .product_page.terra .bot_marquee, .product_page.terra .bottom_buttons_block {
     margin-top: 10px;
+}
+
+.product_page.terra .container_main_description{
+    max-width: 466px;
 }

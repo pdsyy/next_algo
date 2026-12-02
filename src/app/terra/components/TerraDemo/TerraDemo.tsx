@@ -180,7 +180,7 @@ const RangeChart = memo(function RangeChart({ tr }: { tr: TerraTrade }) {
     '--exit-y': rangePct(EXIT.y, RANGE_BOX.y, RANGE_BOX.h),
   } as CSSProperties;
   return (
-    <div className={cx(styles.chartView, styles.rangeView)} style={vars}>
+    <div data-ref="rangeView" className={cx(styles.chartView, styles.rangeView)} style={vars}>
       <div className={cx(styles.chartBand, styles.upper)}><span>{tr.resistance}</span></div>
       <div className={cx(styles.chartBand, styles.lower)}><span>{tr.support}</span></div>
       <svg
@@ -274,21 +274,16 @@ const ScaleChart = memo(function ScaleChart({ tr }: { tr: TerraTrade }) {
   );
 });
 
-/* ------------------------------------------------------------------ *
- *  Компонент
- *  props.t         — объект переводов текущего языка (t.terra.trade берётся внутри)
- *  props.showHeader — показывать заголовок блока (по умолчанию да)
- * ------------------------------------------------------------------ */
 export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const tr = t.terra.trade;
   const scaleTitleId = 'terra-scale-title-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const rootRef = useRef<HTMLDivElement>(null);
   const explanationRef = useRef<HTMLElement>(null);
   const [stage, setStage] = useState<{ index: number; manual: boolean }>({ index: 0, manual: false });
+  const previousStageRef = useRef(stage);
 
-  /* Анимации (императивно, как в исходном демо, но в пределах корневого узла) */
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -395,8 +390,11 @@ export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
     ) {
       const finalPhase = durations.length - 1;
       let phase = 0;
-      let phaseStart = 0;
-      let frame = 0;
+      let elapsed = 0;
+      let lastTime: number | null = null;
+      let frame: number | null = null;
+      let running = false;
+      let finished = false;
       let interrupted = false;
 
       function show(index: number, progress: number, manual = false) {
@@ -406,20 +404,35 @@ export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
       }
 
       function tick(time: number) {
-        if (!phaseStart) phaseStart = time;
-        const progress = Math.min(1, (time - phaseStart) / durations[phase]);
+        frame = null;
+        if (!running) return;
+        if (lastTime !== null) elapsed += Math.max(0, time - lastTime);
+        lastTime = time;
+        const progress = Math.min(1, elapsed / durations[phase]);
         render(phase, progress);
         if (progress === 1) {
-          if (phase === finalPhase) return;
-          phaseStart = time;
+          if (phase === finalPhase) {
+            running = false;
+            finished = true;
+            return;
+          }
+          elapsed = 0;
           show(phase + 1, 0);
         }
         frame = requestAnimationFrame(tick);
       }
 
+      function pause() {
+        if (running && lastTime !== null) elapsed += Math.max(0, performance.now() - lastTime);
+        running = false;
+        lastTime = null;
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null;
+      }
+
       function select(index: number, manual = false) {
         interrupted = true;
-        cancelAnimationFrame(frame);
+        pause();
         show(index, 1, manual);
       }
 
@@ -429,10 +442,16 @@ export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
       else show(0, 0);
 
       return {
-        start() { if (!interrupted) frame = requestAnimationFrame(tick); },
+        start() {
+          if (running || interrupted || finished || reduced.matches) return;
+          running = true;
+          lastTime = performance.now();
+          frame = requestAnimationFrame(tick);
+        },
+        pause,
         select,
         destroy() {
-          cancelAnimationFrame(frame);
+          pause();
           reduced.removeEventListener('change', onReducedChange);
         },
       };
@@ -448,20 +467,50 @@ export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
       return handler;
     });
 
-    if (!reduced.matches) {
-      rangePlayer.start();
-      observer = new IntersectionObserver((entries, obs) => {
-        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) {
-          obs.disconnect();
-          if (!reduced.matches) scalePlayer.start();
+    // Observe the plots separately: the whole section can be taller than a mobile screen.
+    const observed = [
+      { node: refs.rangeView, player: rangePlayer, visible: false },
+      { node: refs.scaleView, player: scalePlayer, visible: false },
+    ];
+    const syncPlayback = () => {
+      for (const item of observed) {
+        if (item.visible && !document.hidden) item.player.start();
+        else item.player.pause();
+      }
+    };
+    const checkVisibility = () => {
+      for (const item of observed) {
+        const rect = item.node.getBoundingClientRect();
+        const width = Math.max(0, Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0));
+        const height = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+        item.visible = rect.width > 0 && rect.height > 0 && width * height / (rect.width * rect.height) >= 0.5;
+      }
+      syncPlayback();
+    };
+
+    if (typeof window.IntersectionObserver === 'function') {
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const item = observed.find(({ node }) => node === entry.target);
+          if (item) item.visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
         }
+        syncPlayback();
       }, { threshold: 0.5 });
-      observer.observe(refs.scaleView);
+      observed.forEach(({ node }) => observer!.observe(node));
+    } else {
+      // Older browsers still wait for visibility rather than starting off screen.
+      window.addEventListener('scroll', checkVisibility, { passive: true, capture: true });
+      window.addEventListener('resize', checkVisibility);
+      checkVisibility();
     }
+    document.addEventListener('visibilitychange', syncPlayback);
 
     return () => {
       players.forEach((player) => player.destroy());
       if (observer) observer.disconnect();
+      window.removeEventListener('scroll', checkVisibility, true);
+      window.removeEventListener('resize', checkVisibility);
+      document.removeEventListener('visibilitychange', syncPlayback);
       buttons.forEach((button, i) => button.removeEventListener('click', clickHandlers[i]));
       root.querySelectorAll('.' + styles.visible).forEach((node) => node.classList.remove(styles.visible));
     };
@@ -469,11 +518,13 @@ export default function TerraDemo({ showHeader = true }: TerraDemoProps) {
 
   /* Короткое «проявление» карточки при смене этапа */
   useEffect(() => {
+    if (previousStageRef.current === stage) return undefined;
+    previousStageRef.current = stage;
     const node = explanationRef.current;
     if (!node || !node.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    node.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
-    return undefined;
-  }, [stage.index]);
+    const animation = node.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
+    return () => animation.cancel();
+  }, [stage]);
 
   const current = STAGE_KEYS[stage.index];
   const stageText = tr.stages[current];

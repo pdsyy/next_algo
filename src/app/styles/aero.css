@@ -1004,6 +1004,12 @@
     margin-top: 24px;
     padding: 0 48px;
     display: flex;
+
+}
+
+.inside_aero_features_list{
+    position: relative;
+    z-index: 1;
 }
 
 .inside_aero_features_list {
@@ -1065,6 +1071,13 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+}
+.inside_aero_features_list > div:not(.feature.feature--main){
+    gap: 12px;
+}
+
+.inside_aero_features_list .feature-title{
+    white-space: normal;
 }
 
 .inside_aero_features_list > div:not(.feature.feature--main) img{

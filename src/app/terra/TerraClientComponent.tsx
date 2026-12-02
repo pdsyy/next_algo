@@ -55,8 +55,11 @@ import TerraVideoComponent from "@/app/terra/components/TerraVideoComponent";
 import CalculatorSection from "@/components/CalculatorSection";
 import TerraDemo from "@/app/terra/components/TerraDemo/TerraDemo";
 
+import "@/app/styles/terraButton.css"
+
 const TerraClientComponent = () => {
     const {t, language} = useLanguage();
+    const tr = t.terra.pageContent;
     const {activePopup, setActivePopup} = useThxContext()
     const [isMobile, setIsMobile] = useState(false);
     const [selectedValue, setSelectedValue] = useState(1);
@@ -194,7 +197,7 @@ const TerraClientComponent = () => {
                         {...fadeNumeric}
                         custom={1}
                     >
-                        Автоматическая свинговая торговля в диапазоне
+                        {tr.hero.title}
                     </motion.h1>
 
                     <motion.div
@@ -202,7 +205,7 @@ const TerraClientComponent = () => {
                         {...fadeNumeric}
                         custom={2}
                     >
-                        Terra покупает у поддержки и продаёт у сопротивления на сырьевых кросс-курсах — спокойно и по чётким правилам.
+                        {tr.hero.description}
                     </motion.div>
 
                     <div className="aero_hero_buttons">
@@ -243,7 +246,7 @@ const TerraClientComponent = () => {
 
             <div className="inside_aero_container">
                 <motion.h2 {...fadeUp}>
-                    Что внутри Terra?
+                    {tr.features.title}
                 </motion.h2>
 
                 <div className="inside_aero_features_list">
@@ -254,11 +257,11 @@ const TerraClientComponent = () => {
                     >
                         <div className="feature-title">
                             <img src={bar_chart.src} alt=""/>
-                            Самая длительная статистика из нашего ассортимента
+                            {tr.features.trackRecord.title}
                         </div>
 
                         <div className="feature-desc">
-                            Terra торгует на реальных счетах с января 2024 года. Каждая сделка открыта на Myfxbook — результат можно проверить за любой месяц.
+                            {tr.features.trackRecord.description}
                         </div>
 
                         <picture>
@@ -283,11 +286,11 @@ const TerraClientComponent = () => {
                         <div className="feature_info_container">
                             <div className="feature-title">
                                 <img src={stack_line.src} alt=""/>
-                                Три сырьевых кросса
+                                {tr.features.currencyPairs.title}
                             </div>
 
                             <div className="feature-desc">
-                                Австралийский, новозеландский и канадский доллары завязаны на одни рынки и двигаются вместе. Кросс-курсы между ними большую часть времени ходят в диапазоне.
+                                {tr.features.currencyPairs.description}
                             </div>
                         </div>
 
@@ -309,11 +312,11 @@ const TerraClientComponent = () => {
                         <div className="feature_info_container">
                             <div className="feature-title">
                                 <img src={flashlight_line1.src} alt=""/>
-                                Торговля от ключевых зон
+                                {tr.features.keyZones.title}
                             </div>
 
                             <div className="feature-desc">
-                                Terra входит там, где цена уже не раз разворачивалась: у поддержки покупает, у сопротивления продаёт. Перед каждой сделкой проверяет спред.
+                                {tr.features.keyZones.description}
                             </div>
                         </div>
 
@@ -335,14 +338,11 @@ const TerraClientComponent = () => {
                         <div className="feature_info_container">
                             <div className="feature-title">
                                 <img src={shield_check_line.src} alt=""/>
-                                Защитный стоп-лосс
+                                {tr.features.stopLoss.title}
                             </div>
 
                             <div className="feature-desc">
-                                Позиции страхует стоп-лосс: если цена уйдёт
-                                слишком далеко против входа, сделки
-                                закроются, а убыток не выйдет за заданный
-                                уровень.
+                                {tr.features.stopLoss.description}
                             </div>
                         </div>
 
@@ -364,12 +364,11 @@ const TerraClientComponent = () => {
                         <div className="feature_info_container">
                             <div className="feature-title">
                                 <img src={settings_line.src} alt=""/>
-                                Один график. Простая настройка.
+                                {tr.features.setup.title}
                             </div>
 
                             <div className="feature-desc">
-                                Запустите Terra на одном графике AUDCAD
-                                M5 — она сама торгует все три пары. Нужен счёт с хеджированием и депозит от $1 000.
+                                {tr.features.setup.description}
                             </div>
                         </div>
 
@@ -391,49 +390,26 @@ const TerraClientComponent = () => {
 
             <div className="additional_security_parameters_container">
                 <motion.div className="positive_features" {...fadeUp}>
-                    ЗАЩИТА КАПИТАЛА
+                    {tr.protection.label}
                 </motion.div>
 
                 <motion.h2 {...fadeUp}>
-                    Дополнительные защитные параметры
+                    {tr.protection.title}
                 </motion.h2>
                 <div className="container_main_description">
-                    Поверх стратегии работают параметры, которые держат риск под контролем в любой фазе рынка.
+                    {tr.protection.description}
                 </div>
 
                 <div className="security_parameters_fs">
                     <div className="security_parameters">
-                        {[{
-                            image: parameters_icon1,
-                            label: "EQUITY",
-                            title: "Стоп по equity",
-                            description: "Предел просадки по средствам счёта: если он достигнут, Terra закрывает позиции."
-                        }, {
-                            image: parameters_icon2,
-                            label: "CORRELATION",
-                            title: "Корреляционный блок",
-                            description: "Terra не открывает вторую ставку на ту же валюту через другую пару - риск неудваивается."
-                        }, {
-                            image: parameters_icon3,
-                            label: "WEEK OPEN",
-                            title: "Спокойное начало недели",
-                            description: "Пока после выходных спреды широкие, Terra не торгует."
-                        }, {
-                            image: parameters_icon4,
-                            label: "LIMIT",
-                            title: "Аккуратные доборы",
-                            description: "Лимитные ордера и не больше одного уровня за свечу: в резком импульсе Terra не спешит."
-                        }, {
-                            image: parameters_icon5,
-                            label: "POSITIONS",
-                            title: "Ограничение позиций",
-                            description: "Число одновременно открытых позиций ограничено заранее."
-                        }, {
-                            image: parameters_icon6,
-                            label: "LOT",
-                            title: "Лот от баланса",
-                            description: "Объём растёт вместе со счётом и сам уменьшается, если брокер изменит плечо."
-                        },].map((el, idx) =>
+                        {[
+                            { image: parameters_icon1, ...tr.protection.equity },
+                            { image: parameters_icon2, ...tr.protection.correlation },
+                            { image: parameters_icon3, ...tr.protection.weekOpen },
+                            { image: parameters_icon4, ...tr.protection.limit },
+                            { image: parameters_icon5, ...tr.protection.positions },
+                            { image: parameters_icon6, ...tr.protection.lot },
+                        ].map((el, idx) =>
                             <div className="security_parameters_item" key={el.title + idx}>
                                 <div className="parameters_header">
                                     <img src={el.image.src} alt=""/>
@@ -542,7 +518,7 @@ const TerraClientComponent = () => {
                                 <div className="test_detail_item">
                                     {t.terra.tests.timeframe}
                                     <div className="test_detail_number">
-                                        5 МИНУТ (M5)
+                                        {tr.tests.timeframeValue}
                                     </div>
                                 </div>
                                 <div className="test_detail_item">
@@ -607,7 +583,7 @@ const TerraClientComponent = () => {
                             </div>
                         </div>
                         <div className="test_result_image">
-                            <img src={test_results_aero.src} alt="Test results chart"/>
+                            <img src={test_results_aero.src} alt={tr.tests.chartAlt}/>
                         </div>
                     </div>
                 </div>
@@ -642,6 +618,7 @@ const TerraClientComponent = () => {
                         <img src={bottom_product_image.src} alt="Terra EA"/>
                     </motion.div>
 
+
                     <motion.div className="buy_block_info" {...fadeNumeric} custom={2}>
                         <div className="product_name_bottom">
                             TERRA EA
@@ -669,7 +646,7 @@ const TerraClientComponent = () => {
                         <div className="bot_marquee">
                             <div className="bot_marquee_group">
                                 {botsList.map((el, idx) =>
-                                    el.name === "Aero EA" ?
+                                    el.name !== "Hydro EA" ?
                                         <span className="marquee_text"
                                               key={el.name + idx}>{el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded} · {el.oneTimePayment} · {el.lifetimeAccess} · {el.allUpdatesIncluded}</span> : ""
                                 )}

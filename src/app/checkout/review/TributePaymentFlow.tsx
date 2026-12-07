@@ -186,15 +186,16 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
         let timer: ReturnType<typeof setTimeout>;
         const controller = new AbortController();
         const poll = async () => {
+            let nextPollDelay = 5000;
             try {
                 const response = await fetch("/api/payments/tribute-shop/status", {
                     headers: {Authorization: `Bearer ${session.token}`}, cache: "no-store", signal: controller.signal,
                 });
+                if (cancelled) return;
                 if (response.status === 404) {
-                    if (!cancelled) {
-                        setSession(null);
-                        sessionStorage.removeItem(key);
-                    }
+                    // Keep the existing order: a missing status is not permission
+                    // to offer another payment for the same purchase.
+                    setError(t.restoreError);
                     return;
                 }
                 if (!response.ok) throw new Error("Status unavailable");
@@ -233,11 +234,14 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
                     window.location.replace("/?payment=success");
                     return;
                 }
-                if (["paid", "test_paid", "manual_review"].includes(result.state)) return;
+                if (["paid", "test_paid"].includes(result.state)) return;
+                // Support can reconcile this order while the page remains open.
+                // Only a later server-confirmed paid state may trigger success.
+                if (result.state === "manual_review") nextPollDelay = 30000;
             } catch {
                 if (!cancelled) setError(t.statusError);
             }
-            if (!cancelled) timer = setTimeout(poll, 5000);
+            if (!cancelled) timer = setTimeout(poll, nextPollDelay);
         };
         void poll();
         return () => {
@@ -245,7 +249,7 @@ export default function TributePaymentFlow({isOpen, onClose, customer, items, re
             clearTimeout(timer);
             controller.abort();
         };
-    }, [isOpen, session, key, t.statusError]);
+    }, [isOpen, session, key, t.statusError, t.restoreError]);
 
     async function start() {
         if (recoveryToken || !supported || inFlight.current) return;

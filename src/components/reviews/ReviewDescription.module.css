@@ -1,0 +1,96 @@
+.root:global(.review_description) {
+    position: relative;
+    display: block;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    padding: 0 24px 24px 24px;
+    line-height: 1.4;
+    -webkit-line-clamp: unset;
+}
+
+.root .content {
+    /* The measuring copy and visible text share the same padded content width. */
+    position: relative;
+    min-width: 0;
+}
+
+.root .viewport {
+    display: block;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    transition: height 350ms ease;
+}
+
+.root .text {
+    display: block;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    line-height: inherit;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.root .text.clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.measure {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.toggle {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.viewport[role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.less {
+    display: block;
+    margin: 8px auto 0;
+    background: transparent;
+    font-size: 0.85em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.toggle:focus-visible,
+.viewport:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root .viewport {
+        transition: none;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .root .viewport {
+        min-height: 157px;
+    }
+}

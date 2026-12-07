@@ -1664,6 +1664,14 @@ h2 span {
     border-radius: 22px;
 }
 
+.product_page.terra .review_item {
+    padding: 0;
+}
+
+.product_page.terra .review_author{
+    margin-top: 22px !important;
+}
+
 .review_item img {
     width: 100%;
 }
@@ -2590,6 +2598,7 @@ h2 span {
         display: flex;
         justify-content: center;
         flex-direction: column;
+        height: fit-content;
     }
 
     .review_author {

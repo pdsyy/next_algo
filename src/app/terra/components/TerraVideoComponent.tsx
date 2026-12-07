@@ -4,7 +4,7 @@ import React, {useCallback, useEffect, useRef, useState} from "react";
 import {HTMLMotionProps, motion} from "framer-motion";
 import {useLanguage} from "@/context/LanguageProvider";
 
-const VIDEO_POSTER = "/terra_poster.jpg";
+const VIDEO_POSTER = "/terra-poster.jpg";
 
 const VIDEOS: Record<string, string> = {
     EN: "/videos/terra_en_film_2160p_opt.mp4",

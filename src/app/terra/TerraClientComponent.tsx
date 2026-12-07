@@ -9,6 +9,7 @@ import {Pagination} from "swiper/modules";
 import AeroTrackRecord from "@/app/aero/components/AeroTrackRecord/AeroTrackRecord"
 import {AnimatePresence, HTMLMotionProps, motion} from "framer-motion";
 import bar_chart from "./images/bar_chart.svg"
+import title_review from "./images/title_review.svg"
 import stack_line from "./images/stack-line.svg"
 import flashlight_line1 from "./images/flashlight-line.svg"
 import shield_check_line from "./images/shield-check-line.svg"
@@ -42,11 +43,13 @@ import next_arrow from "@/app/images/next-arrow.svg";
 import {Swiper, SwiperSlide} from "swiper/react";
 import test_results_aero from "./images/test_result_terra.png";
 import bottom_product_image from "./images/productImage.png";
-import review_image1 from "@/app/aero/images/review_image1.png";
-import review_image2 from "@/app/aero/images/review_image2.png";
-import review_image3 from "@/app/aero/images/review_image3.png";
-import review_image4 from "@/app/aero/images/review_image4.png";
-import review_image5 from "@/app/aero/images/review_image5.png";
+import review_image1 from "./images/reviews_image1.png";
+import review_image2 from "./images/reviews_image2.png";
+import review_image3 from "./images/reviews_image3.png";
+import review_image4 from "./images/reviews_image4.png";
+import review_image5 from "./images/reviews_image5.png";
+import review_image6 from "./images/reviews_image6.png";
+import review_image7 from "./images/reviews_image7.png";
 
 import settings_desk from "./images/settings_desk.png";
 import settings_mob from "./images/settings_mob.png";
@@ -56,6 +59,7 @@ import CalculatorSection from "@/components/CalculatorSection";
 import TerraDemo from "@/app/terra/components/TerraDemo/TerraDemo";
 
 import "@/app/styles/terraButton.css"
+import ReviewDescription from "@/components/reviews/ReviewDescription";
 
 const TerraClientComponent = () => {
     const {t, language} = useLanguage();
@@ -86,7 +90,7 @@ const TerraClientComponent = () => {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
-    const reviews_images:any = [review_image1, review_image2, review_image3, review_image4, review_image5];
+    const reviews_images:any = [review_image1, review_image2, review_image3, review_image4, review_image5, review_image6, review_image7];
 
     const reviews = t.terra.reviewsList.map((review:any, index:number) => ({
         ...review,
@@ -482,8 +486,8 @@ const TerraClientComponent = () => {
                         {reviews.map((review:any, i:any) => (
                             <SwiperSlide key={i} className="review_item">
                                 <img src={review.image.src} alt=""/>
-                                <div className="review_author">{review.name}</div>
-                                <div className="review_description">{review.text}</div>
+                                <div className="review_author"><img src = {title_review.src} alt = "" className = "review_title"/></div>
+                                <ReviewDescription text={review.text} />
                             </SwiperSlide>
                         ))}
 

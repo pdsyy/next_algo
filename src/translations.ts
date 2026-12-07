@@ -1,5 +1,6 @@
 export const translations = {
     UA: {
+        collapseLabel:"Згорнути",
         aeroSetup:{
             common: {
                 inShort: "Коротко",
@@ -1695,24 +1696,38 @@ export const translations = {
                 youtube: "Youtube"
             }, reviewsList: [
                 {
-                    name: "Taras O.",
-                    text: "Користуюсь ботом з листопада і дуже задоволений результатом. Шукав інструмент для пасивного доходу з низькими ризиками — цей варіант підійшов ідеально. За два місяці отримав 4% чистого прибутку завдяки системі складного відсотка. Бот повністю автоматичний: налаштував за допомогою продавця і більше не втручався. Особливо радує, що система сама вимикається під час сильних новин, мінімізуючи ризики. Очікую близько 40% річних. Рекомендую як надійний та безпечний інструмент.",
+                    text: "Привіт, все ніяк не доходили руки до фідбеку по Террі. За 3 місяці на високому ризику в мене вийшла історія в +48%. Дуже задоволений самим ботом і головне, що радує, що ти постійно апдейтиш налаштування + відповідаєш у чаті на всі питання. Ну і також хотів сказати, що як до людини відчуваю до тебе глибоку повагу, оскільки боти/пости в тг/думки відповідають реальності. Тож чекаю на нових ботів 🤝",
                 },
                 {
-                    name: "Max S.",
-                    text: "Бот демонструє відмінну роботу. Використовую його на мінімальних ризиках для стабільного приросту капіталу. Для мене це стала чудова альтернатива іншим способам диверсифікації коштів під відсоток. Величезним плюсом є те, що бот інтегрується з біржею Bybit, і я можу тримати весь депозит на власному рахунку, що додає впевненості у безпеці активів. Інструмент зручний, зрозумілий і, головне, приносить прогнозований прибуток без зайвого клопоту та щоденного моніторингу.",
+                    text: "Користуюся вже десь 5 місяців, з кінця квітня по жовтень. Мінусових місяців не було, прибуток коливається в очікуваних мною значеннях. Терра — це чудовий бот для консервативної торгівлі, де не варто очікувати великих результатів, але можна очікувати стабільний плюс щомісяця.",
                 },
                 {
-                    name: "Dmytro P.",
-                    text: "Користуюсь ботом «Терра» вже три місяці. Вирішив протестувати стратегію на високих ризиках і результат вразив — маю +48% до депозиту. Дуже круто, що розробник постійно оновлює налаштування та завжди на зв’язку в чаті, відповідаючи на всі питання. Окрім технічної частини, імпонує чесність автора: слова в постах завжди відповідають реальним цифрам. Це викликає велику довіру. З нетерпінням чекаю на нові релізи та алгоритми, бо цей продукт однозначно вартий уваги.",
+                    text: "У певний момент я шукав бота, який би приносив пасивний дохід раз на місяць, мав динамічні налаштування та малий рівень ризику. Придбавши цього бота, продавець допоміг мені налаштувати його від А до Я, а також детально пояснив усі нюанси роботи.\n" +
+                        "\n" +
+                        "🔹 Бот працює у мене з кінця листопада.\n" +
+                        "🔹 За 2 місяці він зробив 4% профіту.\n" +
+                        "🔹 Працює за системою складного процента, тому якщо рахувати чистий прибуток, виходить 4% за два місяці.\n" +
+                        "\n" +
+                        "Це повністю автоматичний бот – налаштував і забув, жодного разу не довелося втручатися в його роботу.\n" +
+                        "\n" +
+                        "📌 Головні переваги:\n" +
+                        "✅ Не торгує під час сильних новин – у періоди високої волатильності автоматично вимикається та не відкриває позиції.\n" +
+                        "✅ Річний профіт 34-40% – за рік він може принести від 34% до 40% на депозит, що є відмінним результатом.\n" +
+                        "✅ Стабільність та безпека – ризики мінімізовані, що робить його чудовим варіантом для довгострокового використання.\n" +
+                        "\n" +
+                        "Бот повністю себе виправдовує. Нижче додаю скріншоти з вінрейтом та балансом. 🚀",
                 },
                 {
-                    name: "Valerii R.",
-                    text: "Придбав цей софт близько місяця тому і вже можу зробити перші висновки. Процес налаштування пройшов швидко, алгоритм стратегії зрозумілий навіть без глибоких технічних знань. Бот працює дуже чітко, без технічних збоїв чи помилок у виконанні ордерів. Це саме той продукт, який відповідає заявленим характеристикам. Поки що все йде за планом, результати стабільні, тож можу сміливо радити цього бота тим, хто цінує якість виконання та зрозумілу логіку торгівлі.",
+                    text: "Бот працює чудово, при мінімальному ризику дає стабільний приріст, хороша альтернатива диверсифікації особистих коштів під %. Зручно, що можу торгувати деп на байбіті👍",
                 },
                 {
-                    name: "Sergii I.",
-                    text: "Працюю з ботом «Терра» вже п’ятий місяць. Свідомо пішов на експеримент і занизив рівень безпеки (завищив ризики), хоча розробник попереджав про можливі наслідки. Незважаючи на це, результатом за цей період дуже задоволений — бот витримав ринкові рухи та показав гарний плюс. Система працює стабільно навіть при агресивних налаштуваннях. Дякую Вові за якісний продукт, який дає можливість гнучко керувати своєю стратегією та отримувати бажаний прибуток на дистанції.",
+                    text: "Привіт, пішов 5-й місяць, як користуюся ботом Терра. Ризик завищив, незважаючи на попередження Вови, але результатом задоволений",
+                },
+                {
+                    text: "Декілька місяців користуюсь Terra EA і поки мене все більше ніж влаштовує. Адекватна підтримка зі сторони Володимира дозволяє доволі швидко закривати питання по налаштуванню, базовому розумінню ризиків при запуску бота і т.д. Тому для себе обрав мабуть найбільш консервативний варіант з Low Risk і сплю спокійно. Дякую!",
+                },
+                {
+                    text: "Взяв бота десь місяць назад, по стратегії все зрозуміло, бот працює чітко👍",
                 },
             ],
             botInfoPopup: {
@@ -2393,6 +2408,7 @@ export const translations = {
     },
 
     RU: {
+        collapseLabel:"Свернуть",
         aeroSetup:{
             common: {
                 inShort: "Коротко",
@@ -4236,24 +4252,38 @@ export const translations = {
             },
             reviewsList: [
                 {
-                    name: "Taras O.",
-                    text: "Пользуюсь ботом с ноября и очень доволен результатом. Искал инструмент для пассивного дохода с низкими рисками — этот вариант подошел идеально. За два месяца получил 4% чистой прибыли благодаря системе сложного процента. Бот полностью автоматический: настроил с помощью продавца и больше не вмешивался. Особенно радует, что система сама выключается во время сильных новостей, минимизируя риски. Ожидаю около 40% годовых. Рекомендую как надежный и безопасный инструмент.",
+                    text: "Хелоу, все никак не доходили руки до фидбэка по Терре. За 3 месяца на высоком риске у меня получилась история в +48%. Очень доволен самим ботом и главное, что радует, что ты постоянно апдейтишь настройки + отвечаешь в чате на все вопросы. Ну и так же, хотел сказать, что как к человеку испытываю к тебе глубокое уважение, тк боты/посты в тг/мысли соответствуют реальности. Так что жду новых ботов 🤝",
                 },
                 {
-                    name: "Max S.",
-                    text: "Бот демонстрирует отличную работу. Использую его на минимальных рисках для стабильного прироста капитала. Для меня это стала отличная альтернатива другим способам диверсификации средств под процент. Огромным плюсом является то, что бот интегрируется с биржей Bybit, и я могу держать весь депозит на собственном счету, что добавляет уверенности в безопасности активов. Инструмент удобный, понятный и, главное, приносит прогнозируемую прибыль без лишних хлопот и ежедневного мониторинга.",
+                    text: "Использую уже как 5 месяцев с конца апреля по октябрь. Минусовых месяцев не было, прибыль колеблится в ожидаемых мною значениях. Терра это прекрасный бот для консервативной торговли где не стоит ожидать больших результатов, но можно ожидать стабильный плюс каждый месяц.",
                 },
                 {
-                    name: "Dmytro P.",
-                    text: "Пользуюсь ботом «Терра» уже три месяца. Решил протестировать стратегию на высоких рисках и результат поразил — имею +48% к депозиту. Очень круто, что разработчик постоянно обновляет настройки и всегда на связи в чате, отвечая на вопросы. Кроме технической части, импонирует честность автора: слова в постах всегда соответствуют реальным цифрам. Это вызывает большое доверие. С нетерпением жду новых релизов и алгоритмов, так как этот продукт однозначно стоит внимания.",
+                    text: "У певний момент я шукав бота, який би приносив пасивний дохід раз на місяць, мав динамічні налаштування та малий рівень ризику. Придбавши цього бота, продавець допоміг мені налаштувати його від А до Я, а також детально пояснив усі нюанси роботи.\n" +
+                        "\n" +
+                        "🔹 Бот працює у мене з кінця листопада.\n" +
+                        "🔹 За 2 місяці він зробив 4% профіту.\n" +
+                        "🔹 Працює за системою складного процента, тому якщо рахувати чистий прибуток, виходить 4% за два місяці.\n" +
+                        "\n" +
+                        "Це повністю автоматичний бот – налаштував і забув, жодного разу не довелося втручатися в його роботу.\n" +
+                        "\n" +
+                        "📌 Головні переваги:\n" +
+                        "✅ Не торгує під час сильних новин – у періоди високої волатильності автоматично вимикається та не відкриває позиції.\n" +
+                        "✅ Річний профіт 34-40% – за рік він може принести від 34% до 40% на депозит, що є відмінним результатом.\n" +
+                        "✅ Стабільність та безпека – ризики мінімізовані, що робить його чудовим варіантом для довгострокового використання.\n" +
+                        "\n" +
+                        "Бот повністю себе виправдовує. Нижче додаю скріншоти з вінрейтом та балансом. 🚀",
                 },
                 {
-                    name: "Valerii R.",
-                    text: "Приобрел этот софт около месяца назад и уже могу сделать первые выводы. Процесс настройки прошел быстро, алгоритм стратегии понятен даже без глубоких технических знаний. Бот работает очень четко, без технических сбоев или ошибок в исполнении ордеров. Это именно тот продукт, который соответствует заявленным характеристикам. Пока все идет по плану, результаты стабильные, поэтому могу смело советовать этого бота тем, кто ценит качество исполнения и понятную логику торговли.",
+                    text: "Бот работает отлично , при минимальном риске дает стабильный прирост , хорошая альтернатива диверсификации личных средств под % . Удобно что могу торговать деп на байбите👍",
                 },
                 {
-                    name: "Sergii I.",
-                    text: "Работаю с ботом «Терра» уже пятый месяц. Сознательно пошел на эксперимент и занизил уровень безопасности (завысил риски), хотя разработчик предупреждал о возможных последствиях. Несмотря на это, результатом за этот период очень доволен — бот выдержал рыночные движения и показал хороший плюс. Система работает стабильно даже при агрессивных настройках. Спасибо Вове за качественный продукт, который дает возможность гибко управлять своей стратегией и получать желаемую прибыль на дистанции.",
+                    text: "Привет, пошел 5-ый месяц как пользуюсь ботом Терра Риск завысил, не смотря на предупреждения Вовы, но результатом доволен",
+                },
+                {
+                    text: "Декілька місяців користуюсь Terra EA і поки мене все більше ніж влаштовує. Адекватна підтримка зі сторони Володимира дозволяє доволі швидко закривати питання по налаштуванню, базовому розумінню ризиків при запуску бота і т.д. Тому для себе обрав мабуть найбільш консервативний варіант з Low Risk і сплю спокійно. Дякую!",
+                },
+                {
+                    text: "Взял бота где-то месяц назад, по стратегии все понятно, бот работает четко👍",
                 },
             ],
             botInfoPopup: {
@@ -4789,6 +4819,7 @@ export const translations = {
     },
 
     EN: {
+        collapseLabel:"Show less",
 
         aeroSetup:{
             common: {
@@ -6635,24 +6666,38 @@ export const translations = {
             },
             reviewsList: [
                 {
-                    name: "Paul",
-                    text: "I've been using the bot since November and am very satisfied with the result. I was looking for a passive income tool with low risks — this option was perfect. In two months, I got 4% net profit thanks to the compound interest system. The bot is fully automatic: I set it up with the seller's help and haven't interfered since. I'm especially pleased that the system turns itself off during major news events, minimizing risks. I expect about 40% annually. I recommend it as a reliable and safe tool.",
+                    text: "Hello, I finally got around to leaving feedback on Terra. Over 3 months on high risk, my track record reached +48%. Very happy with the bot itself, and what pleases me most is that you constantly update the settings + answer all questions in the chat. Also, I wanted to say that I have deep respect for you as a person, because the bots/Telegram posts/thoughts match reality. So I'm waiting for new bots 🤝",
                 },
                 {
-                    name: "John",
-                    text: "The bot demonstrates excellent performance. I use it at minimum risks for stable capital growth. For me, it has become a great alternative to other ways of diversifying funds for interest. A huge plus is that the bot integrates with the Bybit exchange, and I can keep the entire deposit in my own account, which adds confidence in asset safety. The tool is convenient, clear, and most importantly, brings predictable profit without unnecessary hassle or daily monitoring.",
+                    text: "I've been using it for about 5 months now, from the end of April to October. There haven't been any losing months, and the profit fluctuates within the range I expected. Terra is a great bot for conservative trading where you shouldn't expect huge results, but you can expect a steady profit every month.",
                 },
                 {
-                    name: "Tom",
-                    text: "I've been using the 'Terra' bot for three months now. I decided to test the strategy on high risks and the result was amazing — I have +48% on my deposit. It's really cool that the developer constantly updates the settings and is always in touch in the chat to answer questions. Besides the technical part, I'm impressed by the author's honesty: the words in the posts always match the real numbers. This builds great trust. Looking forward to new releases and algorithms, as this product is definitely worth attention.",
+                    text: "At a certain point, I was looking for a bot that would generate passive income once a month, have dynamic settings, and a low risk level. After purchasing this bot, the seller helped me set it up from A to Z and also explained all the nuances of its operation in detail.\n" +
+                        "\n" +
+                        "🔹 The bot has been running for me since the end of November.\n" +
+                        "🔹 In 2 months, it made 4% profit.\n" +
+                        "🔹 It works on a compound interest system, so if you calculate the net profit, it comes out to 4% over two months.\n" +
+                        "\n" +
+                        "It's a completely automatic bot – set it and forget it; I never once had to interfere with its work.\n" +
+                        "\n" +
+                        "📌 Main advantages:\n" +
+                        "✅ Does not trade during high-impact news – during periods of high volatility, it automatically turns off and does not open positions.\n" +
+                        "✅ Annual profit of 34-40% – over a year, it can yield 34% to 40% on the deposit, which is an excellent result.\n" +
+                        "✅ Stability and safety – risks are minimized, making it a great option for long-term use.\n" +
+                        "\n" +
+                        "The bot completely justifies itself. Below I'm attaching screenshots with the win rate and balance. 🚀",
                 },
                 {
-                    name: "Max",
-                    text: "I purchased this software about a month ago and can already draw my first conclusions. The setup process was quick, and the strategy logic is clear even without deep technical knowledge. The bot works very precisely, without technical failures or errors in order execution. This is exactly the product that matches the stated characteristics. So far, everything is going according to plan, results are stable, so I can safely recommend this bot to those who value quality execution and clear trading logic.",
+                    text: "The bot works great, gives steady growth at minimal risk, a good alternative for diversifying personal funds for %. It's convenient that I can trade my deposit on Bybit👍",
                 },
                 {
-                    name: "David",
-                    text: "I've been working with the 'Terra' bot for five months now. I consciously went for an experiment and lowered the safety level (increased the risks), even though the developer warned about possible consequences. Despite this, I'm very satisfied with the result for this period — the bot withstood market movements and showed a good profit. The system works stably even with aggressive settings. Thanks to Vova for a high-quality product that allows for flexible strategy management and achieving desired profits over the long run.",
+                    text: "Hi, I'm in my 5th month using the Terra bot. I increased the risk despite Vova's warnings, but I'm satisfied with the result",
+                },
+                {
+                    text: "I've been using Terra EA for a few months and so far I'm more than satisfied with everything. Solid support from Volodymyr allows me to quickly resolve questions regarding setup, basic understanding of risks when launching the bot, etc. That's why I chose probably the most conservative option with Low Risk for myself and sleep peacefully. Thank you!",
+                },
+                {
+                    text: "Got the bot about a month ago, everything about the strategy is clear, the bot works smoothly👍",
                 },
             ],
             botInfoPopup: {

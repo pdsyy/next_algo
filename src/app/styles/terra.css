@@ -1165,3 +1165,34 @@
 .product_page.terra .container_main_description{
     max-width: 466px;
 }
+
+.review_title{
+    width: 19px !important;
+}
+
+.product_page.terra .review_description{
+    margin-top: 14px;
+    color: #727272;
+    font-family: Inter;
+    font-weight: 500;
+    font-size: 18.94px;
+    line-height: 120%;
+    text-align: center;
+
+}
+
+.product_page.terra .swiper-slide{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product_page.terra .swiper-wrapper {
+    align-items: flex-start;
+}
+
+.product_page.terra .swiper-slide.review_item {
+    height: auto;
+    min-height: 0;
+    align-self: flex-start;
+}

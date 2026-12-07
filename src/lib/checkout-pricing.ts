@@ -48,6 +48,21 @@ export function moneyCents(value: unknown): number {
     return result;
 }
 
+/**
+ * Parse CML USD amounts, including the observed order/get format "$600.00".
+ * Callers must independently verify the order currency is USD.
+ * Valid grouped amounts such as "$1,200.00" are accepted; malformed grouping,
+ * other currency symbols, signs, and nonzero sub-cent precision are rejected.
+ * moneyCents remains unchanged for client-supplied expectedTotal values.
+ */
+export function cmlUsdCents(value: unknown): number {
+    if (typeof value !== "string") return moneyCents(value);
+    const text = value.trim();
+    const match = /^\$?((?:\d+|[1-9]\d{0,2}(?:,\d{3})+)(?:\.\d+)?)$/.exec(text);
+    if (!match) throw new Error(`Invalid CML USD amount: ${JSON.stringify(value)}`);
+    return moneyCents(match[1].replaceAll(",", ""));
+}
+
 export function extractPricing(response: any): CheckoutQuote {
     if (response?.success === false) throw new Error("CML pricing rejected");
     const payload = response?.success?.data ??
@@ -57,9 +72,9 @@ export function extractPricing(response: any): CheckoutQuote {
     if (!order || String(order.currency).toUpperCase() !== "USD") {
         throw new Error("CML pricing not returned in USD");
     }
-    const subtotal = moneyCents(order.original_amount);
-    const discount = moneyCents(order.discount_amount);
-    const total = moneyCents(order.final_amount);
+    const subtotal = cmlUsdCents(order.original_amount);
+    const discount = cmlUsdCents(order.discount_amount);
+    const total = cmlUsdCents(order.final_amount);
     if (discount > subtotal || subtotal - discount !== total || total <= 0) {
         throw new Error("Invalid CML price breakdown");
     }

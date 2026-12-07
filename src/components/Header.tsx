@@ -96,11 +96,11 @@ const Header = ({dark, visibleHeader, setVisibleHeader}: HeaderProps) => {
                                alt=""
                         />
                         <div className={`bots_list_desk_menu ${activeBotList ? "active_bot_list" : ""}`}>
-                            <a href="/terra" className = 'dis_none'>
-                                <div className="menu_item">Terra EA</div>
-                            </a>
                             <a href="/aero">
                                 <div className="menu_item">Aero EA</div>
+                            </a>
+                            <a href="/terra">
+                                <div className="menu_item">Terra EA</div>
                             </a>
                             <a href="/hydro" className = 'dis_none'>
                                 <div className="menu_item">Hydro EA</div>

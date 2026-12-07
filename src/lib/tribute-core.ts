@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { moneyCents } from "./checkout-pricing";
 
 export function signatureValid(raw: string, signature: string | null, key: string) {
     if (!signature || !/^[a-f0-9]{64}$/i.test(signature)) return false;
@@ -7,11 +8,10 @@ export function signatureValid(raw: string, signature: string | null, key: strin
 }
 
 export function cents(value: unknown): number {
-    const text = String(value ?? "").trim();
-    if (!/^\d+(\.\d{1,2})?$/.test(text)) throw new Error("Invalid USD amount");
-    const [whole, fraction = ""] = text.split(".");
-    const result = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
-    if (!Number.isSafeInteger(result) || result <= 0) throw new Error("Invalid USD amount");
+    // Use the same exact-cent validation as the checkout quote.
+    // CML may return decimal strings with trailing zeroes, e.g. "600.0000".
+    const result = moneyCents(value);
+    if (result <= 0) throw new Error("Invalid USD amount");
     return result;
 }
 

@@ -166,21 +166,29 @@ export async function handleShopEvent(body: any, raw: string) {
     WHERE id=${s.id} AND state='pending' AND NOT EXISTS (
       SELECT 1 FROM aw_tribute_shop_blocks WHERE shop_id=${p.shopId} AND tribute_uuid=${uuid}) RETURNING id`;
   if (!claimed.length) throw new Error('Order is blocked or currently being processed');
+  let stage = 'get_cml_order';
   try {
     const order = extractOrder(await getCmlOrder(s.order_code));
+    stage = 'validate_cml_order';
     if (!order || ![1,2].includes(Number(order.status)) || String(order.currency).toUpperCase() !== 'USD' ||
         cents(order.final_amount) !== Number(s.amount_cents)) throw new Error('CML order status or amount mismatch');
+    stage = 'validate_cml_customer';
     const customer = order.customer ?? order.customer_data ?? {};
     const email = customer.email ?? order.customer_email ?? order.email;
     if (typeof email !== 'string' || email.trim().toLowerCase() !== s.email) throw new Error('CML customer mismatch');
+    stage = 'check_payment_block';
     if ((await sql`SELECT 1 FROM aw_tribute_shop_blocks WHERE shop_id=${p.shopId} AND tribute_uuid=${uuid}`).length) {
       throw new Error('Refund or cancellation requires review');
     }
     // Stable UUID identifies this one-time payment. Never replay an ambiguous CML write.
+    stage = 'record_cml_payment';
     await recordCmlPayment({orderCode:s.order_code,provider:'tribute',providerTransactionId:uuid,
       amount:Number(s.amount_cents)/100,paymentMethod:'tribute',externalReference:`tribute:shop:${p.shopId}:${uuid}`});
+    stage = 'get_cml_paid_order';
     const paid = extractOrder(await getCmlOrder(s.order_code));
+    stage = 'validate_cml_paid_status';
     if (Number(paid?.status) !== 3) throw new Error('CML did not confirm Paid');
+    stage = 'save_paid_session';
     const done = await sql`UPDATE aw_tribute_shop_sessions SET state='paid',updated_at=now()
       WHERE id=${s.id} AND state='processing' AND NOT EXISTS (
         SELECT 1 FROM aw_tribute_shop_blocks WHERE shop_id=${p.shopId} AND tribute_uuid=${uuid}) RETURNING id`;
@@ -193,9 +201,14 @@ export async function handleShopEvent(body: any, raw: string) {
         products:lines.map((line:any)=>line.product?.title ?? line.product?.name ?? line.title ?? line.name ?? (isTributeProduct(productCode) ? TRIBUTE_PRODUCTS[productCode].name : 'Algo World'))});
     } catch { console.error('TRIBUTE SHOP EMAIL NOT SENT',{orderCode:s.order_code}); }
     return {state:'paid'};
-  } catch {
-    await block(p.shopId,uuid,'CML result requires reconciliation. Do not repeat payment automatically.');
-    console.error('TRIBUTE SHOP CML REVIEW REQUIRED',{orderCode:s.order_code,tributeUuid:uuid});
+  } catch (error) {
+    // Log BEFORE persisting the block so a database error cannot hide the cause.
+    console.error('TRIBUTE SHOP CML REVIEW REQUIRED', {
+      orderCode: s.order_code, tributeUuid: uuid, stage,
+      errorName: error instanceof Error ? error.name : 'UnknownError',
+      errorMessage: error instanceof Error ? error.message : 'Unknown fulfillment error',
+    });
+    await block(p.shopId,uuid,`CML result requires reconciliation at ${stage}. Do not repeat payment automatically.`);
     return {state:'manual_review'};
   }
 }

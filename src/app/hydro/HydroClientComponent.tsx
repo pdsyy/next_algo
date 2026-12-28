@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import { useLanguage } from "@/context/LanguageProvider";
 import AddToCartButton from "@/components/cartPopup/AddToCartButton";
 import EarthFooter from "@/app/aero/components/EarthFooter";
@@ -16,6 +16,7 @@ import "./hydro.css";
 import "./blocks.css";
 import Image from "next/image";
 import results_fw from "./images/results.png"
+import PageLoader, {LoaderStage} from "@/app/Pageloader";
 
 const features = [
   ["seven", "streams", "seven_big"],
@@ -50,7 +51,26 @@ export default function HydroClientComponent() {
   const { product, tests: result } = hydroData;
   const [small, setSmall] = useState(false);
   const chart = useRef<HTMLDivElement>(null);
-  const botsList = [...tr.home.botsList]
+  const handleLoaderDone = useCallback(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    const headerOffset = 80;
+
+    if (element.offsetHeight > window.innerHeight * 0.8) {
+      const top = element.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({top: top - headerOffset, behavior: "smooth"});
+    } else {
+      element.scrollIntoView({behavior: "smooth", block: "center"});
+    }
+  }, []);
+
+  const [heroReady, setHeroReady] = useState(false);
+  const [stages, setStages] = useState<Partial<Record<LoaderStage, boolean>>>({});
+
   useEffect(() => {
     const query = window.matchMedia("(max-width:640px)");
     const update = () => setSmall(query.matches);
@@ -73,6 +93,7 @@ export default function HydroClientComponent() {
   }, []);
   return (
     <div className="product_page hydro-page" lang={locale}>
+      <PageLoader stages={stages} ready={heroReady} onDone={handleLoaderDone}/>
       <HydroHeader />
       <Symbols />
       <div className="hydro-design">

@@ -53,7 +53,7 @@ export const reviews = [
 ];
 // Provisional figures from the supplied Hydro design. Each risk pair is [annual result, drawdown].
 export const hydroData = {
-  product: { id: "hydro-ea", name: "HYDRO EA", imageSrc: "/hydro/img/box.webp", unitPrice: 1100 },
+  product: { id: "hydro-ea", name: "HYDRO EA", imageSrc: "/hydro/img/box.webp", unitPrice: 1000 },
   metrics: { "Year profit": "+67%", "Max drawdown": "22%", Winrate: "82%" },
   modes: [
     [28, 12],
@@ -61,12 +61,12 @@ export const hydroData = {
     [100, 28.6],
   ],
   tests: {
-    period: "2020.01.01 — 2026.08.26",
+    period: "2017.01.01 — 2027.01.01",
     initial: "10000.00",
-    profit: "+441%",
+    profit: "+578%",
     pair: "XAUUSD ( GOLD )",
-    drawdown: "12.02%",
-    won: "74.55%",
+    drawdown: "22.96%",
+    won: "76.47%",
     report: [
       ["History Quality", "100% real ticks", "Bars", "36469", "Ticks", "358545002"],
       ["Initial Deposit", "10 000.00", "Symbols", "1", "", ""],

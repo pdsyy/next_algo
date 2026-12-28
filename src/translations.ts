@@ -2010,7 +2010,7 @@ export const translations = {
                     "Налаштування бота під проп-компанію"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 1100,
+                botPrice: 1000,
             }, hero: {
                 botName: "Hydro EA",
                 theme: "Торговий бот з найвищою дохідністю",
@@ -2100,7 +2100,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "Бот з найвищою прибутковістю в асортименті.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 1100,
+                    price: 1000,
                     href: "/hydro",
                     prop: true,
                     paying: true
@@ -4563,7 +4563,7 @@ export const translations = {
                     "Настройка бота под проп-компанию"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 1100
+                botPrice: 1000
             }, hero: {
                 botName: "Hydro EA",
                 theme: "Торговый бот с самой высокой доходностью",
@@ -4653,7 +4653,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "Бот с самой высокой доходностью в ассортименте.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 1100,
+                    price: 1000,
                     href: "/hydro",
                     prop: true,
                     paying: true
@@ -6984,7 +6984,7 @@ export const translations = {
                     "Bot configuration for prop firms"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 1100
+                botPrice: 1000
             },
             hero: {
                 botName: "Hydro EA",
@@ -7079,7 +7079,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "The bot with the highest profitability in the lineup.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 1100,
+                    price: 1000,
                     href: "/hydro",
                     prop: true,
                     paying: true

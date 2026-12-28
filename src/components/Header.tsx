@@ -102,7 +102,7 @@ const Header = ({dark, visibleHeader, setVisibleHeader}: HeaderProps) => {
                             <a href="/terra">
                                 <div className="menu_item">Terra EA</div>
                             </a>
-                            <a href="/hydro" className = 'dis_none'>
+                            <a href="/hydro">
                                 <div className="menu_item">Hydro EA</div>
                             </a>
                             {/*<a href="/prop">
@@ -194,7 +194,7 @@ const Header = ({dark, visibleHeader, setVisibleHeader}: HeaderProps) => {
                     <a href="/terra">
                         <div className="menu_item">Terra EA</div>
                     </a>
-                    <a href="/hydro" className = 'dis_none'>
+                    <a href="/hydro">
                         <div className="menu_item">Hydro EA</div>
                     </a>
                     {/*<a href="/prop">

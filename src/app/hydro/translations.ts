@@ -3,7 +3,7 @@ export const hydroTranslations = {
     seo: {
       title: "Hydro EA — автоматическая торговля золотом на пробое ключевых уровней | Algo World",
       description:
-        "Hydro объединяет семь стратегий в одном алгоритме, автоматически исполняет сделки и рассчитывает объём под ваш уровень риска.",
+          "Hydro объединяет семь стратегий в одном алгоритме, автоматически исполняет сделки и рассчитывает объём под ваш уровень риска.",
     },
     header: {
       howItWorks: "Как работают",
@@ -23,7 +23,7 @@ export const hydroTranslations = {
     hero: {
       title: "Автоматическая торговля золотом. Стратегия пробоя ключевых уровней",
       description:
-        "Hydro объединяет семь стратегий в одном алгоритме, автоматически исполняет сделки и рассчитывает объём под ваш уровень риска.",
+          "Hydro объединяет семь стратегий в одном алгоритме, автоматически исполняет сделки и рассчитывает объём под ваш уровень риска.",
       viewPerformance: "Смотреть результаты торговли",
       exploreStrategy: "Изучить стратегию",
       ready: "Готовы начать?",
@@ -50,27 +50,27 @@ export const hydroTranslations = {
       seven: {
         title: "Семь стратегий в одном алгоритме",
         description:
-          "Стратегии охватывают дневные движения и внутридневные импульсы золота. Вместе они открывают около 20 сделок в месяц.",
+            "Стратегии охватывают дневные движения и внутридневные импульсы золота. Вместе они открывают около 20 сделок в месяц.",
       },
       risk: {
         title: "Управление риском через целевую просадку",
         description:
-          "Вы задаёте целевую просадку, а Hydro рассчитывает объём каждой сделки по историческим данным.",
+            "Вы задаёте целевую просадку, а Hydro рассчитывает объём каждой сделки по историческим данным.",
       },
       protection: {
         title: "Защита в каждой сделке",
         description:
-          "Стоп-лосс и тейк-профит выставляются вместе с ордером, а трейлинг-стоп закрепляет прибыль. Алгоритм полностью исключает мартингейл и сетки ордеров.",
+            "Стоп-лосс и тейк-профит выставляются вместе с ордером, а трейлинг-стоп закрепляет прибыль. Алгоритм полностью исключает мартингейл и сетки ордеров.",
       },
       setup: {
         title: "Один график. Простая настройка.",
         description:
-          "Запустите Hydro на одном графике XAUUSD с таймфреймом H1. Все семь стратегий работают с него одновременно.",
+            "Запустите Hydro на одном графике XAUUSD с таймфреймом H1. Все семь стратегий работают с него одновременно.",
       },
       news: {
         title: "Встроенный фильтр новостей",
         description:
-          "Даты заседаний ФРС и отчётов по занятости в США уже загружены. В эти дни Hydro ставит новые входы на паузу и бережёт капитал.",
+            "Даты заседаний ФРС и отчётов по занятости в США уже загружены. В эти дни Hydro ставит новые входы на паузу и бережёт капитал.",
       },
     },
     workflow: {
@@ -80,12 +80,12 @@ export const hydroTranslations = {
       level: {
         title: "Ключевой уровень",
         description:
-          "Hydro находит уровни, от которых золото уже разворачивалось, и заранее размещает отложенный ордер.",
+            "Hydro находит уровни, от которых золото уже разворачивалось, и заранее размещает отложенный ордер.",
       },
       entry: {
         title: "Вход на пробое",
         description:
-          "Цена проходит уровень, и сделка открывается автоматически — в момент, когда движение набирает силу.",
+            "Цена проходит уровень, и сделка открывается автоматически — в момент, когда движение набирает силу.",
       },
       trailing: {
         title: "Трейлинг-стоп",
@@ -141,7 +141,7 @@ export const hydroTranslations = {
       title: "Результаты исторических тестов",
       period: "Период тестирования",
       timeframe: "Таймфрейм",
-      timeframeValue: "1 час (H1)",
+      timeframeValue: "4 часа (H4)",
       dates: "Даты тестирования",
       depositProfit: "Депозит и прибыль",
       startDeposit: "Начальный депозит",
@@ -173,7 +173,7 @@ export const hydroTranslations = {
     seo: {
       title: "Hydro EA — автоматична торгівля золотом на пробої ключових рівнів | Algo World",
       description:
-        "Hydro поєднує сім стратегій в одному алгоритмі, автоматично виконує угоди та розраховує обсяг під ваш рівень ризику.",
+          "Hydro поєднує сім стратегій в одному алгоритмі, автоматично виконує угоди та розраховує обсяг під ваш рівень ризику.",
     },
     header: {
       howItWorks: "Як працюють",
@@ -193,7 +193,7 @@ export const hydroTranslations = {
     hero: {
       title: "Автоматична торгівля золотом. Стратегія пробою ключових рівнів",
       description:
-        "Hydro поєднує сім стратегій в одному алгоритмі, автоматично виконує угоди та розраховує обсяг під ваш рівень ризику.",
+          "Hydro поєднує сім стратегій в одному алгоритмі, автоматично виконує угоди та розраховує обсяг під ваш рівень ризику.",
       viewPerformance: "Переглянути результати торгівлі",
       exploreStrategy: "Дослідити стратегію",
       ready: "Готові почати?",
@@ -220,27 +220,27 @@ export const hydroTranslations = {
       seven: {
         title: "Сім стратегій в одному алгоритмі",
         description:
-          "Стратегії охоплюють денні рухи та внутрішньоденні імпульси золота. Разом вони відкривають близько 20 угод на місяць.",
+            "Стратегії охоплюють денні рухи та внутрішньоденні імпульси золота. Разом вони відкривають близько 20 угод на місяць.",
       },
       risk: {
         title: "Управління ризиком через цільову просадку",
         description:
-          "Ви задаєте цільову просадку, а Hydro розраховує обсяг кожної угоди за історичними даними.",
+            "Ви задаєте цільову просадку, а Hydro розраховує обсяг кожної угоди за історичними даними.",
       },
       protection: {
         title: "Захист у кожній угоді",
         description:
-          "Стоп-лос і тейк-профіт виставляються разом з ордером, а трейлінг-стоп закріплює прибуток. Алгоритм повністю виключає мартингейл і сітки ордерів.",
+            "Стоп-лос і тейк-профіт виставляються разом з ордером, а трейлінг-стоп закріплює прибуток. Алгоритм повністю виключає мартингейл і сітки ордерів.",
       },
       setup: {
         title: "Один графік. Просте налаштування.",
         description:
-          "Запустіть Hydro на одному графіку XAUUSD із таймфреймом H1. Усі сім стратегій працюють на ньому одночасно.",
+            "Запустіть Hydro на одному графіку XAUUSD із таймфреймом H1. Усі сім стратегій працюють на ньому одночасно.",
       },
       news: {
         title: "Вбудований фільтр новин",
         description:
-          "Дати засідань ФРС і звітів про зайнятість у США вже завантажено. У ці дні Hydro призупиняє нові входи та береже капітал.",
+            "Дати засідань ФРС і звітів про зайнятість у США вже завантажено. У ці дні Hydro призупиняє нові входи та береже капітал.",
       },
     },
     workflow: {
@@ -250,12 +250,12 @@ export const hydroTranslations = {
       level: {
         title: "Ключовий рівень",
         description:
-          "Hydro знаходить рівні, від яких золото вже розверталось, і заздалегідь розміщує відкладений ордер.",
+            "Hydro знаходить рівні, від яких золото вже розверталось, і заздалегідь розміщує відкладений ордер.",
       },
       entry: {
         title: "Вхід на пробої",
         description:
-          "Ціна проходить рівень, і угода відкривається автоматично — у момент, коли рух набирає сили.",
+            "Ціна проходить рівень, і угода відкривається автоматично — у момент, коли рух набирає сили.",
       },
       trailing: {
         title: "Трейлінг-стоп",
@@ -311,7 +311,7 @@ export const hydroTranslations = {
       title: "Результати історичних тестів",
       period: "Період тестування",
       timeframe: "Таймфрейм",
-      timeframeValue: "1 година (H1)",
+      timeframeValue: "4 години (H4)",
       dates: "Дати тестування",
       depositProfit: "Депозит і прибуток",
       startDeposit: "Початковий депозит",
@@ -343,7 +343,7 @@ export const hydroTranslations = {
     seo: {
       title: "Hydro EA — Automated Gold Trading on Key Level Breakouts | Algo World",
       description:
-        "Hydro combines seven strategies in one algorithm, executes trades automatically and sizes every position to your risk level.",
+          "Hydro combines seven strategies in one algorithm, executes trades automatically and sizes every position to your risk level.",
     },
     header: {
       howItWorks: "How it works",
@@ -363,7 +363,7 @@ export const hydroTranslations = {
     hero: {
       title: "Automated gold trading. Built around key level breakouts",
       description:
-        "Hydro combines seven strategies in one algorithm, executes trades automatically and sizes every position to your risk level.",
+          "Hydro combines seven strategies in one algorithm, executes trades automatically and sizes every position to your risk level.",
       viewPerformance: "View live performance",
       exploreStrategy: "Explore the strategy",
       ready: "Ready to start?",
@@ -390,27 +390,27 @@ export const hydroTranslations = {
       seven: {
         title: "Seven strategies in one algorithm",
         description:
-          "The strategies capture daily moves and intraday impulses in gold. Together they open around 20 trades a month.",
+            "The strategies capture daily moves and intraday impulses in gold. Together they open around 20 trades a month.",
       },
       risk: {
         title: "Risk control through target drawdown",
         description:
-          "You set the target drawdown, and Hydro calculates the size of every trade from historical data.",
+            "You set the target drawdown, and Hydro calculates the size of every trade from historical data.",
       },
       protection: {
         title: "Protection on every trade",
         description:
-          "The stop loss and take profit are placed together with the order, while the trailing stop locks in profit. The algorithm completely excludes martingale and grids.",
+            "The stop loss and take profit are placed together with the order, while the trailing stop locks in profit. The algorithm completely excludes martingale and grids.",
       },
       setup: {
         title: "One chart. Simple setup.",
         description:
-          "Run Hydro on a single XAUUSD H1 chart. All seven strategies work from it at the same time.",
+            "Run Hydro on a single XAUUSD H1 chart. All seven strategies work from it at the same time.",
       },
       news: {
         title: "Built-in news filter",
         description:
-          "The dates of Fed meetings and US jobs reports are preloaded. On those days, Hydro pauses new entries and protects your capital.",
+            "The dates of Fed meetings and US jobs reports are preloaded. On those days, Hydro pauses new entries and protects your capital.",
       },
     },
     workflow: {
@@ -420,12 +420,12 @@ export const hydroTranslations = {
       level: {
         title: "Key level",
         description:
-          "Hydro finds the levels where gold has already reversed and places a pending order in advance.",
+            "Hydro finds the levels where gold has already reversed and places a pending order in advance.",
       },
       entry: {
         title: "Breakout entry",
         description:
-          "Price breaks through the level and the trade opens automatically, just as the move gains strength.",
+            "Price breaks through the level and the trade opens automatically, just as the move gains strength.",
       },
       trailing: {
         title: "Trailing stop",
@@ -434,7 +434,7 @@ export const hydroTranslations = {
       prop: {
         title: "Prop firm mode",
         description:
-          "The daily loss limit and closing of trades before the weekend can be switched on in the settings.",
+            "The daily loss limit and closing of trades before the weekend can be switched on in the settings.",
       },
     },
     chart: {
@@ -482,7 +482,7 @@ export const hydroTranslations = {
       title: "Historical test results",
       period: "Testing period",
       timeframe: "Timeframe",
-      timeframeValue: "1 hour (H1)",
+      timeframeValue: "4 hours (H4)",
       dates: "Testing dates",
       depositProfit: "Deposit and profit",
       startDeposit: "Initial deposit",

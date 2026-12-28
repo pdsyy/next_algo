@@ -1445,10 +1445,10 @@ h2 span {
 .dis_none {
     display: none !important;
 }
-
+/*
 .bots_list_mob_menu.active_bot_list {
     height: 104px !important;
-}
+}*/
 
 .bot_image {
     position: relative;

@@ -3,6 +3,7 @@ export const TERRA_PRICE_USD = 500;
 export const TRIBUTE_PRODUCTS = {
     "aero-ea": { name: "AERO EA", title: "Aero", description: "Aero lifetime license" },
     "terra-ea": { name: "TERRA EA", title: "Terra", description: "Terra license" },
+    "hydro-ea": { name: "HYDRO EA", title: "Hydro", description: "Hydro license" },
 } as const;
 
 export type TributeProductCode = keyof typeof TRIBUTE_PRODUCTS;
@@ -22,7 +23,7 @@ export function tributeSessionKey(reference: string, language: string, productCo
 }
 
 export function sessionMatchesProduct(session: { productCode?: unknown; products?: { id: string }[] }, productCode: string): boolean {
-    // Old cached sessions could only contain Aero. Never reuse those for Terra.
+    // Old cached sessions could only contain Aero. Never reuse those for other products.
     const savedCode = session.productCode ?? session.products?.[0]?.id ?? "aero-ea";
     return savedCode === productCode;
 }

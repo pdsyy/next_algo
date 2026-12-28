@@ -362,9 +362,9 @@ async function handleVerifyCustomer(body: any) {
 async function handleCreateOrder(body: any) {
     const requestedDeliveryLanguage = typeof body.deliveryLanguage === "string"
         ? body.deliveryLanguage
-                .trim()
-                .toLowerCase()
-            : "en";
+            .trim()
+            .toLowerCase()
+        : "en";
 
     if (requestedDeliveryLanguage !== "en" && requestedDeliveryLanguage !== "ru") {
         return jsonError(
@@ -375,8 +375,8 @@ async function handleCreateOrder(body: any) {
     const deliveryLanguage: DeliveryLanguage = requestedDeliveryLanguage;
 
     const referralCode = typeof body.referralCode === "string"
-            ? body.referralCode.trim()
-            : "";
+        ? body.referralCode.trim()
+        : "";
 
     const email = normalizeEmail(body.email);
     const firstName = typeof body.firstName === "string" ? body.firstName.trim() : "";
@@ -419,10 +419,13 @@ async function handleCreateOrder(body: any) {
                 : [];
 
     const productCodes = normalizeItems(requestedItems);
-    // Terra must not reuse an Aero order when the buyer changes the cart.
+    // Terra and Hydro must not reuse an Aero order when the buyer changes the cart.
     // Preserve existing references for all pre-existing Aero checkouts.
-    const checkoutReference = productCodes.includes("terra-ea")
-        ? `terra_${crypto.createHash("sha256").update(JSON.stringify([
+    const referencePrefix = productCodes.includes("terra-ea")
+        ? "terra"
+        : productCodes.includes("hydro-ea") ? "hydro" : null;
+    const checkoutReference = referencePrefix
+        ? `${referencePrefix}_${crypto.createHash("sha256").update(JSON.stringify([
             baseCheckoutReference, deliveryLanguage, [...productCodes].sort(),
         ])).digest("hex")}`
         : baseCheckoutReference;
@@ -455,74 +458,74 @@ async function handleCreateOrder(body: any) {
     const isTribute = body.paymentProvider === "tribute";
     if (isTribute) {
         if (productCodes.length !== 1 || !isTributeProduct(productCodes[0])) {
-            return jsonError("Tribute supports one Aero or Terra license per order");
+            return jsonError("Tribute supports one Aero, Terra or Hydro license per order");
         }
         await checkTributeShop();
     }
 
     const products = await Promise.all(
-            productCodes.map(
-                async productCode => {
-                    const cmlProductCode = CML_PRODUCT_CODES[productCode][deliveryLanguage];
+        productCodes.map(
+            async productCode => {
+                const cmlProductCode = CML_PRODUCT_CODES[productCode][deliveryLanguage];
 
-                    try {
-                        const product =
-                            await getCmlProductByCode(
-                                cmlProductCode
-                            );
+                try {
+                    const product =
+                        await getCmlProductByCode(
+                            cmlProductCode
+                        );
 
-                        const productId =
-                            Number(
-                                product?.product?.id ??
-                                product?.id
-                            );
+                    const productId =
+                        Number(
+                            product?.product?.id ??
+                            product?.id
+                        );
 
-                        if (
-                            !Number.isInteger(
-                                productId
-                            ) ||
-                            productId < 1
-                        ) {
-                            throw new Error(
-                                "product ID not returned"
-                            );
-                        }
-
-                        const productCurrency =
-                            String(
-                                product?.product
-                                    ?.currency ??
-                                product?.currency ??
-                                ""
-                            ).toUpperCase();
-
-                        if (
-                            productCurrency !== "USD"
-                        ) {
-                            throw new Error(
-                                `unexpected currency ${productCurrency}`
-                            );
-                        }
-
-                        return {
-                            productCode,
-                            cmlProductCode,
-                            productId,
-                            product,
-                        };
-                    } catch (error) {
-                        const message =
-                            getErrorMessage(
-                                error
-                            );
-
+                    if (
+                        !Number.isInteger(
+                            productId
+                        ) ||
+                        productId < 1
+                    ) {
                         throw new Error(
-                            `CML product ${cmlProductCode} is unavailable: ${message}`
+                            "product ID not returned"
                         );
                     }
+
+                    const productCurrency =
+                        String(
+                            product?.product
+                                ?.currency ??
+                            product?.currency ??
+                            ""
+                        ).toUpperCase();
+
+                    if (
+                        productCurrency !== "USD"
+                    ) {
+                        throw new Error(
+                            `unexpected currency ${productCurrency}`
+                        );
+                    }
+
+                    return {
+                        productCode,
+                        cmlProductCode,
+                        productId,
+                        product,
+                    };
+                } catch (error) {
+                    const message =
+                        getErrorMessage(
+                            error
+                        );
+
+                    throw new Error(
+                        `CML product ${cmlProductCode} is unavailable: ${message}`
+                    );
                 }
-            )
-        );
+            }
+        )
+    );
 
 
     const customerResponse =
@@ -731,8 +734,8 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
 
         const action = typeof body.action === "string"
-                ? body.action.trim().toLowerCase()
-                : "create-order";
+            ? body.action.trim().toLowerCase()
+            : "create-order";
 
         if (action === "resolve-customer") {
             return handleResolveCustomer(body);

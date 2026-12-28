@@ -242,11 +242,9 @@ export default function HydroClientComponent() {
               <img className="box" src={product.imageSrc} loading="lazy" alt={product.name} />
               <div className="ptx">
                 <h3>{product.name}</h3>
-                <p>
-                  {buy.line1}
-                  <br />
-                  {buy.line2}
-                </p>
+                <div className="product_desc_bottom">
+                  {t.aero.buy.desc}
+                </div>
                 <div className="pst" lang="en">
                   {Object.entries(hydroData.metrics).map(([label, value]) => (
                     <div key={label}>

@@ -1680,7 +1680,7 @@ export const translations = {
             },
 
             buy: {
-                desc: "Надійний фундамент для автоматичної торгівлі зі стабільними результатами.",
+                desc: "Надійний фундамент для автоматизованої торгівлі з довгостроковими результатами.",
                 price: "Ціна",
                 buy: "Придбати",
                 parts: "Оплата частинами"
@@ -1971,7 +1971,7 @@ export const translations = {
             tests: {
                 winTrades: "Прибуткові угоди"
             }, buy: {
-                desc: "Надійний фундамент для автоматичної торгівлі зі стабільними результатами.",
+                desc: "Надійний фундамент для автоматизованої торгівлі з довгостроковими результатами.",
             }
         }, hydro: {
             reviewsList: [
@@ -3926,7 +3926,7 @@ export const translations = {
                 badge: "Лучший выбор для проп-компаний",
                 freeMonth: "Первый месяц подписки бесплатно",
                 title: "Prop EA",
-                desc: "Надежный фундамент для автоматической торговли со стабильными результатами.",
+                desc: "Надежный фундамент для автоматической торговли с долгосрочными результатами.",
                 labels: {
                     monthlyProfit: "Доходность за месяц",
                     maxDrawdown: "Max drawdown",
@@ -4527,7 +4527,7 @@ export const translations = {
             tests: {
                 winTrades: "Прибыльные сделки"
             }, buy: {
-                desc: "Надежный фундамент для автоматической торговли со стабильными результатами.",
+                desc: "Надежный фундамент для автоматической торговли с долгосрочными результатами.",
             }
         }, hydro: {
             reviewsList: [
@@ -6655,7 +6655,7 @@ export const translations = {
             },
 
             buy: {
-                desc: "A reliable foundation for automated trading with stable results.",
+                desc: "A reliable foundation for automated trading with long-term results.",
                 price: "Price",
                 buy: "Buy",
                 parts: "Pay in installments"
@@ -6949,7 +6949,7 @@ export const translations = {
                 winTrades: "Profitable trades"
             },
             buy: {
-                desc: "A reliable foundation for automated trading with stable results.",
+                desc: "A reliable foundation for automated trading with long-term results.",
             }
         },
 

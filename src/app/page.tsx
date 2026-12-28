@@ -2,7 +2,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import lines from "./images/bottom_lines.svg"
 import Image from "next/image";
-import track_record_main from "./images/track_record_main.png"
+import track_record_main from "./images/track_record_main.webp"
 import first_step_bg from "./images/first_trade_bg.png"
 import first_step_bg_mobile from "./images/first_step_bg_mobile.png"
 import clock_icon from "./images/clock_icon.svg"

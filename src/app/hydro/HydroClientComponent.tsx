@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageProvider";
 import AddToCartButton from "@/components/cartPopup/AddToCartButton";
 import EarthFooter from "@/app/aero/components/EarthFooter";
@@ -42,12 +42,15 @@ function Row({ label, value, vertical = false }: { label: string; value: string;
 export default function HydroClientComponent() {
   const { language: code, t: common } = useLanguage();
   const language = getHydroLanguage(code);
+  const lang = useLanguage();
+  const tr = lang.t
   const locale = language === "UA" ? "uk" : language.toLowerCase();
   const t = hydroTranslations[language];
   const { hero, workflow, tests, buy } = t;
   const { product, tests: result } = hydroData;
   const [small, setSmall] = useState(false);
   const chart = useRef<HTMLDivElement>(null);
+  const botsList = [...tr.home.botsList]
   useEffect(() => {
     const query = window.matchMedia("(max-width:640px)");
     const update = () => setSmall(query.matches);
@@ -237,14 +240,13 @@ export default function HydroClientComponent() {
                     {product.unitPrice} <i>USD</i>
                   </b>
                 </div>
-                <div className="mq">
-                  <div>
-                    {[0, 1].map((i) => (
-                      <span key={i} aria-hidden={i === 1}>
-                        {buy.terms} ·{" "}
-                      </span>
-                    ))}
-                  </div>
+                <div className="bot_marquee">
+                <div className="bot_marquee_group mq">
+
+                          <span className="marquee_text"
+                                key={tr.home.botsList[1].name + 6}>{tr.home.botsList[1].oneTimePayment} · {tr.home.botsList[1].lifetimeAccess} · {tr.home.botsList[1].allUpdatesIncluded} · {tr.home.botsList[1].oneTimePayment} · {tr.home.botsList[1].lifetimeAccess} · {tr.home.botsList[1].allUpdatesIncluded}</span>
+
+                </div>
                 </div>
                 <AddToCartButton className="btn wide" product={{ ...product, subtitle: buy.line1 }}>
                   {buy.buy}

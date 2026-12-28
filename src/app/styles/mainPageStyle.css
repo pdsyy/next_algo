@@ -121,11 +121,17 @@
    CONTENT
 ========================================================= */
 
+
+.track_record_caption,
+.track_record_item_desc {
+    white-space: pre-line;
+}
+
 .main_block_info {
     position: relative;
     z-index: 3;
     margin-top: 116px;
-    width: 555px;
+    width: 575px;
     max-width: calc(100% - 32px);
     display: flex;
     flex-direction: column;

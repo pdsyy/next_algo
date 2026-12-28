@@ -1403,23 +1403,23 @@ export const translations = {
         qWithUs: "+200 вже з нами",
 
         trackRecord: {
-            title: "Підтверджена історія результатів",
+            title: "Підтверджена\nісторія результатів",
 
-            desc: "Наші боти мають підтверджену історію стабільних результатів. Ви можете переконатися в цьому самостійно.",
+            desc: "Наші боти мають відкриту статистику за роки торгівлі на брокерських рахунках із реальними цифрами.",
 
             consistentResults: {
-                title: "Стабільні результати",
-                desc: "З Algo World ви можете розраховувати на стабільний і безпечний щомісячний прибуток."
+                title: "Результати на дистанції",
+                desc: "З Algo World ви можете розраховувати на системну торгівлю та довгостроковий підхід."
             },
 
             lowDrawdown: {
-                title: "Низька просадка",
-                desc: "Ми розробили нашого бота так, щоб максимально знизити ризики, водночас зберігаючи високу результативність."
+                title: "Контрольована просадка",
+                desc: "Ми розробили наших ботів так, щоб контролювати ризики, зберігаючи при цьому високу результативність."
             },
 
             verified: {
-                title: "Підтверджено Myfxbook",
-                desc: "Наші торгові результати повністю прозорі та підтверджені сервісом Myfxbook. Переконайтеся в цьому самі."
+                title: "Відкрита статистика",
+                desc: "Наші торгові результати повністю прозорі та підтверджені сервісом Myfxbook.\nВи можете переконатися в цьому самостійно."
             },
 
             button: "Myfxbook"
@@ -3813,23 +3813,23 @@ export const translations = {
         qWithUs: "+200 уже с нами",
 
         trackRecord: {
-            title: "Подтверждённая история результатов",
+            title: "Подтверждённая\nистория результатов",
 
-            desc: "Наши боты имеют подтверждённую историю стабильных результатов. Вы можете убедиться в этом самостоятельно.",
+            desc: "Наши боты имеют открытую статистику за годы торговли на брокерских счетах с реальными цифрами.",
 
             consistentResults: {
-                title: "Стабильные результаты",
-                desc: "С Algo World вы можете рассчитывать на стабильную и безопасную ежемесячную прибыль."
+                title: "Результаты на дистанции",
+                desc: "С Algo World вы можете рассчитывать на системную торговлю и долгосрочный подход."
             },
 
             lowDrawdown: {
-                title: "Низкая просадка",
-                desc: "Мы разработали нашего бота так, чтобы максимально снизить риски, сохранив при этом высокую результативность."
+                title: "Контролируемая просадка",
+                desc: "Мы разработали наших ботов так, чтобы контролировать риски, сохраняя при этом высокую результативность."
             },
 
             verified: {
-                title: "Подтверждено Myfxbook",
-                desc: "Наши торговые результаты полностью прозрачны и подтверждены сервисом Myfxbook. Убедитесь в этом сами."
+                title: "Открытая статистика",
+                desc: "Наши торговые результаты полностью прозрачны и подтверждены сервисом Myfxbook.\nВы можете убедиться в этом самостоятельно."
             },
 
             button: "Myfxbook"
@@ -6254,21 +6254,21 @@ export const translations = {
         trackRecord: {
             title: "Proven Track Record",
 
-            desc: "Our bots have a proven track record of delivering consistent results. See the performance for yourself.",
+            desc: "Our bots have open statistics from years of trading on brokerage accounts, with real figures.",
 
             consistentResults: {
-                title: "Consistent Results",
-                desc: "With Algo World, you can expect safe and consistent monthly profits."
+                title: "Long-Term Results",
+                desc: "With Algo World, you can count on systematic trading and a long-term approach."
             },
 
             lowDrawdown: {
-                title: "Low Drawdown",
-                desc: "We designed our bot to be as low-risk as possible while still delivering strong results,"
+                title: "Controlled Drawdown",
+                desc: "We designed our bots to control risk while maintaining high performance."
             },
 
             verified: {
-                title: "Verified by Myfxbook",
-                desc: "Our track record is fully transparent and verified by Myfxbook. Check it out for yourself."
+                title: "Open Statistics",
+                desc: "Our trading results are fully transparent and verified by Myfxbook.\nYou can check them for yourself."
             },
 
             button: "Myfxbook"

@@ -60,6 +60,7 @@ import TerraDemo from "@/app/terra/components/TerraDemo/TerraDemo";
 
 import "@/app/styles/terraButton.css"
 import ReviewDescription from "@/components/reviews/ReviewDescription";
+import TerraTestMetrics from "@/app/terra/components/TerraTestMetrics";
 
 const TerraClientComponent = () => {
     const {t, language} = useLanguage();
@@ -514,78 +515,7 @@ const TerraClientComponent = () => {
                 <div className="test_details_block_fs">
                     <div className="test_details_block">
 
-                        <div className="test_grid_container">
-                            <div className="test_result_f">
-                                <div className="test_theme">
-                                    {t.terra.tests.period}
-                                </div>
-                                <div className="test_detail_item">
-                                    {t.terra.tests.timeframe}
-                                    <div className="test_detail_number">
-                                        {tr.tests.timeframeValue}
-                                    </div>
-                                </div>
-                                <div className="test_detail_item">
-                                    {t.terra.tests.dates}
-                                    <div className="test_detail_number">
-                                        01.01.2017 - 01.01.2027
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div className="test_theme">
-                                    {t.terra.tests.depositProfit}
-                                </div>
-                                <div className="test_numbers_grid">
-                                    <div className="test_numbers_grid_item">
-                                        <div className="test_item_name">
-                                            {t.terra.tests.startDeposit}
-                                        </div>
-                                        <div className="test_item_number">
-                                            10000.00
-                                        </div>
-                                    </div>
-                                    <div className="test_numbers_grid_item">
-                                        <div className="test_item_name">
-                                            {t.terra.tests.netProfit}
-                                        </div>
-                                        <div className="test_item_number">
-                                            +987.56%
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="test_detail_item">
-                                    {t.terra.tests.pairs}
-                                    <div className="test_detail_number">
-                                        AUDCAD / NZDCAD / AUDNZD
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="test_result_f">
-                                <div className="test_theme">
-                                    {t.terra.tests.risk}
-                                </div>
-                                <div className="test_detail_item mb16">
-                                    {t.terra.tests.maxDrawdown}
-                                    <div className="test_detail_number">
-                                        35.66%
-                                    </div>
-                                </div>
-
-                                <div className="test_theme mt-auto">
-                                    {t.terra.tests.trades}
-                                </div>
-                                <div className="test_detail_item">
-                                    {t.aero.tests.winTrades}
-                                    <div className="test_detail_number">
-                                        75.88%
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <TerraTestMetrics/>
                         <div className="test_result_image">
                             <img src={test_results_aero.src} alt={tr.tests.chartAlt}/>
                         </div>

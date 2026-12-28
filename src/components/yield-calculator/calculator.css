@@ -1,0 +1,554 @@
+.awyc-section {
+  box-sizing: border-box;
+  width: min(1344px, 100% - 32px);
+  margin: 0 auto;
+  padding: 64px 0 24px;
+  scroll-margin-top: 90px;
+}
+.awyc-section > h2 {
+  font:
+    700 clamp(26px, 4vw, 48px)/1 var(--font-inter, Inter),
+    Arial,
+    sans-serif;
+  text-align: center;
+  color: #232323;
+  margin: 0 0 40px;
+  text-wrap: balance;
+}
+.awyc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1344px;
+  margin-inline: auto;
+  --sh: 640px;
+  --lvl: 54%;
+  isolation: isolate;
+}
+.awyc img {
+  display: block;
+}
+.awyc section,
+.awyc div,
+.awyc span {
+  letter-spacing: normal;
+}
+.awyc .awyc-tk,
+.awyc .awyc-ob,
+.awyc .awyc-fx img {
+  pointer-events: none;
+}
+.awyc .awyc-fx,
+.awyc .awyc-tm input {
+  touch-action: none;
+}
+.awyc .awyc-fx {
+  cursor: ns-resize;
+}
+.awyc .awyc-tm input {
+  border: none;
+  border-radius: 0;
+}
+.awyc .awyc-md button {
+  gap: 6px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.awyc .awyc-md button small {
+  text-align: right;
+  flex-shrink: 0;
+}
+.awyc .awyc-tm > span {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.awyc .awyc-tm > span b {
+  white-space: nowrap;
+}
+.awyc .awyc-w svg {
+  animation-play-state: paused;
+}
+.awyc.awyc-running .awyc-w svg {
+  animation-play-state: running;
+}
+.awyc {
+  --ink: #232323;
+  --mut: #6b7173;
+  --sans: var(--font-inter, Inter), Arial, sans-serif;
+  --ui: var(--font-geist-sans, Geist), var(--font-inter, Inter), Arial, sans-serif;
+  position: relative;
+  height: 640px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ice);
+  box-shadow: 0 2px 28px rgba(150, 160, 162, 0.22);
+  font: 400 16px/1.4 var(--sans);
+  color: var(--ink);
+  text-align: left;
+  cursor: ns-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.awyc[data-bot="aero"] {
+  --acc: #8db3d2;
+  --deep: #47708f;
+  --ice: #edf4fa;
+  --mut: #5f7181;
+  box-shadow: 0 2px 28px rgba(130, 160, 190, 0.2);
+}
+.awyc[data-bot="terra"] {
+  --acc: #2f7a5f;
+  --deep: #235347;
+  --ice: #eaf3ee;
+}
+.awyc[data-bot="hydro"] {
+  --acc: #5c9fc4;
+  --deep: #164a6c;
+  --ice: #dde9f0;
+  --w1: #2b6f98;
+  --w2: #06223a;
+}
+.awyc *,
+.awyc *::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.awyc button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.awyc :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.awyc small {
+  font: 400 14px/1.4 var(--ui);
+  color: var(--mut);
+}
+.awyc-fx {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--sh);
+}
+.awyc-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.awyc-gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.awyc-alive .awyc-gl {
+  display: block;
+}
+.awyc-alive .awyc-w,
+.awyc-alive .awyc-sky,
+.awyc-alive .awyc-sea,
+.awyc-alive .awyc-ms,
+.awyc-alive .awyc-tr,
+.awyc-alive .awyc-hl {
+  visibility: hidden;
+}
+.awyc-tk {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--sh);
+}
+.awyc-tk span {
+  position: absolute;
+  left: 24px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  font: 500 14px/1 var(--ui);
+  color: var(--deep);
+  transform: translateY(50%);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.awyc-tk .awyc-on {
+  background: var(--deep);
+  color: #fff;
+}
+.awyc-ob {
+  position: absolute;
+  left: 34%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.awyc-ob img {
+  width: 112px;
+  max-width: none;
+  filter: drop-shadow(0 16px 18px rgba(10, 40, 46, 0.32));
+}
+.awyc-ob span {
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+.awyc-ob b {
+  display: block;
+  font: 700 30px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+}
+.awyc-pn {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 330px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: default;
+}
+.awyc-pn > small {
+  display: block;
+  margin-bottom: 10px;
+}
+.awyc-dp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.awyc-dp button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: #fff;
+  font: 500 14px/1 var(--ui);
+}
+.awyc-dp [aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+.awyc-md {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.awyc-md button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: 500 15px/1.2 var(--ui);
+}
+.awyc-md [aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+.awyc-md small {
+  font-size: 13px;
+}
+.awyc-rs {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.awyc-rs b {
+  display: block;
+  font: 700 46px/1.1 var(--sans);
+  letter-spacing: -0.04em;
+}
+.awyc-rs em {
+  display: block;
+  font-style: normal;
+  color: var(--mut);
+}
+.awyc-rs small:last-child {
+  display: block;
+  margin-top: 8px;
+}
+.awyc-ob b,
+.awyc-rs b,
+.awyc-rs em {
+  font-variant-numeric: tabular-nums;
+}
+.awyc-tm {
+  position: absolute;
+  left: 22px;
+  right: 374px;
+  bottom: 22px;
+  padding: 16px 20px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: default;
+}
+.awyc-tm > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 500 16px/1.2 var(--ui);
+}
+.awyc-tm > span b {
+  font-weight: 600;
+  font-size: 18px;
+}
+.awyc-tm > .awyc-en {
+  font-size: 13px;
+  color: var(--mut);
+}
+.awyc-tm input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0 2px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--acc), var(--acc)) 0 50% / var(--p) 6px no-repeat,
+    linear-gradient(#d9e1e2, #d9e1e2) 0 50% / 100% 6px no-repeat;
+}
+.awyc-tm input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 7px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.awyc-tm input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 7px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+/* Hydro: the water rises */
+.awyc-w {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--lvl);
+  background: linear-gradient(180deg, var(--w1), var(--w2));
+  opacity: 0.86;
+}
+.awyc-w svg {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: -1px;
+  width: 200%;
+  height: 20px;
+  animation: awyc-w 9s linear infinite;
+}
+.awyc-w svg + svg {
+  animation-duration: 14s;
+  animation-direction: reverse;
+  opacity: 0.5;
+  margin-bottom: 3px;
+}
+.awyc-w path {
+  fill: var(--w1);
+}
+@keyframes awyc-w {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* the scene places everything itself */
+.awyc-free .awyc-fx {
+  overflow: hidden;
+}
+.awyc.awyc-free .awyc-ob {
+  left: 0;
+  top: 0;
+  display: block;
+  transform: none;
+}
+.awyc-free .awyc-ob span {
+  position: absolute;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 24px rgba(20, 50, 70, 0.12);
+}
+/* Aero: the clouds rise */
+.awyc-sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.awyc-sea,
+[data-bot="aero"] .awyc-em,
+[data-bot="hydro"] .awyc-em {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  height: auto;
+  will-change: transform;
+}
+[data-bot="hydro"]:not(.awyc-nar) .awyc-pn,
+[data-bot="hydro"]:not(.awyc-nar) .awyc-tm {
+  background: rgba(255, 255, 255, 0.93);
+}
+[data-bot="hydro"] .awyc-tk .awyc-on {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+[data-bot="hydro"] .awyc-em {
+  filter: contrast(1.12) brightness(0.93);
+  transform-origin: 50% 86%;
+  -webkit-mask: linear-gradient(#000 84%, transparent 88%);
+  mask: linear-gradient(#000 84%, transparent 88%);
+}
+[data-bot="aero"] .awyc-em {
+  filter: drop-shadow(0 16px 20px rgba(70, 110, 145, 0.3));
+}
+[data-bot="aero"] .awyc-tm input {
+  background:
+    linear-gradient(var(--acc), var(--acc)) 0 50% / var(--p) 6px no-repeat,
+    linear-gradient(#d8e4ee, #d8e4ee) 0 50% / 100% 6px no-repeat;
+}
+/* Terra: the tree grows */
+.awyc-ms {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.awyc-tr {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(0.86) contrast(0.96) brightness(1.03);
+}
+[data-bot="terra"] .awyc-em {
+  position: absolute;
+  visibility: hidden;
+}
+.awyc-hl {
+  position: absolute;
+  height: 0;
+  border-top: 2px dashed rgba(35, 83, 71, 0.55);
+}
+/* narrow block (class set by the script from its own width) */
+.awyc.awyc-nar {
+  height: auto;
+  padding-top: var(--sh);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+}
+.awyc-nar .awyc-ob {
+  left: 60%;
+  gap: 12px;
+}
+.awyc-nar .awyc-ob img {
+  width: 76px;
+}
+.awyc-nar .awyc-ob b {
+  font-size: 22px;
+}
+.awyc-nar .awyc-ob span {
+  padding: 9px 12px;
+}
+.awyc-nar .awyc-tk span {
+  left: 16px;
+}
+.awyc-nar .awyc-pn,
+.awyc-nar .awyc-tm {
+  position: relative;
+  inset: auto;
+  width: auto;
+  border-radius: 0;
+  background: #fff;
+}
+.awyc-nar .awyc-tm {
+  order: 1;
+  padding: 18px 20px 4px;
+}
+.awyc-nar .awyc-pn {
+  order: 2;
+}
+.awyc-nar .awyc-dp button,
+.awyc-nar .awyc-md {
+  background: #f3f5f5;
+}
+.awyc-nar .awyc-dp [aria-pressed="true"] {
+  background: var(--deep);
+}
+@media (prefers-reduced-motion: reduce) {
+  .awyc * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .awyc.awyc-nar .awyc-pn {
+    padding: 18px 14px;
+  }
+  .awyc.awyc-nar .awyc-tm {
+    padding-inline: 14px;
+  }
+  .awyc.awyc-nar .awyc-tm > span:not(.awyc-en) {
+    font-size: 14px;
+  }
+  .awyc.awyc-nar .awyc-tm b {
+    font-size: 16px;
+  }
+  .awyc.awyc-nar .awyc-ob b {
+    font-size: clamp(17px, 5.5vw, 22px);
+  }
+  .awyc.awyc-nar .awyc-ob small {
+    font-size: 12px;
+  }
+  .awyc.awyc-nar .awyc-ob span {
+    padding: 8px;
+  }
+  .awyc.awyc-nar .awyc-md button {
+    padding: 5px 8px;
+  }
+  .awyc.awyc-nar .awyc-rs b {
+    font-size: clamp(34px, 11vw, 46px);
+  }
+  .awyc.awyc-nar .awyc-tk span {
+    left: 8px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .awyc.awyc-nar .awyc-md button {
+    font-size: 13px;
+  }
+  .awyc.awyc-nar .awyc-md button small {
+    font-size: 12px;
+  }
+}

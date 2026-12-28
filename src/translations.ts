@@ -1554,6 +1554,8 @@ export const translations = {
 
                 tests: {
                     timeframeValue: "5 ХВИЛИН (M5)",
+                    maxEquityDrawdown: "Макс. просадка за коштами",
+                    winTrades: "Прибуткові угоди",
                     chartAlt: "Графік результатів тестування Terra",
                 },
             },
@@ -4113,6 +4115,8 @@ export const translations = {
 
                 tests: {
                     timeframeValue: "5 МИНУТ (M5)",
+                    maxEquityDrawdown: "Макс. просадка по средствам",
+                    winTrades: "Прибыльные сделки",
                     chartAlt: "График результатов тестирования Terra",
                 },
             },
@@ -6526,6 +6530,8 @@ export const translations = {
 
                 tests: {
                     timeframeValue: "5 MINUTES (M5)",
+                    maxEquityDrawdown: "Max. equity drawdown",
+                    winTrades: "Profitable trades",
                     chartAlt: "Terra backtest results chart",
                 },
             },

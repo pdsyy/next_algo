@@ -10,120 +10,136 @@ const STOPS: number[] = [42.18, 43.39, 49.97, 52.3, 60.01, 67.37, 67.8, 68.66, 6
 export const MIN_R = 0.5;
 export const MAX_R = TABLE[TABLE.length - 1][0];
 export const DEP_CHIPS = [1000, 2500, 5000, 10000, 25000, 50000];
-export const INITIAL_VALS: Record<Goal, number> = { risk: 2, dd: 5.0, year: 21.5 };
+export const INITIAL_VALS: Record<Goal, number> = {risk: 2, dd: 5.0, year: 21.5};
 
 const YB: Record<Profit, { col: number; min: number; max: number }> = {
-  keep: { col: 1, min: 5.5, max: 161.5 },
-  out: { col: 3, min: 5.0, max: 98.5 },
+    keep: {col: 1, min: 5.5, max: 161.5},
+    out: {col: 3, min: 5.0, max: 98.5},
 };
 
-export interface GoalCfg { col?: number; min: number; max: number; step: number }
+export interface GoalCfg {
+    col?: number;
+    min: number;
+    max: number;
+    step: number
+}
 
 export function goalCfg(goal: Goal, prof: Profit): GoalCfg {
-  if (goal === 'risk') return { min: MIN_R, max: MAX_R, step: 0.1 };
-  if (goal === 'dd') return { col: 2, min: 1.5, max: 26.5, step: 0.5 };
-  const y = YB[prof];
-  return { col: y.col, min: y.min, max: y.max, step: 0.5 };
+    if (goal === 'risk') return {min: MIN_R, max: MAX_R, step: 0.1};
+    if (goal === 'dd') return {col: 2, min: 1.5, max: 26.5, step: 0.5};
+    const y = YB[prof];
+    return {col: y.col, min: y.min, max: y.max, step: 0.5};
 }
 
 export function clampYear(v: number, prof: Profit) {
-  return Math.max(YB[prof].min, Math.min(YB[prof].max, v));
+    return Math.max(YB[prof].min, Math.min(YB[prof].max, v));
 }
 
 function at(r: number, k: number) {
-  r = Math.max(0, Math.min(MAX_R, r));
-  for (let i = 1; i < TABLE.length; i++) {
-    if (r <= TABLE[i][0]) {
-      const a = TABLE[i - 1], b = TABLE[i];
-      return a[k] + (b[k] - a[k]) * (r - a[0]) / (b[0] - a[0]);
+    r = Math.max(0, Math.min(MAX_R, r));
+    for (let i = 1; i < TABLE.length; i++) {
+        if (r <= TABLE[i][0]) {
+            const a = TABLE[i - 1], b = TABLE[i];
+            return a[k] + (b[k] - a[k]) * (r - a[0]) / (b[0] - a[0]);
+        }
     }
-  }
-  return TABLE[TABLE.length - 1][k];
+    return TABLE[TABLE.length - 1][k];
 }
+
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const MED = STOPS[STOPS.length >> 1];
 const lotFor = (dep: number, risk: number, s: number) =>
-  Math.floor(dep * risk / 100 / (s * 100) * 100 + 1e-9) / 100;
+    Math.floor(dep * risk / 100 / (s * 100) * 100 + 1e-9) / 100;
 
 function sizing(dep: number, set: number) {
-  let sum = 0, up = 0;
-  for (let i = 0; i < STOPS.length; i++) {
-    const raw = lotFor(dep, set, STOPS[i]);
-    const lot = Math.max(0.01, raw);
-    sum += lot * STOPS[i] * 100 / dep * 100;
-    if (raw < 0.01) up++;
-  }
-  return { eff: sum / STOPS.length, up: up / STOPS.length };
+    let sum = 0, up = 0;
+    for (let i = 0; i < STOPS.length; i++) {
+        const raw = lotFor(dep, set, STOPS[i]);
+        const lot = Math.max(0.01, raw);
+        sum += lot * STOPS[i] * 100 / dep * 100;
+        if (raw < 0.01) up++;
+    }
+    return {eff: sum / STOPS.length, up: up / STOPS.length};
 }
 
 function recDep(set: number) {
-  for (let d = Math.ceil(MED * 100 / set / 500) * 500; d < 5000000; d += 500) {
-    const z = sizing(d, set);
-    if (z.up <= 0.1 && z.eff >= 0.9 * set) return d;
-  }
-  return Infinity;
+    for (let d = Math.ceil(MED * 100 / set / 500) * 500; d < 5000000; d += 500) {
+        const z = sizing(d, set);
+        if (z.up <= 0.1 && z.eff >= 0.9 * set) return d;
+    }
+    return Infinity;
 }
 
 function pick(dep: number, goal: Goal, v: number, col: number) {
-  let best: number | null = null;
-  for (let k = Math.round(MIN_R * 10); k <= Math.round(MAX_R * 10); k++) {
-    const s = k / 10;
-    const y = at(dep > 0 ? sizing(dep, s).eff : s, col);
-    if (goal === 'year') { if (y >= v - 0.05) return { set: s, ok: true }; }
-    else if (y <= v + 0.05) best = s;
-  }
-  return goal === 'year'
-    ? { set: MAX_R, ok: false }
-    : best === null ? { set: MIN_R, ok: false } : { set: best, ok: true };
+    let best: number | null = null;
+    for (let k = Math.round(MIN_R * 10); k <= Math.round(MAX_R * 10); k++) {
+        const s = k / 10;
+        const y = at(dep > 0 ? sizing(dep, s).eff : s, col);
+        if (goal === 'year') {
+            if (y >= v - 0.05) return {set: s, ok: true};
+        } else if (y <= v + 0.05) best = s;
+    }
+    return goal === 'year'
+        ? {set: MAX_R, ok: false}
+        : best === null ? {set: MIN_R, ok: false} : {set: best, ok: true};
 }
 
 export interface CalcResult {
-  set: number; lot: number; eff: number; up: number;
-  low: boolean; small: boolean; beyond: boolean; overMax: boolean; underMin: boolean;
-  year: number; dd: number; min: number; rec: number;
+    set: number;
+    lot: number;
+    eff: number;
+    up: number;
+    low: boolean;
+    small: boolean;
+    beyond: boolean;
+    overMax: boolean;
+    underMin: boolean;
+    year: number;
+    dd: number;
+    min: number;
+    rec: number;
 }
 
 export function compute(dep: number, goal: Goal, val: number, prof: Profit): CalcResult {
-  const yc = YB[prof === 'out' ? 'out' : 'keep'].col;
-  let want: number;
-  let p: { set: number; ok: boolean } | null = null;
-  if (goal === 'risk') want = val;
-  else {
-    p = pick(dep, goal, val, goal === 'year' ? yc : goalCfg(goal, prof).col!);
-    want = p.set;
-  }
-  const set = r1(Math.max(MIN_R, Math.min(MAX_R, want)));
-  const z = dep > 0 ? sizing(dep, set) : { eff: set, up: 0 };
-  const eff = z.eff;
-  return {
-    set,
-    lot: dep > 0 ? Math.max(0.01, lotFor(dep, set, MED)) : 0,
-    eff,
-    up: z.up,
-    low: dep > 0 && z.up >= 0.5,
-    small: dep > 0 && (z.up > 0.1 || Math.abs(eff - set) > 0.1 * set),
-    beyond: eff > MAX_R + 0.05,
-    overMax: p ? (goal === 'year' && !p.ok) : want > MAX_R + 1e-9,
-    underMin: p ? (goal === 'dd' && !p.ok) : want < MIN_R - 1e-9,
-    year: at(eff, yc),
-    dd: at(eff, 2),
-    min: Math.ceil(MED * 100 / set / 100) * 100,
-    rec: recDep(set),
-  };
+    const yc = YB[prof === 'out' ? 'out' : 'keep'].col;
+    let want: number;
+    let p: { set: number; ok: boolean } | null = null;
+    if (goal === 'risk') want = val;
+    else {
+        p = pick(dep, goal, val, goal === 'year' ? yc : goalCfg(goal, prof).col!);
+        want = p.set;
+    }
+    const set = r1(Math.max(MIN_R, Math.min(MAX_R, want)));
+    const z = dep > 0 ? sizing(dep, set) : {eff: set, up: 0};
+    const eff = z.eff;
+    return {
+        set,
+        lot: dep > 0 ? Math.max(0.01, lotFor(dep, set, MED)) : 0,
+        eff,
+        up: z.up,
+        low: dep > 0 && z.up >= 0.5,
+        small: dep > 0 && (z.up > 0.1 || Math.abs(eff - set) > 0.1 * set),
+        beyond: eff > MAX_R + 0.05,
+        overMax: p ? (goal === 'year' && !p.ok) : want > MAX_R + 1e-9,
+        underMin: p ? (goal === 'dd' && !p.ok) : want < MIN_R - 1e-9,
+        year: at(eff, yc),
+        dd: at(eff, 2),
+        min: Math.ceil(MED * 100 / set / 100) * 100,
+        rec: recDep(set),
+    };
 }
 
-// ---- форматирование ----
 export const num = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 export const usd = (n: number) => '$' + num(n);
 export const pct = (n: number) => (Math.round(n * 10) / 10).toFixed(1) + '%';
 export const rp = (n: number) => String(r1(n)).replace(/\.0$/, '') + '%';
 export const parseDep = (s: string) => {
-  const v = parseFloat(s.replace(/[^\d.]/g, ''));
-  return isFinite(v) ? Math.min(v, 100000000) : 0;
+    const v = parseFloat(s.replace(/[^\d.]/g, ''));
+    return isFinite(v) ? Math.min(v, 100000000) : 0;
 };
 /** подстановка {плейсхолдеров} */
 export const fmt = (s: string, p?: Record<string, string>) => {
-  if (!p) return s;
-  for (const q in p) s = s.split('{' + q + '}').join(p[q]);
-  return s;
+    if (!p) return s;
+    for (const q in p) s = s.split('{' + q + '}').join(p[q]);
+    return s;
 };

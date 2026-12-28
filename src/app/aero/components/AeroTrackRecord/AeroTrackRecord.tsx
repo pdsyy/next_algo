@@ -257,7 +257,7 @@ function GrowthChart({ points, text, locale }: GrowthChartProps) {
     </>;
 }
 
-export default function AeroTrackRecord({ t, language = 'en', deposit = '$160,000' }: AeroTrackRecordProps) {
+export default function AeroTrackRecord({ t, language = 'en', deposit = '$260,000' }: AeroTrackRecordProps) {
     const [selected, setSelected] = useState(0);
     const [result, setResult] = useState<AccountData | null>(null);
     const [loading, setLoading] = useState(true);

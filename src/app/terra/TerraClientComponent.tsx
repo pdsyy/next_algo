@@ -528,7 +528,7 @@ const TerraClientComponent = () => {
                                 <div className="test_detail_item">
                                     {t.terra.tests.dates}
                                     <div className="test_detail_number">
-                                        -
+                                        01.01.2017 - 01.01.2027
                                     </div>
                                 </div>
                             </div>
@@ -543,7 +543,7 @@ const TerraClientComponent = () => {
                                             {t.terra.tests.startDeposit}
                                         </div>
                                         <div className="test_item_number">
-                                            -
+                                            10000.00
                                         </div>
                                     </div>
                                     <div className="test_numbers_grid_item">
@@ -551,7 +551,7 @@ const TerraClientComponent = () => {
                                             {t.terra.tests.netProfit}
                                         </div>
                                         <div className="test_item_number">
-                                            -
+                                            +987.56%
                                         </div>
                                     </div>
                                 </div>
@@ -571,7 +571,7 @@ const TerraClientComponent = () => {
                                 <div className="test_detail_item mb16">
                                     {t.terra.tests.maxDrawdown}
                                     <div className="test_detail_number">
-                                       -
+                                        35.66%
                                     </div>
                                 </div>
 
@@ -581,7 +581,7 @@ const TerraClientComponent = () => {
                                 <div className="test_detail_item">
                                     {t.aero.tests.winTrades}
                                     <div className="test_detail_number">
-                                       -
+                                        75.88%
                                     </div>
                                 </div>
                             </div>

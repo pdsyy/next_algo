@@ -1,0 +1,133 @@
+// Temporary Aero testimonials supplied with the Hydro design. Keep their product label until replaced.
+export const reviews = [
+  {
+    name: "Dmytro P.",
+    product: "Aero EA",
+    image: "/hydro/img/rev_1.webp",
+    text: {
+      RU: "Пишу отзыв по результатам первой недели торгов. Приятно, что все сделки четко сходятся с мониторингом на Myfxbook, профит идет абсолютно закономерный. Начало отличное, так что надеюсь на долгое и плодотворное сотрудничество.",
+      UA: "Пишу відгук за результатами першого тижня торгів. Приємно, що всі угоди чітко сходяться з моніторингом на Myfxbook, профіт іде абсолютно закономірний. Початок чудовий, тож сподіваюся на довгу та плідну співпрацю.",
+      EN: "I’m writing this review after the first week of trading. It’s great to see every trade match the Myfxbook tracking exactly, and the profit is completely consistent. An excellent start, so I’m looking forward to a long and productive partnership.",
+    },
+  },
+  {
+    name: "Mykola F.",
+    product: "Aero EA",
+    image: "/hydro/img/rev_2.webp",
+    text: {
+      RU: "За первый месяц пользования ботом получил такой результат ⬆️ +5% чистой прибыли к депозиту. Работает стабильно, без лишнего риска, с четкой логикой входов и выходов. Для меня это хороший и прогнозируемый результат.",
+      UA: "За перший місяць користування ботом отримав такий результат ⬆️ +5% чистого прибутку до депозиту. Працює стабільно, без зайвого ризику, з чіткою логікою входів і виходів. Для мене це хороший і прогнозований результат.",
+      EN: "Here’s what I got in my first month with the bot ⬆️ +5% net profit on the deposit. It runs steadily, without unnecessary risk, and with clear entry and exit logic. For me, that’s a good, predictable result.",
+    },
+  },
+  {
+    name: "Sergii H.",
+    product: "Aero EA",
+    image: "/hydro/img/rev_3.webp",
+    text: {
+      RU: "Привет! Пользуюсь ботом Aero уже ровно два месяца. За это время на моем личном депозите на бирже Bybit он наторговал +321$. Результатом полностью доволен, бот показывает себя отлично на дистанции.",
+      UA: "Привіт! Користуюся ботом Aero вже рівно два місяці. За цей час на моєму особистому депозиті на біржі Bybit він наторгував +321$. Результатом повністю задоволений, бот чудово показує себе на дистанції.",
+      EN: "Hi! I’ve been using the Aero bot for exactly two months now. In that time, it has made +$321 on my personal Bybit deposit. I’m completely happy with the result, and the bot performs great over the long run.",
+    },
+  },
+  {
+    name: "Alex D.",
+    product: "Aero EA",
+    image: "/hydro/img/rev_4.webp",
+    text: {
+      RU: "Пишу отзыв о своем опыте использования ботов. Купил сразу два алго — очень понравилась подача и презентация. Запустил на одном счету и получил хорошие цифры. Поддержка, консультации и сопровождение — на высоком уровне.",
+      UA: "Пишу відгук про свій досвід використання ботів. Придбав одразу два алго — дуже сподобалися подача та презентація. Запустив на одному рахунку й отримав хороші цифри. Підтримка, консультації та супровід — на високому рівні.",
+      EN: "I’m sharing my experience with the bots. I bought two algos at once because I really liked how they were presented. I ran them on one account and got good numbers. Support, advice and guidance are all top-notch.",
+    },
+  },
+  {
+    name: "Dmytro S.",
+    product: "Aero EA",
+    image: "/hydro/img/rev_5.webp",
+    text: {
+      RU: "Всем привет. Прошло два месяца с момента покупки бота Aero. На личном счету Bybit чистая прибыль составила уже +321$. Система работает стабильно и полностью оправдывает вложенные средства.",
+      UA: "Усім привіт. Минуло два місяці з моменту купівлі бота Aero. На особистому рахунку Bybit чистий прибуток становить уже +321$. Система працює стабільно й повністю виправдовує вкладені кошти.",
+      EN: "Hi everyone. It’s been two months since I bought the Aero bot. Net profit on my personal Bybit account has already reached +$321. The system runs steadily and is fully worth the money.",
+    },
+  },
+];
+// Provisional figures from the supplied Hydro design. Each risk pair is [annual result, drawdown].
+export const hydroData = {
+  product: { id: "hydro-ea", name: "HYDRO EA", imageSrc: "/hydro/img/box.webp", unitPrice: 1100 },
+  metrics: { "Year profit": "+67%", "Max drawdown": "22%", Winrate: "82%" },
+  modes: [
+    [28, 12],
+    [65, 18.6],
+    [100, 28.6],
+  ],
+  tests: {
+    period: "2020.01.01 — 2026.08.26",
+    initial: "10000.00",
+    profit: "+441%",
+    pair: "XAUUSD ( GOLD )",
+    drawdown: "12.02%",
+    won: "74.55%",
+    report: [
+      ["History Quality", "100% real ticks", "Bars", "36469", "Ticks", "358545002"],
+      ["Initial Deposit", "10 000.00", "Symbols", "1", "", ""],
+      [
+        "Total Net Profit",
+        "44 133.27",
+        "Balance Drawdown Absolute",
+        "13.50",
+        "Equity Drawdown Absolute",
+        "900.54",
+      ],
+      [
+        "Gross Profit",
+        "67 770.30",
+        "Balance Drawdown Maximal",
+        "1 428.90 (3.62%)",
+        "Equity Drawdown Maximal",
+        "1 900.71 (4.81%)",
+      ],
+      [
+        "Gross Loss",
+        "-23 637.03",
+        "Balance Drawdown Relative",
+        "7.83% (1 108.28)",
+        "Equity Drawdown Relative",
+        "12.02% (1 530.56)",
+      ],
+      ["Profit Factor", "2.87", "Expected Payoff", "28.15", "Margin Level", "1479.31%"],
+      ["Recovery Factor", "23.22", "Sharpe Ratio", "8.13", "LR Correlation", "1.00"],
+      ["Total Trades", "1568", "Short Trades (won %)", "574 (73.00%)", "Long Trades (won %)", "994 (75.45%)"],
+      [
+        "Total Deals",
+        "3136",
+        "Profit Trades (% of total)",
+        "1169 (74.55%)",
+        "Loss Trades (% of total)",
+        "399 (25.45%)",
+      ],
+      ["", "", "Largest profit trade", "643.84", "Largest loss trade", "-410.60"],
+      ["", "", "Average profit trade", "57.97", "Average loss trade", "-59.24"],
+      [
+        "",
+        "",
+        "Maximum consecutive wins ($)",
+        "39 (2 438.44)",
+        "Maximum consecutive losses ($)",
+        "11 (-1 317.56)",
+      ],
+    ],
+    curve: [
+      10000, 10004, 10551, 10734, 10946, 10931, 10867, 11284, 11775, 12343, 12459, 12361, 12479, 12864, 14150,
+      13445, 13892, 13869, 13919, 14013, 13356, 13317, 13134, 13463, 13670, 13370, 13116, 13226, 13398, 13237,
+      13232, 13080, 13332, 13873, 16450, 16406, 16406, 16882, 17358, 16756, 17514, 17512, 17746, 17908, 18328,
+      18613, 18725, 18921, 19301, 20886, 21097, 20962, 21920, 21925, 21925, 21654, 21442, 21533, 21538, 21655,
+      21674, 21469, 22018, 22724, 23231, 24513, 24781, 25130, 25171, 25723, 25683, 26287, 26124, 27920, 28056,
+      28634, 28928, 27828, 28405, 29075, 28671, 28671, 30299, 30299, 30360, 30360, 30900, 31474, 30411, 30402,
+      30755, 31009, 31857, 32047, 32750, 34404, 34586, 34586, 34270, 34156, 34278, 35894, 35764, 36041, 36637,
+      36700, 36465, 36661, 36761, 37356, 38939, 39183, 39517, 39039, 39392, 39392, 38598, 40396, 41414, 41035,
+      41049, 41103, 41120, 41731, 41592, 41838, 41985, 43620, 44556, 44976, 44976, 45716, 45788, 45887, 45427,
+      45616, 45987, 45983, 46189, 47200, 47115, 47995, 48436, 48384, 48960, 49704, 50665, 51789, 51685, 52457,
+      52494, 52710, 52960, 52867, 53585, 53712, 53607, 54069, 54069, 54069, 54133,
+    ],
+  },
+};

@@ -169,8 +169,7 @@ const CalculatorSection = ({startPercentage}:any) => {
                         {t.terra.calculator.labels.term}
                     </div>
 
-                    <InputRangeBar SLIDER_MAX="10" startValue="5" inputIcon={calendar_icon} value={years}
-                                   setValue={setYears}/>
+                    <InputRangeBar SLIDER_MAX="10" startValue="5" inputIcon={calendar_icon} value={years} setValue={setYears}/>
 
                     <div className="calculate_warn">
                         <img src={info_icon.src} alt=""/> {t.terra.calculator.warnings.term}
@@ -225,18 +224,13 @@ const CalculatorSection = ({startPercentage}:any) => {
                     <YearMonthHandler
                         leftItem={t.terra.calculator.units.yearly}
                         rightItem={t.terra.calculator.units.monthly}
-                        handleValue={
-                            refillFrequency === "yearly"
+                        handleValue={refillFrequency === "yearly"
                                 ? t.terra.calculator.units.yearly
                                 : t.terra.calculator.units.monthly
                         }
                         setHandleValue={(value: unknown) => {
                             if (typeof value !== "string") return;
-                            setRefillFrequency(
-                                value === t.terra.calculator.units.monthly
-                                    ? "monthly"
-                                    : "yearly",
-                            );
+                            setRefillFrequency(value === t.terra.calculator.units.monthly ? "monthly" : "yearly",);
                         }}
                     />
                     <div className="input_name mt8">

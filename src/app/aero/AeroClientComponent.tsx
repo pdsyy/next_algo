@@ -28,7 +28,7 @@ import review_image2 from "./images/review_image2.png";
 import review_image3 from "./images/review_image3.png";
 import review_image4 from "./images/review_image4.png";
 import review_image5 from "./images/review_image5.png";
-import bottom_product_image from "./images/bottom_product_image.webp";
+import bottom_product_image from "./images/bottom_product_image.jpg";
 import PopupBot from "@/components/PopupBot";
 import {Pagination} from "swiper/modules";
 import AeroTrackRecord from "./components/AeroTrackRecord/AeroTrackRecord"

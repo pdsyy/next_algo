@@ -2353,3 +2353,8 @@
     }
 
 }
+
+.product_page.aero .calculate_table_description span {
+    color: #4682A9;
+    display: contents;
+}

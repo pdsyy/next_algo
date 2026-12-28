@@ -1,0 +1,1370 @@
+/* Hydro EA page v2: block order, sizes and white surface of algo-world.com/aero; light glacier aqua (hue 183, #CEEDEF / #B2D7D9) and silver instead of the Aero blue; pictures are toned by src/tone.py. */
+@font-face {
+  font-family: HydroInter;
+  font-weight: 400;
+  src: url(/hydro/fonts/inter-latin-400-normal.woff2);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF;
+}
+@font-face {
+  font-family: HydroInter;
+  font-weight: 400;
+  src: url(/hydro/fonts/inter-cyrillic-400-normal.woff2);
+  unicode-range: U+0400-045F, U+2116;
+}
+@font-face {
+  font-family: HydroInter;
+  font-weight: 500;
+  src: url(/hydro/fonts/inter-latin-500-normal.woff2);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF;
+}
+@font-face {
+  font-family: HydroInter;
+  font-weight: 500;
+  src: url(/hydro/fonts/inter-cyrillic-500-normal.woff2);
+  unicode-range: U+0400-045F, U+2116;
+}
+@font-face {
+  font-family: HydroInter;
+  font-weight: 700;
+  src: url(/hydro/fonts/inter-latin-700-normal.woff2);
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF;
+}
+@font-face {
+  font-family: HydroInter;
+  font-weight: 700;
+  src: url(/hydro/fonts/inter-cyrillic-700-normal.woff2);
+  unicode-range: U+0400-045F, U+2116;
+}
+.hydro-design {
+  --ink: #232323;
+  --muted: #727272;
+  --page: #fdfdfd;
+  --line: #ebebeb;
+  --teal: #5e9da3;
+  --deep: #2e5f65;
+  --aqua: #ceedef;
+  --aqua2: #b2d7d9;
+  --tile: #f2f2f2;
+  --btn1: #a6d2d5;
+  --btn2: #78b1b5;
+  --kick: #62a3a8;
+  --sans: var(--font-inter, Inter), HydroInter, Arial, sans-serif;
+  --ui: var(--font-geist-sans, Geist), var(--font-inter, Inter), HydroInter, Arial, sans-serif;
+  --sh: 0 2px 24px rgba(181, 181, 181, 0.25);
+}
+.hydro-design * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.hydro-design {
+  font: 400 16px/1.4 var(--sans);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.hydro-design a {
+  color: inherit;
+  text-decoration: none;
+}
+.hydro-design img {
+  display: block;
+  max-width: 100%;
+}
+.hydro-design button,
+.hydro-design input {
+  font: inherit;
+  color: inherit;
+}
+.hydro-design [hidden] {
+  display: none !important;
+}
+.hydro-design :focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+.hydro-design .wrap {
+  width: min(1344px, 100% - 96px);
+  margin: 0 auto;
+}
+.hydro-design .sec {
+  padding: 60px 0;
+  overflow-x: clip;
+}
+.hydro-design .sec.first {
+  padding-top: 40px;
+}
+.hydro-design .head {
+  text-align: center;
+  margin: 0 auto 48px;
+}
+.hydro-design .head p {
+  margin-top: 22px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hydro-design .kick {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.47em;
+  margin-right: -0.47em;
+  text-transform: uppercase;
+  color: var(--kick);
+  margin-bottom: 24px;
+}
+.hydro-design h1,
+.hydro-design h2 {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  text-wrap: balance;
+}
+.hydro-design h1 {
+  letter-spacing: -0.01em;
+}
+.hydro-design h3 {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.hydro-design .card {
+  background: #fff;
+  border: 1px solid #f0f2f2;
+  border-radius: 24px;
+  box-shadow: var(--sh);
+}
+.hydro-design .ic {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: #8e9a9b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hydro-design .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 200px;
+  font: 500 16px/1 var(--sans);
+  white-space: nowrap;
+  color: #0d2c30;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--btn1), var(--btn2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(46, 95, 101, 0.22),
+    0 6px 18px rgba(46, 95, 101, 0.24);
+  transition: filter 0.25s;
+}
+.hydro-design .btn:hover {
+  filter: brightness(1.04) saturate(1.1);
+}
+.hydro-design .btn.ghost {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  border: 1px solid rgba(35, 35, 35, 0.55);
+  box-shadow: none;
+}
+.hydro-design .btn.ghost:hover {
+  background: #fff;
+  filter: none;
+}
+.hydro-design .btn.small {
+  height: 40px;
+  font-size: 14px;
+}
+.hydro-design .btn.wide {
+  width: 100%;
+}
+
+.hydro-design .hdr {
+  position: fixed;
+  z-index: 50;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1344px, 100% - 96px);
+  min-height: 64px;
+  border-radius: 80px;
+  padding: 0 12px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+.hydro-design .hdr .logo {
+  height: 28px;
+}
+.hydro-design .hdr-menu {
+  display: flex;
+  gap: 44px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.hydro-design .hdr-menu a {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 20px 0;
+}
+.hydro-design .cat {
+  position: relative;
+}
+.hydro-design .cat > a img {
+  width: 24px;
+  margin-left: 8px;
+}
+.hydro-design .drop {
+  position: absolute;
+  left: -12px;
+  top: 52px;
+  width: 160px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  font:
+    300 16px/1.5 var(--font-geologica, Geologica),
+    var(--sans);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s;
+}
+.hydro-design .cat:hover .drop,
+.hydro-design .cat:focus-within .drop {
+  opacity: 1;
+  visibility: visible;
+}
+.hydro-design .drop a {
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.hydro-design .drop a:hover {
+  background: var(--line);
+}
+.hydro-design .hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.hydro-design .langs {
+  display: flex;
+  gap: 4px;
+  margin: 0 -4px;
+}
+.hydro-design .langs button {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: rgba(35, 35, 35, 0.62);
+  cursor: pointer;
+}
+.hydro-design .langs button:hover,
+.hydro-design .langs [aria-pressed="true"] {
+  color: var(--ink);
+}
+.hydro-design .langs [aria-pressed="true"] {
+  font-weight: 700;
+}
+.hydro-design .mob .langs {
+  gap: 14px;
+}
+.hydro-design .cart {
+  width: 44px;
+}
+.hydro-design .burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--deep);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.hydro-design .burger i {
+  width: 15px;
+  height: 1.5px;
+  background: #fff;
+}
+.hydro-design .mob {
+  display: none;
+}
+
+.hydro-design .hero {
+  position: relative;
+  height: clamp(720px, 58vw, 860px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hydro-design .hbg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: clamp(100%, 66.7vw, 960px);
+  object-fit: cover;
+  object-position: 0 0;
+}
+.hydro-design .veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(253, 253, 253, 0) 87%, var(--page)),
+    linear-gradient(
+      90deg,
+      rgba(253, 253, 253, 0) 42%,
+      rgba(253, 253, 253, 0.56) 56%,
+      rgba(253, 253, 253, 0.68)
+    );
+}
+.hydro-design .hero .wrap {
+  position: relative;
+}
+.hydro-design .htx {
+  margin-left: auto;
+  width: min(620px, 48%);
+}
+.hydro-design .htx p {
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hydro-design .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.hydro-design .go {
+  display: inline-block;
+  margin: 26px 0 0 20px;
+}
+.hydro-design .go b {
+  font-weight: 700;
+}
+
+.hydro-design .bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hydro-design .bento .card {
+  min-height: 200px;
+  padding: 26px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 14px;
+  align-items: center;
+  overflow: hidden;
+}
+.hydro-design .bento h3 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.hydro-design .bento p {
+  margin-top: 14px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.hydro-design .bento img {
+  width: 100%;
+  height: 168px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.hydro-design .bento .big {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.hydro-design .big p {
+  max-width: 580px;
+}
+.hydro-design .bento .big img {
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  max-height: 372px;
+  margin-top: 10px;
+  object-fit: contain;
+}
+
+.hydro-design .steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.hydro-design .steps b {
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: rgba(23, 23, 23, 0.24);
+}
+.hydro-design .steps h3 {
+  margin-top: 16px;
+  font-weight: 400;
+  font-size: 18px;
+}
+.hydro-design .steps p {
+  margin-top: 18px;
+  max-width: 400px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.hydro-design .chart {
+  margin-top: 30px;
+}
+.hydro-design .chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--sans);
+}
+.hydro-design .chart .kk g {
+  opacity: 0;
+  transition: opacity 0.35s calc(var(--i) * 1.7s);
+}
+.hydro-design .chart .lv,
+.hydro-design .chart .ts {
+  opacity: 0;
+  transition: opacity 0.5s 1s;
+}
+.hydro-design .chart .ts {
+  transition-delay: 1.9s;
+}
+.hydro-design .chart .pt {
+  opacity: 0;
+  transition: opacity 0.5s calc(0.6s + var(--n) * 0.5s);
+}
+.hydro-design .chart .en {
+  opacity: 0;
+  transition: opacity 0.4s 1.5s;
+}
+.hydro-design .chart .zn {
+  opacity: 0;
+  transition: opacity 0.6s 2.5s;
+}
+.hydro-design .chart .el {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hydro-design .chart.on .el {
+  stroke-dashoffset: 0;
+}
+.hydro-design .chart .pl {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hydro-pl 2.4s ease-out infinite;
+}
+@keyframes hydro-pl {
+  from {
+    transform: scale(0.55);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.hydro-design .chart.on :is(.kk g, .lv, .ts, .pt, .en, .zn) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hydro-design .chart * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .hydro-design .chart .pl {
+    opacity: 0;
+  }
+}
+.hydro-design .pillc {
+  width: min(720px, 100%);
+  margin: 26px auto 0;
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.hydro-design .pillc h3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 18px;
+}
+.hydro-design .pillc p {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.hydro-design .test {
+  padding: 24px;
+}
+.hydro-design .tg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.hydro-design .tg h4 {
+  font: 700 16px/1 var(--sans);
+}
+.hydro-design .tg h4 {
+  margin-bottom: 14px;
+}
+.hydro-design .tg .h2nd {
+  margin-top: 18px;
+}
+.hydro-design .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--tile);
+  font: 500 14px/1.2 var(--sans);
+  color: #a3a3a3;
+}
+.hydro-design .row b {
+  font-size: 16px;
+  font-weight: 500;
+  color: #171717;
+  white-space: nowrap;
+}
+.hydro-design .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.hydro-design .row.v {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 74px;
+}
+.hydro-design .report {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border: 1px solid #e3e8e8;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.hydro-design #rep {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font: 400 13px/1.2 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.hydro-design #rep th {
+  text-align: right;
+  font-weight: 400;
+  color: #555;
+  padding: 5px 10px 5px 0;
+  width: 19%;
+}
+.hydro-design #rep td {
+  padding: 5px 0;
+  font-weight: 600;
+  width: 14%;
+}
+.hydro-design #rep tr:nth-child(even) {
+  background: #f3f9f9;
+}
+.hydro-design #curve {
+  margin-top: 18px;
+  min-width: 300px;
+}
+.hydro-design #curve svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--ui);
+}
+
+.hydro-design .buy {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  box-shadow: none;
+  border-color: var(--line);
+}
+.hydro-design .box {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1536 / 1252;
+  object-fit: contain;
+}
+.hydro-design .ptx h3 {
+  font-size: 24px;
+}
+.hydro-design .ptx p {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.hydro-design .pst {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.hydro-design .pst div {
+  padding: 12px 6px 14px;
+  border-radius: 12px;
+  background: var(--tile);
+  text-align: center;
+  font-size: 14px;
+  color: #a3a3a3;
+}
+.hydro-design .pst b {
+  display: block;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.hydro-design .cost {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--tile);
+}
+.hydro-design .cost b {
+  font-size: 24px;
+  font-weight: 500;
+}
+.hydro-design .cost i {
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 400;
+  color: #a3a3a3;
+}
+.hydro-design .mq {
+  overflow: hidden;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--muted);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.hydro-design .mq div {
+  display: inline-flex;
+  white-space: pre;
+  animation: hydro-mq 24s linear infinite;
+}
+@keyframes hydro-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1240px) {
+  .hydro-design .hdr-menu,
+  .hydro-design .hdr-right {
+    display: none;
+  }
+  .hydro-design .burger {
+    display: flex;
+  }
+  .hydro-design .hdr.open {
+    border-radius: 28px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 12px 18px 24px;
+  }
+  .hydro-design .hdr.open .mob {
+    display: grid;
+    width: 100%;
+    gap: 14px;
+    padding-top: 16px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+}
+@media (max-width: 1340px) {
+  .hydro-design .hdr-menu {
+    gap: 28px;
+  }
+  .hydro-design .hdr-right {
+    gap: 18px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .hydro-design .hero h1 {
+    font-size: 40px;
+  }
+  .hydro-design .htx p {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+  .hydro-design .hbg {
+    left: -56px;
+    width: calc(100% + 56px);
+    max-width: none;
+  }
+}
+@media (max-width: 1000px) {
+  .hydro-design .wrap,
+  .hydro-design .hdr {
+    width: calc(100% - 32px);
+  }
+  .hydro-design h1,
+  .hydro-design h2 {
+    font-size: 34px;
+    line-height: 1.06;
+  }
+  .hydro-design .sec {
+    padding: 44px 0;
+  }
+  .hydro-design .bento,
+  .hydro-design .buy,
+  .hydro-design .tg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hydro-design .steps {
+    gap: 24px;
+  }
+  .hydro-design .hero {
+    height: auto;
+    display: block;
+    padding-bottom: 32px;
+  }
+  .hydro-design .hbg {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1.25;
+    max-height: 640px;
+    object-position: 0 0;
+    -webkit-mask-image: linear-gradient(#000 66%, transparent);
+    mask-image: linear-gradient(#000 66%, transparent);
+  }
+  .hydro-design .veil {
+    display: none;
+  }
+  .hydro-design .htx {
+    width: 100%;
+    margin-top: -28px;
+  }
+}
+@media (max-width: 640px) {
+  .hydro-design .ptx p {
+    font-size: 16px;
+    letter-spacing: -0.012em;
+  }
+  .hydro-design h1,
+  .hydro-design h2 {
+    font-size: 26px;
+  }
+  .hydro-design h2 {
+    font-weight: 600;
+  }
+  .hydro-design .kick {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .hydro-design .head {
+    margin-bottom: 30px;
+  }
+  .hydro-design .head p {
+    margin-top: 14px;
+  }
+  .hydro-design .htx p {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .hydro-design .ctas .btn {
+    width: 100%;
+  }
+  .hydro-design .go {
+    margin-left: 0;
+  }
+  .hydro-design .hbg {
+    aspect-ratio: 0.8;
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(#000 80%, transparent);
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+  .hydro-design .bento .card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+  .hydro-design .bento img {
+    height: auto;
+    max-height: 210px;
+  }
+  .hydro-design .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hydro-design .steps b {
+    font-size: 44px;
+  }
+  .hydro-design .steps h3 {
+    margin-top: 8px;
+  }
+  .hydro-design .steps p {
+    margin-top: 8px;
+  }
+  .hydro-design .pillc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px;
+  }
+  .hydro-design .pillc p {
+    padding: 0;
+    border: 0;
+  }
+  .hydro-design .test,
+  .hydro-design .buy {
+    padding: 16px;
+  }
+  .hydro-design .row b {
+    font-size: 14px;
+  }
+  .hydro-design .report {
+    padding: 14px;
+    overflow: hidden;
+  }
+  .hydro-design #rep,
+  .hydro-design #rep tbody {
+    display: block;
+    min-width: 0;
+  }
+  .hydro-design #rep tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    background: none !important;
+  }
+  .hydro-design #rep th,
+  .hydro-design #rep td {
+    width: auto;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f4f4;
+  }
+  .hydro-design #rep th {
+    text-align: left;
+  }
+  .hydro-design #rep td {
+    text-align: right;
+    padding-left: 10px;
+  }
+  .hydro-design #rep td.e {
+    display: none;
+  }
+  .hydro-design #curve {
+    min-width: 0;
+  }
+  .hydro-design .fc {
+    bottom: 12px;
+    width: 38px;
+    height: 38px;
+  }
+  .hydro-design .fbar {
+    bottom: 21px;
+    left: 72px;
+    right: 116px;
+  }
+  .hydro-design .fc.play {
+    left: 14px;
+  }
+  .hydro-design .fc.full {
+    right: 14px;
+  }
+  .hydro-design .fc.snd {
+    right: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hydro-design {
+    scroll-behavior: auto;
+  }
+  .hydro-design .mq div {
+    animation: none;
+  }
+  .hydro-design .chart * {
+    transition: none !important;
+  }
+}
+
+/* Yield calculator «Стихия»: one block for all bots. <div class="yc" data-bot="hydro|aero|terra" data-img="path/"></div> + yield.js */
+.hydro-design .yc {
+  --ink: #232323;
+  --mut: #6b7173;
+  --sans: Inter, Arial, sans-serif;
+  --ui: var(--font-geist-sans, Geist), Inter, Arial, sans-serif;
+  position: relative;
+  height: 640px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ice);
+  box-shadow: 0 2px 28px rgba(150, 160, 162, 0.22);
+  font: 400 16px/1.4 var(--sans);
+  color: var(--ink);
+  text-align: left;
+  cursor: ns-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hydro-design .yc[data-bot="aero"] {
+  --acc: #8db3d2;
+  --deep: #47708f;
+  --ice: #edf4fa;
+  --mut: #5f7181;
+  box-shadow: 0 2px 28px rgba(130, 160, 190, 0.2);
+}
+.hydro-design .yc[data-bot="terra"] {
+  --acc: #2f7a5f;
+  --deep: #235347;
+  --ice: #eaf3ee;
+}
+.hydro-design .yc[data-bot="hydro"] {
+  --acc: #5c9fc4;
+  --deep: #164a6c;
+  --ice: #dde9f0;
+  --w1: #2b6f98;
+  --w2: #06223a;
+}
+.hydro-design .yc *,
+.hydro-design .yc *::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.hydro-design .yc button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.hydro-design .yc :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.hydro-design .yc small {
+  font: 400 14px/1.4 var(--ui);
+  color: var(--mut);
+}
+.hydro-design .yc-fx {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--sh);
+}
+.hydro-design .yc-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.hydro-design .yc-gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.hydro-design .alive .yc-gl {
+  display: block;
+}
+.hydro-design .alive .yc-w,
+.hydro-design .alive .yc-sky,
+.hydro-design .alive .yc-sea,
+.hydro-design .alive .yc-ms,
+.hydro-design .alive .yc-tr,
+.hydro-design .alive .yc-hl {
+  visibility: hidden;
+}
+.hydro-design .yc-tk {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--sh);
+}
+.hydro-design .yc-tk span {
+  position: absolute;
+  left: 24px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  font: 500 14px/1 var(--ui);
+  color: var(--deep);
+  transform: translateY(50%);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.hydro-design .yc-tk .on {
+  background: var(--deep);
+  color: #fff;
+}
+.hydro-design .yc-ob {
+  position: absolute;
+  left: 34%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hydro-design .yc-ob img {
+  width: 112px;
+  max-width: none;
+  filter: drop-shadow(0 16px 18px rgba(10, 40, 46, 0.32));
+}
+.hydro-design .yc-ob span {
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+.hydro-design .yc-ob b {
+  display: block;
+  font: 700 30px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+}
+.hydro-design .yc-pn {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 330px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: default;
+}
+.hydro-design .yc-pn > small {
+  display: block;
+  margin-bottom: 10px;
+}
+.hydro-design .yc-dp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.hydro-design .yc-dp button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: #fff;
+  font: 500 14px/1 var(--ui);
+}
+.hydro-design .yc-dp [aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+.hydro-design .yc-md {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.hydro-design .yc-md button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: 500 15px/1.2 var(--ui);
+}
+.hydro-design .yc-md [aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+.hydro-design .yc-md small {
+  font-size: 13px;
+}
+.hydro-design .yc-rs {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.hydro-design .yc-rs b {
+  display: block;
+  font: 700 46px/1.1 var(--sans);
+  letter-spacing: -0.04em;
+}
+.hydro-design .yc-rs em {
+  display: block;
+  font-style: normal;
+  color: var(--mut);
+}
+.hydro-design .yc-rs small:last-child {
+  display: block;
+  margin-top: 8px;
+}
+.hydro-design .yc-ob b,
+.hydro-design .yc-rs b,
+.hydro-design .yc-rs em {
+  font-variant-numeric: tabular-nums;
+}
+.hydro-design .yc-tm {
+  position: absolute;
+  left: 22px;
+  right: 374px;
+  bottom: 22px;
+  padding: 16px 20px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: default;
+}
+.hydro-design .yc-tm > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 500 16px/1.2 var(--ui);
+}
+.hydro-design .yc-tm > span b {
+  font-weight: 600;
+  font-size: 18px;
+}
+.hydro-design .yc-tm > .yc-en {
+  font-size: 13px;
+  color: var(--mut);
+}
+.hydro-design .yc-tm input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0 2px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--acc), var(--acc)) 0 50% / var(--p) 6px no-repeat,
+    linear-gradient(#d9e1e2, #d9e1e2) 0 50% / 100% 6px no-repeat;
+}
+.hydro-design .yc-tm input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 7px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.hydro-design .yc-tm input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 7px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+/* Hydro: the water rises */
+.hydro-design .yc-w {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--lvl);
+  background: linear-gradient(180deg, var(--w1), var(--w2));
+  opacity: 0.86;
+}
+.hydro-design .yc-w svg {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: -1px;
+  width: 200%;
+  height: 20px;
+  animation: hydro-yc-w 9s linear infinite;
+}
+.hydro-design .yc-w svg + svg {
+  animation-duration: 14s;
+  animation-direction: reverse;
+  opacity: 0.5;
+  margin-bottom: 3px;
+}
+.hydro-design .yc-w path {
+  fill: var(--w1);
+}
+@keyframes hydro-yc-w {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* the scene places everything itself */
+.hydro-design .free .yc-fx {
+  overflow: hidden;
+}
+.hydro-design .yc.free .yc-ob {
+  left: 0;
+  top: 0;
+  display: block;
+  transform: none;
+}
+.hydro-design .free .yc-ob span {
+  position: absolute;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 24px rgba(20, 50, 70, 0.12);
+}
+/* Aero: the clouds rise */
+.hydro-design .yc-sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.hydro-design .yc-sea,
+.hydro-design [data-bot="aero"] .yc-em,
+.hydro-design [data-bot="hydro"] .yc-em {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  height: auto;
+  will-change: transform;
+}
+.hydro-design [data-bot="hydro"]:not(.nar) .yc-pn,
+.hydro-design [data-bot="hydro"]:not(.nar) .yc-tm {
+  background: rgba(255, 255, 255, 0.93);
+}
+.hydro-design [data-bot="hydro"] .yc-tk .on {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+.hydro-design [data-bot="hydro"] .yc-em {
+  filter: contrast(1.12) brightness(0.93);
+  transform-origin: 50% 86%;
+  -webkit-mask: linear-gradient(#000 84%, transparent 88%);
+  mask: linear-gradient(#000 84%, transparent 88%);
+}
+.hydro-design [data-bot="aero"] .yc-em {
+  filter: drop-shadow(0 16px 20px rgba(70, 110, 145, 0.3));
+}
+.hydro-design [data-bot="aero"] .yc-tm input {
+  background:
+    linear-gradient(var(--acc), var(--acc)) 0 50% / var(--p) 6px no-repeat,
+    linear-gradient(#d8e4ee, #d8e4ee) 0 50% / 100% 6px no-repeat;
+}
+/* Terra: the tree grows */
+.hydro-design .yc-ms {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.hydro-design .yc-tr {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(0.86) contrast(0.96) brightness(1.03);
+}
+.hydro-design [data-bot="terra"] .yc-em {
+  position: absolute;
+  visibility: hidden;
+}
+.hydro-design .yc-hl {
+  position: absolute;
+  height: 0;
+  border-top: 2px dashed rgba(35, 83, 71, 0.55);
+}
+/* narrow block (class set by the script from its own width) */
+.hydro-design .yc.nar {
+  height: auto;
+  padding-top: var(--sh);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+}
+.hydro-design .nar .yc-ob {
+  left: 60%;
+  gap: 12px;
+}
+.hydro-design .nar .yc-ob img {
+  width: 76px;
+}
+.hydro-design .nar .yc-ob b {
+  font-size: 22px;
+}
+.hydro-design .nar .yc-ob span {
+  padding: 9px 12px;
+}
+.hydro-design .nar .yc-tk span {
+  left: 16px;
+}
+.hydro-design .nar .yc-pn,
+.hydro-design .nar .yc-tm {
+  position: relative;
+  inset: auto;
+  width: auto;
+  border-radius: 0;
+  background: #fff;
+}
+.hydro-design .nar .yc-tm {
+  order: 1;
+  padding: 18px 20px 4px;
+}
+.hydro-design .nar .yc-pn {
+  order: 2;
+}
+.hydro-design .nar .yc-dp button,
+.hydro-design .nar .yc-md {
+  background: #f3f5f5;
+}
+.hydro-design .nar .yc-dp [aria-pressed="true"] {
+  background: var(--deep);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hydro-design .yc * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1782,7 +1782,7 @@ export const translations = {
                     totalIncome: "Загальний дохід",
                     finalBalance: "Підсумковий баланс",
                     description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA в середньому робить <span>+20-25%</span> на рік. <br/>Що довший строк інвестицій, то сильніша магія складного відсотка!",
-                    descriptionAero: "Aero EA в середньому робить стабільні +35% на рік/2.9% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
+                    descriptionAero: "Aero EA в середньому робить стабільні <span>+35%</span> на рік/<span>2.9%</span> на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!",
                     descriptionHydro: "Hydro EA в середньому робить стабільні +50% на рік/4.2% на місяць.<br/>Чим більший термін інвестицій, тим більша магія складного відсотку!"
                 }
             }
@@ -1913,7 +1913,7 @@ export const translations = {
                 exploreStrategy: "Дослідити стратегію",
                 getAero: "<span class = 'ready_to_start_aero'>Готові почати?</span> <span class = 'get_aero_span'>Отримати Aero</span> <span>→</span>",
                 getTerra: "<span class = 'ready_to_start_aero'>Готові почати?</span> <span class = 'get_aero_span'>Отримати Terra</span> <span>→</span>",
-                botName: "Aero EA",
+                botName: "AERO EA",
                 theme: "Торговий бот з найнижчими просадками",
                 desc: "Має понад 11 місяців підтвердженої статистики і 10 років тестів зі стабільними результатами.",
                 buy: "Придбати бота",
@@ -2010,7 +2010,7 @@ export const translations = {
                     "Налаштування бота під проп-компанію"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 2000,
+                botPrice: 1100,
             }, hero: {
                 botName: "Hydro EA",
                 theme: "Торговий бот з найвищою дохідністю",
@@ -2100,7 +2100,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "Бот з найвищою прибутковістю в асортименті.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 2000,
+                    price: 1100,
                     href: "/hydro",
                     prop: true,
                     paying: true
@@ -4338,7 +4338,7 @@ export const translations = {
                     totalIncome: "Общий доход",
                     finalBalance: "Итоговый баланс",
                     description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA в среднем делает <span>+20-25%</span> в год. <br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
-                    descriptionAero: "Aero EA в среднем делает стабильные +35% в год/2.9% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
+                    descriptionAero: "Aero EA в среднем делает стабильные <span>+35%</span> в год/<span>2.9%</span> в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!",
                     descriptionHydro: "Hydro EA в среднем делает стабильные +50% в год/4.2% в месяц.<br/>Чем больше срок инвестиций, тем больше магия сложного процента!"
                 }
             }
@@ -4466,7 +4466,7 @@ export const translations = {
                 exploreStrategy: "Изучить стратегию",
                 getAero: "<span class = 'ready_to_start_aero'>Готовы начать?</span> <span class = 'get_aero_span'>Получить Aero</span> <span>→</span>",
                 getTerra: "<span class = 'ready_to_start_aero'>Готовы начать?</span> <span class = 'get_aero_span'>Получить Terra</span> <span>→</span>",
-                botName: "Aero EA",
+                botName: "AERO EA",
                 theme: "Торговый бот с самыми низкими просадками",
                 desc: "Более 11 месяцев подтвержденной статистики и 10 лет тестов со стабильными результатами.",
                 buy: "Приобрести бота",
@@ -4563,7 +4563,7 @@ export const translations = {
                     "Настройка бота под проп-компанию"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 2000
+                botPrice: 1100
             }, hero: {
                 botName: "Hydro EA",
                 theme: "Торговый бот с самой высокой доходностью",
@@ -4653,7 +4653,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "Бот с самой высокой доходностью в ассортименте.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 2000,
+                    price: 1100,
                     href: "/hydro",
                     prop: true,
                     paying: true
@@ -6753,7 +6753,7 @@ export const translations = {
                     totalIncome: "Total Income",
                     finalBalance: "Final Balance",
                     description: "<img src = '/images/terraCalculation.svg' alt = ''/>Terra EA averages <span>+20-25%</span> per year. <br/>The longer the investment horizon, the stronger the magic of compound interest!",
-                    descriptionAero: "Aero EA averages a stable +35% per year / 2.9% per month.<br/>The longer the investment period, the greater the magic of compound interest!",
+                    descriptionAero: "Aero EA averages a stable <span>+35%</span> per year / <span>2.9%</span> per month.<br/>The longer the investment period, the greater the magic of compound interest!",
                     descriptionHydro: "Hydro EA averages a stable +50% per year / 4.2% per month.<br/>The longer the investment period, the greater the magic of compound interest!"
                 }
             }
@@ -6882,7 +6882,7 @@ export const translations = {
                 exploreStrategy: "Explore the strategy",
                 getAero: "<span class = 'ready_to_start_aero'>Ready to start? </span> <span class = 'get_aero_span'>Get Aero</span> <span>→</span>",
                 getTerra: "<span class = 'ready_to_start_aero'>Ready to start? </span> <span class = 'get_aero_span'>Get Terra</span> <span>→</span>",
-                botName: "Aero EA",
+                botName: "AERO EA",
                 theme: "Trading bot with the lowest drawdowns",
                 desc: "Over 11 months of verified statistics and 10 years of tests with stable results.",
                 buy: "Purchase bot",
@@ -6984,7 +6984,7 @@ export const translations = {
                     "Bot configuration for prop firms"
                 ],
                 botName: "HYDRO EA",
-                botPrice: 2000
+                botPrice: 1100
             },
             hero: {
                 botName: "Hydro EA",
@@ -7079,7 +7079,7 @@ export const translations = {
                     name: "Hydro EA",
                     description: "The bot with the highest profitability in the lineup.",
                     advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
-                    price: 2000,
+                    price: 1100,
                     href: "/hydro",
                     prop: true,
                     paying: true

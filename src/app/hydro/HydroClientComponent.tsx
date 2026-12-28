@@ -243,7 +243,7 @@ export default function HydroClientComponent() {
               <div className="ptx">
                 <h3>{product.name}</h3>
                 <div className="product_desc_bottom">
-                  {t.aero.buy.desc}
+                  {tr.aero.buy.desc}
                 </div>
                 <div className="pst" lang="en">
                   {Object.entries(hydroData.metrics).map(([label, value]) => (

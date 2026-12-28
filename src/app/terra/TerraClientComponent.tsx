@@ -631,7 +631,7 @@ const TerraClientComponent = () => {
                             {t.aero.buy.desc}
                         </div>
                         <div className="buy_block_bot_stat">
-                            {t.aero.results.stats.map((stat: any, index: number) => (
+                            {t.terra.results.stats.map((stat: any, index: number) => (
                                 <div className="bot_stat_item" key={index}>
                                     <div className="bot_stat_name">{stat.label}</div>
                                     <div className="bot_stat_num">{stat.value}</div>

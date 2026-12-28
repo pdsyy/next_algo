@@ -53,8 +53,8 @@ export const reviews = [
 ];
 // Provisional figures from the supplied Hydro design. Each risk pair is [annual result, drawdown].
 export const hydroData = {
-  product: { id: "hydro-ea", name: "HYDRO EA", imageSrc: "/hydro/img/box.webp", unitPrice: 1000 },
-  metrics: { "Year profit": "+67%", "Max drawdown": "22%", Winrate: "82%" },
+  product: { id: "hydro-ea", name: "HYDRO EA", imageSrc: "/hydro/img/box.webp", unitPrice: 1100 },
+  metrics: { "Avg year profit": "+55%", "Max drawdown": "25%", Winrate: "76%" },
   modes: [
     [28, 12],
     [65, 18.6],

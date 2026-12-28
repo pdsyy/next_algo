@@ -1636,9 +1636,9 @@ export const translations = {
                 title: "Результати говорять самі за себе",
                 subtitle: "23 з 24 місяців торгівлі закриті в плюс.",
                 stats: [
-                    {label: "Year profit", value: "+25%"},
-                    {label: "Max drawdown", value: "16.5%"},
-                    {label: "Winrate", value: "72.3%"}
+                    {label: "Avg year profit", value: "+20%"},
+                    {label: "Max drawdown", value: "17%"},
+                    {label: "Winrate", value: "72%"}
                 ],
                 button: "Дивитися статистику"
             },
@@ -1685,7 +1685,7 @@ export const translations = {
             },
 
             stats: {
-                yearProfit: "Year profit",
+                yearProfit: "Avg year profit",
                 maxDrawdown: "Max drawdown",
                 winrate: "Winrate"
             },
@@ -1950,9 +1950,9 @@ export const translations = {
                 subtitle: "На live рахунку Aero демонструє феноменальний результат з дохідністю 2%/місяць при просадці 3.7%",
                 winrateText: "При цьому його winrate досягнув показника в 86.8%.",
                 stats: [
-                    {label: "Year profit", value: "+35%"},
+                    {label: "Avg year profit", value: "+40%"},
                     {label: "Max drawdown", value: "10%"},
-                    {label: "Winrate", value: "85%"}
+                    {label: "Winrate", value: "86%"}
                 ],
                 button: "Дивитися статистику"
             },
@@ -2053,9 +2053,9 @@ export const translations = {
                 subtitle: "На публічному рахунку Hydro демонструє феноменальний результат із середньою дохідністю в 5% місячних.",
                 winrateText: "При цьому його winrate досягнув показника в 91.9%.",
                 stats: [
-                    {label: "Year profit", value: "+50%"},
-                    {label: "Max drawdown", value: "14.3%"},
-                    {label: "Winrate", value: "91.9%"}
+                    {label: "Avg year profit", value: "+55%"},
+                    {label: "Max drawdown", value: "25%"},
+                    {label: "Winrate", value: "76%"}
                 ]
             },
             propInfo: {
@@ -2077,8 +2077,8 @@ export const translations = {
             botsList: [
                 {
                     name: "Terra EA",
-                    description: "Бот з найдовшою публічною статистикою в Україні.",
-                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    description: "Торговий бот для валютних пар, створений на основі стратегії торгівлі в діапазоні.",
+                    advantages: {yearProfit: "+20%", maxDrawDown: "17%", winRate: "72%"},
                     price: 500,
                     href: "/terra",
                     prop: false,
@@ -2087,7 +2087,7 @@ export const translations = {
                 {
                     name: "Aero EA",
                     description: "Торговий бот для XAUUSD (золота), створений на основі стратегії пробою азійського діапазону.",
-                    advantages: {yearProfit: "+35%", maxDrawDown: "10%", winRate: "85%"},
+                    advantages: {yearProfit: "+40%", maxDrawDown: "10%", winRate: "86%"},
                     price: 900,
                     href: "/aero",
                     prop: true,
@@ -2098,8 +2098,8 @@ export const translations = {
                 },
                 {
                     name: "Hydro EA",
-                    description: "Бот з найвищою прибутковістю в асортименті.",
-                    advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
+                    description: "Торговий бот для XAUUSD (золота), створений на основі стратегії пробою ключових рівнів.",
+                    advantages: {yearProfit: "+55%", maxDrawDown: "25%", winRate: "76%"},
                     price: 1000,
                     href: "/hydro",
                     prop: true,
@@ -2217,6 +2217,7 @@ export const translations = {
             },
             catalog: {
                 title: "Каталог ботів",
+                note: "Середні показники за історичними тестами. Поточна торгівля відкрита на Myfxbook",
                 propLabel: "Підходить під проп",
                 payingLabel: "Оплата частинами",
                 moreDetails: "Детальніше",
@@ -4192,9 +4193,9 @@ export const translations = {
                 title: "Результаты говорят сами за себя",
                 subtitle: "23 из 24 месяцев торговли закрыты в плюс.",
                 stats: [
-                    {label: "Year profit", value: "+25%"},
-                    {label: "Max drawdown", value: "16.5%"},
-                    {label: "Winrate", value: "72.3%"}
+                    {label: "Avg year profit", value: "+20%"},
+                    {label: "Max drawdown", value: "17%"},
+                    {label: "Winrate", value: "72%"}
                 ],
                 button: "Смотреть статистику"
             },
@@ -4240,7 +4241,7 @@ export const translations = {
             },
 
             stats: {
-                yearProfit: "Year profit",
+                yearProfit: "Avg year profit",
                 maxDrawdown: "Max drawdown",
                 winrate: "Winrate"
             },
@@ -4503,9 +4504,9 @@ export const translations = {
                 subtitle: "На live счету Aero демонстрирует феноменальный результат с доходностью 2%/месяц при просадке 3.7%",
                 winrateText: "При этом его winrate достиг показателя в 86.8%.",
                 stats: [
-                    {label: "Year profit", value: "+35%"},
+                    {label: "Avg year profit", value: "+40%"},
                     {label: "Max drawdown", value: "10%"},
-                    {label: "Winrate", value: "85%"}
+                    {label: "Winrate", value: "86%"}
                 ],
                 button: "Смотреть статистику"
             },
@@ -4606,9 +4607,9 @@ export const translations = {
                 subtitle: "На публичном счету Hydro демонстрирует феноменальный результат со средней доходностью в 5% в месяц.",
                 winrateText: "При этом его winrate достиг показателя в 91.9%.",
                 stats: [
-                    {label: "Year profit", value: "+50%"},
-                    {label: "Max drawdown", value: "14.3%"},
-                    {label: "Winrate", value: "91.9%"}
+                    {label: "Avg year profit", value: "+55%"},
+                    {label: "Max drawdown", value: "25%"},
+                    {label: "Winrate", value: "76%"}
                 ]
             },
             propInfo: {
@@ -4630,8 +4631,8 @@ export const translations = {
             botsList: [
                 {
                     name: "Terra EA",
-                    description: "Бот с самой долгой публичной статистикой в Украине.",
-                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    description: "Торговый бот для валютных пар, созданный на основе стратегии торговли в диапазоне.",
+                    advantages: {yearProfit: "+20%", maxDrawDown: "17%", winRate: "72%"},
                     price: 500,
                     href: "/terra",
                     prop: false,
@@ -4640,7 +4641,7 @@ export const translations = {
                 {
                     name: "Aero EA",
                     description: "Торговый бот для XAUUSD (золота), созданный на основе стратегии пробоя азиатского диапазона.",
-                    advantages: {yearProfit: "+35%", maxDrawDown: "10%", winRate: "85%"},
+                    advantages: {yearProfit: "+40%", maxDrawDown: "10%", winRate: "86%"},
                     price: 900,
                     href: "/aero",
                     prop: true,
@@ -4651,8 +4652,8 @@ export const translations = {
                 },
                 {
                     name: "Hydro EA",
-                    description: "Бот с самой высокой доходностью в ассортименте.",
-                    advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
+                    description: "Торговый бот для XAUUSD (золота), созданный на основе стратегии пробоя ключевых уровней.",
+                    advantages: {yearProfit: "+55%", maxDrawDown: "25%", winRate: "76%"},
                     price: 1000,
                     href: "/hydro",
                     prop: true,
@@ -4771,6 +4772,7 @@ export const translations = {
             },
             catalog: {
                 title: "Каталог ботов",
+                note: "Средние показатели по историческим тестам. Текущая торговля открыта на Myfxbook",
                 propLabel: "Подходит под проп",
                 payingLabel: "Оплата частями",
                 moreDetails: "Подробнее",
@@ -6605,9 +6607,9 @@ export const translations = {
                 title: "Results speak for themselves",
                 subtitle: "23 out of 24 trading months closed in profit.",
                 stats: [
-                    {label: "Year profit", value: "+25%"},
-                    {label: "Max drawdown", value: "16.5%"},
-                    {label: "Winrate", value: "72.3%"}
+                    {label: "Avg year profit", value: "+20%"},
+                    {label: "Max drawdown", value: "17%"},
+                    {label: "Winrate", value: "72%"}
                 ],
                 button: "View statistics"
             },
@@ -6654,7 +6656,7 @@ export const translations = {
             },
 
             stats: {
-                yearProfit: "Year profit",
+                yearProfit: "Avg year profit",
                 maxDrawdown: "Max drawdown",
                 winrate: "Winrate"
             },
@@ -6920,9 +6922,9 @@ export const translations = {
                 subtitle: "On a live account, Aero demonstrates phenomenal results with a profitability of 2%/month at a drawdown of 3.7%",
                 winrateText: "Meanwhile, its win rate has reached 86.8%.",
                 stats: [
-                    {label: "Year profit", value: "+35%"},
+                    {label: "Avg year profit", value: "+40%"},
                     {label: "Max drawdown", value: "10%"},
-                    {label: "Winrate", value: "85%"}
+                    {label: "Winrate", value: "86%"}
                 ],
                 button: "View statistics"
             },
@@ -7029,9 +7031,9 @@ export const translations = {
                 subtitle: "On a public account, Hydro demonstrates phenomenal results with an average profitability of 5% per month.",
                 winrateText: "Meanwhile, its win rate has reached 91.9%.",
                 stats: [
-                    {label: "Year profit", value: "+50%"},
-                    {label: "Max drawdown", value: "14.3%"},
-                    {label: "Winrate", value: "91.9%"}
+                    {label: "Avg year profit", value: "+55%"},
+                    {label: "Max drawdown", value: "25%"},
+                    {label: "Winrate", value: "76%"}
                 ]
             },
             propInfo: {
@@ -7056,8 +7058,8 @@ export const translations = {
             botsList: [
                 {
                     name: "Terra EA",
-                    description: "The bot with the longest public statistics in the lineup.",
-                    advantages: {yearProfit: "+25%", maxDrawDown: "16.5%", winRate: "72.3%"},
+                    description: "Expert Advisor for currency pairs, built on a range trading strategy.",
+                    advantages: {yearProfit: "+20%", maxDrawDown: "17%", winRate: "72%"},
                     price: 500,
                     href: "/terra",
                     prop: false,
@@ -7066,7 +7068,7 @@ export const translations = {
                 {
                     name: "Aero EA",
                     description: "Expert Advisor for XAUUSD (Gold), built on a Asian Range breakout strategy.",
-                    advantages: {yearProfit: "+35%", maxDrawDown: "10%", winRate: "85%"},
+                    advantages: {yearProfit: "+40%", maxDrawDown: "10%", winRate: "86%"},
                     price: 900,
                     href: "/aero",
                     prop: true,
@@ -7077,8 +7079,8 @@ export const translations = {
                 },
                 {
                     name: "Hydro EA",
-                    description: "The bot with the highest profitability in the lineup.",
-                    advantages: {yearProfit: "+50%", maxDrawDown: "14.3%", winRate: "91.9%"},
+                    description: "Expert Advisor for XAUUSD (Gold), built on a key level breakout strategy.",
+                    advantages: {yearProfit: "+55%", maxDrawDown: "25%", winRate: "76%"},
                     price: 1000,
                     href: "/hydro",
                     prop: true,
@@ -7198,6 +7200,7 @@ export const translations = {
             },
             catalog: {
                 title: "Bot Catalog",
+                note: "Average figures from historical tests. Current trading is public on Myfxbook",
                 propLabel: "Suitable for Prop",
                 payingLabel: "Installments",
                 moreDetails: "More details",
